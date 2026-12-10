@@ -1,0 +1,15 @@
+{
+  "coordinate": null,
+  "history": [],
+  "hosted_endpoint": "https://fluent.tx3.land/mcp",
+  "id": "sundaeswap-v3",
+  "missing": [
+    "no registered repository: SundaeSwap v3 has no onboarded protocol repository, so it has no release or registration"
+  ],
+  "network": null,
+  "operation": null,
+  "protocol": "SundaeSwap v3",
+  "registry_url": null,
+  "status": "outstanding",
+  "version": null
+}

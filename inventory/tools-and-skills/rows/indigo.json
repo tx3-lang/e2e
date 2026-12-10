@@ -1,0 +1,15 @@
+{
+  "coordinate": "open-tx3/indigo",
+  "history": [],
+  "hosted_endpoint": "https://fluent.tx3.land/mcp",
+  "id": "indigo",
+  "missing": [
+    "no journey record yet"
+  ],
+  "network": "mainnet",
+  "operation": "create_staking",
+  "protocol": "Indigo",
+  "registry_url": "https://tx3.land/protocol/open-tx3/indigo",
+  "status": "outstanding",
+  "version": "3.0.1"
+}

@@ -402,6 +402,11 @@ def render(root: Path, check: bool = False) -> int:
     rows = [build_row(cfg, baseline, p, records(root, p["id"])) for p in cfg["protocols"]]
     files = {root / "rows" / f"{r['id']}.json": dump(r) for r in rows}
     files[root / "README.md"] = render_markdown(cfg, baseline, rows)
+    return sync(root, files, check)
+
+
+def sync(root: Path, files: dict, check: bool = False) -> int:
+    """Write each generated file whose text changed; with `check`, only list them and fail."""
     stale = [p for p, text in files.items() if not p.exists() or p.read_text() != text]
     if check:
         for path in stale:

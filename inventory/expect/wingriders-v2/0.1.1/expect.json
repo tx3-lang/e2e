@@ -1,0 +1,99 @@
+{
+  "network": "mainnet",
+  "outputs": [
+    {
+      "effect": "swap request",
+      "address": "addr1w8qnfkpe5e99m7umz4vxnmelxs5qw5dxytmfjk964rla98q605wte",
+      "lovelace": 256000000,
+      "assets": {},
+      "datum": [
+        {
+          "effect": "oil",
+          "path": "fields.0.int",
+          "equals": 2000000
+        },
+        {
+          "effect": "beneficiary payment key",
+          "path": "fields.1.fields.0.fields.0.bytes",
+          "equals": "71692fcab70aa1574a340333b401fe2452222fd4a11a6227f1e61dba"
+        },
+        {
+          "effect": "beneficiary stake key",
+          "path": "fields.1.fields.1.fields.0.fields.0.fields.0.bytes",
+          "equals": "513afdfa631a0e6c5709380006fde366f8b5b24e49866f615971d9df"
+        },
+        {
+          "effect": "owner payment key",
+          "path": "fields.2.fields.0.fields.0.bytes",
+          "equals": "71692fcab70aa1574a340333b401fe2452222fd4a11a6227f1e61dba"
+        },
+        {
+          "effect": "owner stake key",
+          "path": "fields.2.fields.1.fields.0.fields.0.fields.0.bytes",
+          "equals": "513afdfa631a0e6c5709380006fde366f8b5b24e49866f615971d9df"
+        },
+        {
+          "effect": "compensation datum",
+          "path": "fields.3.list",
+          "equals": []
+        },
+        {
+          "effect": "no compensation datum",
+          "path": "fields.4.constructor",
+          "equals": 0
+        },
+        {
+          "effect": "deadline",
+          "path": "fields.5.int",
+          "equals": 1795499508453
+        },
+        {
+          "effect": "asset a policy",
+          "path": "fields.6.bytes",
+          "equals": ""
+        },
+        {
+          "effect": "asset a name",
+          "path": "fields.7.bytes",
+          "equals": ""
+        },
+        {
+          "effect": "asset b policy",
+          "path": "fields.8.bytes",
+          "equals": "279c909f348e533da5808898f87f9a14bb2c3dfbbacccd631d927a3f"
+        },
+        {
+          "effect": "asset b name",
+          "path": "fields.9.bytes",
+          "equals": "534e454b"
+        },
+        {
+          "effect": "swap a to b",
+          "path": "fields.10.fields.0.constructor",
+          "equals": 0
+        },
+        {
+          "effect": "minimum received",
+          "path": "fields.10.fields.1.int",
+          "equals": 89185
+        },
+        {
+          "effect": "a scale",
+          "path": "fields.11.int",
+          "equals": 1
+        },
+        {
+          "effect": "b scale",
+          "path": "fields.12.int",
+          "equals": 1
+        }
+      ]
+    }
+  ],
+  "signers": [
+    {
+      "effect": "owner signs",
+      "key_hash": "71692fcab70aa1574a340333b401fe2452222fd4a11a6227f1e61dba"
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "network": "preprod",
+  "outputs": [
+    {
+      "effect": "candidate registration",
+      "address": "addr_test1wr4zpkfvylru9y3zahezf6vvfz7hlhf2pa4h9vxq70xwqzszre3qk",
+      "assets": {},
+      "datum": [
+        {
+          "effect": "owner key hash",
+          "path": "list.0.bytes",
+          "equals": "3ec1e1e3df61c03efbbf70d5426609766f39527a04894ff9279723cf"
+        },
+        {
+          "effect": "stake pool key",
+          "path": "list.1.fields.0.fields.0.bytes",
+          "equals": "a7aa53cdc93f52d8e634512b96eb7bd1bfb1e8a597ad1ba08f1dcfdb70ca0fe9"
+        },
+        {
+          "effect": "stake pool signature",
+          "path": "list.1.fields.0.fields.1.bytes",
+          "equals": "56b437448619b1da1e7b1273580002adad22af1fdb4d0e09be1a94db8888d755fc0c2cd2268b0732e050f3aecd2a49fe038d2689a0156a97045fb186f1c65aa0"
+        },
+        {
+          "effect": "partner chain key",
+          "path": "list.1.fields.1.bytes",
+          "equals": "022ac78d7c2efd1842a41d803d19d956157648abb1cb2dc7628e4002fabaa167b2"
+        },
+        {
+          "effect": "partner chain signature",
+          "path": "list.1.fields.2.bytes",
+          "equals": "09161d7cd3f688bf8678bf525dda4f3abd610ead7d22b2f86e36c54ceb892ae5d40065b278de80dec308afdd38bef6c97ff4fd834ae72a0448e94a87aac4ee66"
+        },
+        {
+          "effect": "registration tx",
+          "path": "list.1.fields.3.fields.0.fields.0.bytes",
+          "equals": "24fdc9e60b8fcefc14d1a6026fca2fff67024494f2f0fc84367be1660c2dff29"
+        },
+        {
+          "effect": "registration index",
+          "path": "list.1.fields.3.fields.1.int",
+          "equals": 1
+        },
+        {
+          "effect": "aura key",
+          "path": "list.1.fields.4.bytes",
+          "equals": "0375200abef9ed1806a220df9b34c283616d92e743c622085a9547cb0dec6ed3"
+        },
+        {
+          "effect": "grandpa key",
+          "path": "list.1.fields.5.bytes",
+          "equals": "493a42208cbf41aac0f5ef761875a73f2adb099ca5a23fea100551b32578c8f3"
+        },
+        {
+          "effect": "datum version",
+          "path": "list.2.int",
+          "equals": 0
+        }
+      ]
+    }
+  ],
+  "spends": [
+    {
+      "effect": "registration utxo",
+      "ref": "24fdc9e60b8fcefc14d1a6026fca2fff67024494f2f0fc84367be1660c2dff29#1"
+    }
+  ],
+  "signers": [
+    {
+      "effect": "candidate signs",
+      "key_hash": "3ec1e1e3df61c03efbbf70d5426609766f39527a04894ff9279723cf"
+    }
+  ]
+}

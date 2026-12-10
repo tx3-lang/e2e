@@ -1,0 +1,43 @@
+{
+  "network": "preprod",
+  "outputs": [
+    {
+      "effect": "assigned bounty",
+      "address": "addr_test1wr5nj776ygd7d7vwcw3f9fknj4axx0wzy67y3qu8dqtscys7w9q65",
+      "datum": [
+        {
+          "effect": "contributor set",
+          "path": "fields.2.constructor",
+          "equals": 0
+        },
+        {
+          "effect": "contributor payment key",
+          "path": "fields.2.fields.0.fields.0.fields.0.bytes",
+          "equals": "74f6904084f31884e5ac2d9f98f280bb891627aaac4081b39e64b48d"
+        },
+        {
+          "effect": "contributor stake key",
+          "path": "fields.2.fields.0.fields.1.fields.0.fields.0.fields.0.bytes",
+          "equals": "d69ed750bf4c131908d2577c112ed3990a7ca5b8da5846475606343b"
+        },
+        {
+          "effect": "initial ada",
+          "path": "fields.6.map.0.v.map.0.v.int",
+          "equals": 13000000
+        }
+      ]
+    }
+  ],
+  "spends": [
+    {
+      "effect": "bounty input",
+      "ref": "d35706591f2dcdeb0b87cce2fd076ebab05894f2db218b47886a6c9f5ffd54ea#0"
+    }
+  ],
+  "references": [
+    {
+      "effect": "settings reference",
+      "ref": "9edc3087527514724b297475f84a8ab316faab1950ce1882715cf4bf88b20b64#0"
+    }
+  ]
+}

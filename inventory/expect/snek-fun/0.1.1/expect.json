@@ -1,0 +1,78 @@
+{
+  "network": "mainnet",
+  "outputs": [
+    {
+      "effect": "buy order",
+      "address": "addr1z8v3gwkxx3emz73pt5dhfpxlk6kxkjsqqkltpcn2djsze94s2hu5cuh44qsavga9u387q27r8u02z2zgffus2ggmtv0ssz3k73",
+      "lovelace": 71600000,
+      "assets": {},
+      "datum": [
+        {
+          "effect": "version marker",
+          "path": "fields.0.bytes",
+          "equals": "01"
+        },
+        {
+          "effect": "owner payment key",
+          "path": "fields.1.fields.0.fields.0.bytes",
+          "equals": "cb7b4e21092412bead0366742b4028a13c7c5fe1da0e5b5ec684cab7"
+        },
+        {
+          "effect": "owner stake key",
+          "path": "fields.1.fields.1.fields.0.fields.0.fields.0.bytes",
+          "equals": "b055f94c72f5a821d623a5e44fe02bc33f1ea128484a7905211b5b1f"
+        },
+        {
+          "effect": "pays ada",
+          "path": "fields.2.fields.0.bytes",
+          "equals": ""
+        },
+        {
+          "effect": "token policy",
+          "path": "fields.3.fields.0.bytes",
+          "equals": "c4dd822c92c486a06933042c49e0f4e0a0440907420d9743321f4105"
+        },
+        {
+          "effect": "token name",
+          "path": "fields.3.fields.1.bytes",
+          "equals": "5468652052616e6368204d6173636f74"
+        },
+        {
+          "effect": "exact input",
+          "path": "fields.4.fields.0.int",
+          "equals": 1
+        },
+        {
+          "effect": "ada offered",
+          "path": "fields.4.fields.1.int",
+          "equals": 69000000
+        },
+        {
+          "effect": "minimum ada back",
+          "path": "fields.5.int",
+          "equals": 1100000
+        },
+        {
+          "effect": "executor fee",
+          "path": "fields.6.int",
+          "equals": 1500000
+        },
+        {
+          "effect": "permitted executor",
+          "path": "fields.7.bytes",
+          "equals": "e865941988edcca559268b57b7ee939974fd42fd26c7e1acd7a50678"
+        },
+        {
+          "effect": "deadline",
+          "path": "fields.8.int",
+          "equals": 1776527736335
+        },
+        {
+          "effect": "owner",
+          "path": "fields.9.bytes",
+          "equals": "cb7b4e21092412bead0366742b4028a13c7c5fe1da0e5b5ec684cab7"
+        }
+      ]
+    }
+  ]
+}

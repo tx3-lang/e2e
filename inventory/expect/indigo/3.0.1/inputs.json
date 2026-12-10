@@ -1,0 +1,8 @@
+{
+  "user": "addr1q83lj8t4upmuesy6cffz8gm2utq9pdtspxzcxq0rtekdr0z5gl2733dgyt7fael74nyc4llpu5vt2w2m43243drt8ehsf9na2v",
+  "owner_pkh": "e3f91d75e077ccc09ac25223a36ae2c050b57009858301e35e6cd1bc",
+  "indy_amount": 1000000000,
+  "manager_utxo": "666c8b29a115d16a77fc0be87233de91ae7941ab822827d1c7a46967c3ef4a21#0",
+  "old_total_stake": 13081098710122,
+  "current_snapshot_ada": 1423157470784
+}

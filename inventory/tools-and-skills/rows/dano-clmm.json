@@ -1,0 +1,15 @@
+{
+  "coordinate": "open-tx3/dano-clmm",
+  "history": [],
+  "hosted_endpoint": "https://fluent.tx3.land/mcp",
+  "id": "dano-clmm",
+  "missing": [
+    "no journey record yet"
+  ],
+  "network": "preprod",
+  "operation": "swap_single_pool",
+  "protocol": "Dano Finance CLMM",
+  "registry_url": "https://tx3.land/protocol/open-tx3/dano-clmm",
+  "status": "outstanding",
+  "version": "0.1.1"
+}

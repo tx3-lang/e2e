@@ -1,0 +1,154 @@
+{
+  "title": "Protocol tools and Skills inventory",
+  "summary": "Which onboarded protocol an assistant can use through Tx3 Fluent. A complete row was checked from a clean client: a released Fluent image served the protocol's reviewed registration with one deployment selected, listed the operation's tool, returned the skill of the pinned artifact (its skill layer, by digest) and prepared the documented operation on the named network's public TRP, and the unsigned transaction's decoded effects matched the example. Nothing is signed or submitted. A row stays outstanding, with the reason named, until all of that holds for the version listed.",
+  "registry_page": "https://tx3.land/protocol/",
+  "fluent": {
+    "repository": "https://github.com/tx3-lang/tx3-fluent",
+    "self_hosting": "docs/self-hosting.md",
+    "hosted_endpoint": "https://fluent.tx3.land/mcp"
+  },
+  "diagnostic": {
+    "protocol": "transfer",
+    "party": "sender",
+    "address": "addr_test1vqhhz5yu4gwls7fn7hgqw7704evrd7ch86nuh06f7r0xe7sck59qg"
+  },
+  "protocols": [
+    {
+      "id": "transfer",
+      "protocol": "Transfer",
+      "coordinate": "open-tx3/transfer",
+      "version": "0.1.1",
+      "operation": "transfer",
+      "network": "preprod"
+    },
+    {
+      "id": "hydra-heads",
+      "protocol": "Hydra Heads",
+      "coordinate": "open-tx3/hydra-heads",
+      "version": "0.0.1",
+      "operation": "deposit",
+      "network": "preprod"
+    },
+    {
+      "id": "partner-chain-gov",
+      "protocol": "Partner Chain Governance",
+      "coordinate": "open-tx3/partner-chain-gov",
+      "version": "0.1.1",
+      "operation": "register_candidate",
+      "network": "preprod"
+    },
+    {
+      "id": "strike-staking",
+      "protocol": "Strike Staking",
+      "coordinate": "open-tx3/strike-staking",
+      "version": "0.2.0",
+      "operation": "stake",
+      "network": "mainnet"
+    },
+    {
+      "id": "bodega-market",
+      "protocol": "Bodega Market",
+      "coordinate": "open-tx3/bodega-market",
+      "version": "0.1.1",
+      "operation": "buy_position_yes",
+      "network": "mainnet"
+    },
+    {
+      "id": "fluid-aquarium",
+      "protocol": "Fluid Aquarium",
+      "coordinate": "open-tx3/fluid-aquarium",
+      "version": "0.1.1",
+      "operation": "create_babel_tank",
+      "network": "mainnet"
+    },
+    {
+      "id": "indigo",
+      "protocol": "Indigo",
+      "coordinate": "open-tx3/indigo",
+      "version": "3.0.1",
+      "operation": "create_staking",
+      "network": "mainnet"
+    },
+    {
+      "id": "vyfi",
+      "protocol": "VyFi",
+      "coordinate": "open-tx3/vyfi",
+      "version": "0.1.1",
+      "operation": "swap_a_to_b",
+      "network": "mainnet"
+    },
+    {
+      "id": "snek-fun",
+      "protocol": "Snek.fun",
+      "coordinate": "open-tx3/snek-fun",
+      "version": "0.1.1",
+      "operation": "place_buy_order",
+      "network": "mainnet"
+    },
+    {
+      "id": "githoney-bounties",
+      "protocol": "GitHoney Bounties",
+      "coordinate": "open-tx3/githoney-bounties",
+      "version": "0.1.1",
+      "operation": "assign_bounty",
+      "network": "preprod"
+    },
+    {
+      "id": "githoney-badges",
+      "protocol": "GitHoney Badges",
+      "coordinate": "open-tx3/githoney-badges",
+      "version": "0.1.1",
+      "operation": "mint_badge",
+      "network": "preprod"
+    },
+    {
+      "id": "asteria",
+      "protocol": "Asteria",
+      "coordinate": "open-tx3/asteria",
+      "version": "0.1.1",
+      "operation": "create_ship",
+      "network": "mainnet"
+    },
+    {
+      "id": "minswap-v2",
+      "protocol": "Minswap V2",
+      "coordinate": "open-tx3/minswap-v2",
+      "version": "0.1.1",
+      "operation": "place_exact_in_order",
+      "network": "preprod"
+    },
+    {
+      "id": "liqwid-v2",
+      "protocol": "Liqwid V2",
+      "coordinate": "open-tx3/liqwid-v2",
+      "version": "0.1.1",
+      "operation": "supply_ada",
+      "network": "preview"
+    },
+    {
+      "id": "wingriders-v2",
+      "protocol": "WingRiders V2",
+      "coordinate": "open-tx3/wingriders-v2",
+      "version": "0.1.1",
+      "operation": "place_swap_request",
+      "network": "mainnet"
+    },
+    {
+      "id": "dano-clmm",
+      "protocol": "Dano Finance CLMM",
+      "coordinate": "open-tx3/dano-clmm",
+      "version": "0.1.1",
+      "operation": "swap_single_pool",
+      "network": "preprod"
+    },
+    {
+      "id": "sundaeswap-v3",
+      "protocol": "SundaeSwap v3",
+      "coordinate": null,
+      "version": null,
+      "operation": null,
+      "network": null,
+      "outstanding": "no registered repository: SundaeSwap v3 has no onboarded protocol repository, so it has no release or registration"
+    }
+  ]
+}

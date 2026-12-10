@@ -1,0 +1,15 @@
+{
+  "coordinate": "open-tx3/asteria",
+  "history": [],
+  "hosted_endpoint": "https://fluent.tx3.land/mcp",
+  "id": "asteria",
+  "missing": [
+    "no journey record yet"
+  ],
+  "network": "mainnet",
+  "operation": "create_ship",
+  "protocol": "Asteria",
+  "registry_url": "https://tx3.land/protocol/open-tx3/asteria",
+  "status": "outstanding",
+  "version": "0.1.1"
+}

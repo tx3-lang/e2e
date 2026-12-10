@@ -1,0 +1,34 @@
+{
+  "network": "preprod",
+  "outputs": [
+    {
+      "effect": "deposit output",
+      "address": "addr_test1wqzrpsd0hdcyppdex67hl4fskhr8gqyupwzl6x884py54kqh56v08",
+      "lovelace": 11000000,
+      "assets": {},
+      "datum": [
+        {
+          "effect": "head id",
+          "path": "fields.0.bytes",
+          "equals": "6b4096a7c45383064b0531a126c456912d2d2b2ab5ebc4f93aac7a94"
+        },
+        {
+          "effect": "deadline",
+          "path": "fields.1.int",
+          "equals": 1796321266000
+        },
+        {
+          "effect": "deposited utxos",
+          "path": "fields.2.bytes",
+          "equals": "a1825820cd1342dfc6388c31c57876b1448565690fc62abd0c74b2f45e02b637ab7d3f4401a2005839003ec1e1e3df61c03efbbf70d5426609766f39527a04894ff9279723cf3ec1e1e3df61c03efbbf70d5426609766f39527a04894ff9279723cf011a00895440"
+        }
+      ]
+    }
+  ],
+  "signers": [
+    {
+      "effect": "participant signs",
+      "key_hash": "3ec1e1e3df61c03efbbf70d5426609766f39527a04894ff9279723cf"
+    }
+  ]
+}
