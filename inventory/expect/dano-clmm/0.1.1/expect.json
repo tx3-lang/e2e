@@ -10,11 +10,19 @@
           "path": "fields.11.int",
           "equals": 82357
         }
-      ]
+      ],
+      "lovelace": 486698217,
+      "assets": {
+        "04041c3c6ba87b33f2c9eb7f7dbeae3b26003c3e199d438bb99932a2.5f3deeda6aced9f31a8149e65f745c8bf158467b82ad6e3450803a1af119f62d": 1,
+        "834a15101873b4e1ddfaa830df46792913995d8738dcde34eda27905.665553444d": 1084717543
+      }
     },
     {
       "effect": "trader output",
-      "address": "addr_test1qq7ryz6elnkr7taz0ausqhq7aj2c9l605a34jcq9qhkrzvyg4crtgfpvxyrg6zqlfgq409m7ydc2a6smvy4mrp0g29msz8vk5s"
+      "address": "addr_test1qq7ryz6elnkr7taz0ausqhq7aj2c9l605a34jcq9qhkrzvyg4crtgfpvxyrg6zqlfgq409m7ydc2a6smvy4mrp0g29msz8vk5s",
+      "assets": {
+        "834a15101873b4e1ddfaa830df46792913995d8738dcde34eda27905.665553444d": 366101
+      }
     }
   ],
   "spends": [

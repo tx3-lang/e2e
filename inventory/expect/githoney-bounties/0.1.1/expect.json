@@ -25,7 +25,11 @@
           "path": "fields.6.map.0.v.map.0.v.int",
           "equals": 13000000
         }
-      ]
+      ],
+      "lovelace": 16000000,
+      "assets": {
+        "e9397bda221be6f98ec3a292a6d3957a633dc226bc48838768170c12.426f756e74795f3535": 1
+      }
     }
   ],
   "spends": [

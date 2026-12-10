@@ -106,7 +106,7 @@ jobs:
   publish:
     name: publish
     needs: [plan, verify]
-    if: always() && needs.plan.result == 'success'
+    if: ${{ !cancelled() && needs.plan.result == 'success' }}
     runs-on: ubuntu-latest
     permissions:
       contents: write

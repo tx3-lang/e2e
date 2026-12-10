@@ -3,11 +3,18 @@
   "outputs": [
     {
       "effect": "action successor",
-      "address": "addr_test1zrdr65772au040dcghd0u4w9lagydrk8th6m30e9caenw3atry0x5jr70sy0c55u0n0xjau2yfpegfmwpnvrpjx9spwsrt7c6x"
+      "address": "addr_test1zrdr65772au040dcghd0u4w9lagydrk8th6m30e9caenw3atry0x5jr70sy0c55u0n0xjau2yfpegfmwpnvrpjx9spwsrt7c6x",
+      "lovelace": 653422374153,
+      "assets": {
+        "af829f4472c3728307007831fa000e450883cfca4893d9ef535e8786.": 1
+      }
     },
     {
       "effect": "qada receipt",
-      "address": "addr_test1qq4wzrda3rpszr9s8gelyufs368ke45xk7c6nfk54rc66qxejl3lnzgadpq8arwkxmeg4wkncfpv09uhs8lqc8ugjl3qrmvklh"
+      "address": "addr_test1qq4wzrda3rpszr9s8gelyufs368ke45xk7c6nfk54rc66qxejl3lnzgadpq8arwkxmeg4wkncfpv09uhs8lqc8ugjl3qrmvklh",
+      "assets": {
+        "50e015ec8204db83a4f57aa9ee40ce6ea157e3b7335a149fafe3f370.": 4305236194
+      }
     }
   ],
   "spends": [

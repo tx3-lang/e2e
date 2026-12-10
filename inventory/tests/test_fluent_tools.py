@@ -13,6 +13,7 @@ import sys
 import tempfile
 import threading
 import unittest
+import unittest.mock
 from pathlib import Path
 
 from support import FIXTURES
@@ -47,6 +48,8 @@ manifest_digest = "{MANIFEST_DIGEST}"
 [artifact]
 tii_digest = "{TII_DIGEST}"
 """
+# Hypothetical: the iteration-2 Fluent never names an amount or a remedy (OPAQUE is its fixed reply),
+# so this stands for the answer an upstream fix would give, to exercise the passing grade.
 ACTIONABLE = {"code": "insufficient_funds",
               "message": "insufficient funds: the sender holds 0 lovelace and needs 2,170,000 lovelace; "
                          "fund the address, or lower the amount",
@@ -182,6 +185,65 @@ class Inventory(unittest.TestCase):
         rec["identity"] = dict(rec["identity"], version="0.1.0")
         self.store(rec)
         self.assertEqual(self.row()["missing"], ["stale version: the latest journey ran 0.1.0; rerun it for 0.1.1"])
+
+    def test_a_record_for_another_operation_network_or_tool_is_not_complete(self):
+        cfg = inventory.load(self.root / "protocols.json")
+        proto = next(p for p in cfg["protocols"] if p["id"] == "transfer")
+        rec, _ = self.evaluate()
+        rec["_file"] = "evidence/transfer/x.json"
+        self.assertEqual(fluent_tools.build_row(cfg, proto, [rec])["status"], "complete")
+        cases = {
+            "operation": ({"identity": dict(rec["identity"], operation="create_cdp")},
+                          "other operation: the latest journey ran create_cdp; the inventory names transfer"),
+            "network": ({"identity": dict(rec["identity"], network="mainnet")},
+                        "other network: the latest journey ran mainnet; the inventory names preprod"),
+            "tool": ({"tool_name": "transfer_mainnet_create_cdp"},
+                     "other tool: the latest journey called transfer_mainnet_create_cdp, not transfer_preprod_transfer"),
+        }
+        for name, (change, gap) in cases.items():
+            with self.subTest(name):
+                row = fluent_tools.build_row(cfg, proto, [dict(rec, **change)])
+                self.assertEqual((row["status"], row["missing"]), ("outstanding", [gap]))
+        tool_less = dict(rec, tool_name=None)
+        self.assertIn("other tool: the latest journey called None, not transfer_preprod_transfer",
+                      fluent_tools.build_row(cfg, proto, [tool_less])["missing"])
+
+    def test_every_example_loads_and_states_checkable_effects(self):
+        empty = {"outputs": [], "inputs": [], "reference_inputs": [], "required_signers": [], "mint": {}}
+        cfg = inventory.load(fluent_tools.DEFAULT_ROOT / "protocols.json")
+        for proto in (p for p in cfg["protocols"] if not p.get("outstanding")):
+            with self.subTest(proto["id"]):
+                example = fluent_tools.INVENTORY / "expect" / proto["id"] / proto["version"]
+                self.assertIsInstance(inventory.load(example / "inputs.json"), dict)
+                expect = inventory.load(example / "expect.json")
+                self.assertEqual(expect["network"], proto["network"])
+                self.assertTrue(inventory.compare(empty, expect))
+        examples = sorted(fluent_tools.INVENTORY.glob("expect/*/*/*.json"))
+        self.assertEqual({p.name for p in examples}, {"inputs.json", "expect.json"})
+        for path in examples:
+            with self.subTest(str(path.relative_to(fluent_tools.INVENTORY))):
+                inventory.load(path)
+
+    def test_an_unreadable_example_still_writes_an_outstanding_record(self):
+        out = self.dir / "evidence"
+        data = self.dir / "data"
+        data.mkdir()
+        broken = self.dir / "inventory"
+        shutil.copytree(fluent_tools.INVENTORY / "tools-and-skills", broken / "tools-and-skills",
+                        ignore=shutil.ignore_patterns("evidence", "rows"))
+        example = broken / "expect" / "transfer" / "0.1.1"
+        example.mkdir(parents=True)
+        (example / "inputs.json").write_text('{"sender": ')
+        with unittest.mock.patch.object(fluent_tools, "INVENTORY", broken), \
+                contextlib.redirect_stdout(io.StringIO()):
+            code = fluent_tools.main(["--root", str(broken / "tools-and-skills"), "journey", "--protocol", "transfer",
+                                      "--image", "ghcr.io/tx3-lang/tx3-fluent:sha-1ba8047", "--ref", "1" * 40,
+                                      "--out", str(out), "--data", str(data), "--registrations", str(self.regs),
+                                      "--date", DATE, "--", "false"])
+        rec = inventory.load(out / "tools.json")
+        self.assertEqual((code, rec["result"], rec["protocol"]), (1, "outstanding", "transfer"))
+        self.assertEqual((rec["identity"]["operation"], rec["identity"]["network"]), ("transfer", "preprod"))
+        self.assertTrue(rec["reason"].startswith("the journey failed: JSONDecodeError"), rec["reason"])
 
     def test_resolver_error(self):
         t = transcript()

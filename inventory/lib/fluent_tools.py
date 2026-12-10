@@ -50,19 +50,25 @@ def manifest_fields(text: str) -> dict:
     return fields
 
 
+def base_spec(proto: dict, fluent: dict) -> dict:
+    """The identity the inventory names for a protocol, enough to write a record when nothing else loads."""
+    scope, _, name = (proto.get("coordinate") or "/").partition("/")
+    ident = {"scope": scope, "name": name, "version": proto.get("version"), "network": proto.get("network"),
+             "operation": proto.get("operation")}
+    return {"protocol": proto["id"], "identity": ident, "fluent": fluent}
+
+
 def build_spec(root: Path, pid: str, registrations: Path, fluent: dict) -> dict:
     """The journey's input: the inventory's row, the reviewed registration serving it and the example.
     `missing` names why the row cannot run: no registration, or one for another version."""
     cfg = load(root / "protocols.json")
     proto = next(p for p in cfg["protocols"] if p["id"] == pid)
-    scope, name = proto["coordinate"].split("/")
-    ident = {"scope": scope, "name": name, "version": proto["version"], "network": proto["network"],
-             "operation": proto["operation"]}
+    spec = base_spec(proto, fluent)
+    ident = spec["identity"]
     example = INVENTORY / "expect" / pid / proto["version"]
-    spec = {"protocol": pid, "identity": ident, "fluent": fluent,
-            "inputs": load(example / "inputs.json") if (example / "inputs.json").exists() else None,
-            "expect": load(example / "expect.json") if (example / "expect.json").exists() else None,
-            "diagnostic": cfg["diagnostic"] if cfg["diagnostic"]["protocol"] == pid else None}
+    spec.update(inputs=load(example / "inputs.json") if (example / "inputs.json").exists() else None,
+                expect=load(example / "expect.json") if (example / "expect.json").exists() else None,
+                diagnostic=cfg["diagnostic"] if cfg["diagnostic"]["protocol"] == pid else None)
     found = [(path.parent, manifest_fields(path.read_text()))
              for path in sorted(registrations.glob("*/registration.toml"))]
     found = [(bundle, f) for bundle, f in found if f"{f.get('protocol.scope')}/{f.get('protocol.name')}" == proto["coordinate"]]
@@ -292,14 +298,14 @@ def journey(args, command) -> dict:
     """Run one protocol's journey and write its record (and CBOR) into `args.out`."""
     fluent = {"image": args.image, "image_digest": args.image_digest or None, "ref": args.ref,
               "commit": args.commit or None, "run_url": args.run_url or None}
-    spec = build_spec(args.root, args.protocol, args.registrations, fluent)
-    date, tx = args.date or now(), None
-    if args.error or spec.get("missing"):
-        rec = base_record(spec, date, args.error or spec["missing"])
-    elif spec["inputs"] is None:
-        rec = base_record(spec, date, f"no example inputs for {args.protocol} {spec['identity']['version']}")
-    else:
-        try:
+    date, tx, spec = args.date or now(), None, None
+    try:
+        spec = build_spec(args.root, args.protocol, args.registrations, fluent)
+        if args.error or spec.get("missing"):
+            rec = base_record(spec, date, args.error or spec["missing"])
+        elif spec["inputs"] is None:
+            rec = base_record(spec, date, f"no example inputs for {args.protocol} {spec['identity']['version']}")
+        else:
             skill = skill_layer(spec)
             shutil.copytree(args.registrations, args.data / "registrations", dirs_exist_ok=True)
             (args.data / "fluent.toml").write_text(fluent_config(spec, args.data_root))
@@ -309,8 +315,11 @@ def journey(args, command) -> dict:
             if args.transcript:
                 args.transcript.write_text(dump(transcript))
             rec, tx = evaluate(spec, transcript, skill, date)
-        except Exception as err:  # noqa: BLE001 - every failure still leaves an outstanding record
-            rec = base_record(spec, date, f"the journey failed: {type(err).__name__}: {err}")
+    except Exception as err:  # noqa: BLE001 - every failure still leaves an outstanding record
+        if spec is None:  # the example or a registration did not load: record what protocols.json names
+            proto = next(p for p in load(args.root / "protocols.json")["protocols"] if p["id"] == args.protocol)
+            spec = base_spec(proto, fluent)
+        rec = base_record(spec, date, args.error or f"the journey failed: {type(err).__name__}: {err}")
     args.out.mkdir(parents=True, exist_ok=True)
     if tx and rec.get("cbor"):
         (args.out / "cbor").mkdir(exist_ok=True)
@@ -350,6 +359,13 @@ def build_row(cfg: dict, proto: dict, stored: list) -> dict:
         if ident.get("version") != proto["version"]:
             row["missing"].append(f"stale version: the latest journey ran {ident.get('version')}; "
                                   f"rerun it for {proto['version']}")
+        for key in ("operation", "network"):
+            if ident.get(key) != proto[key]:
+                row["missing"].append(f"other {key}: the latest journey ran {ident.get(key)}; "
+                                      f"the inventory names {proto[key]}")
+        tool = f"{reg.get('slug')}_{proto['network']}_{proto['operation']}"
+        if (rec.get("tool_name") or rec.get("result") == "pass") and rec.get("tool_name") != tool:
+            row["missing"].append(f"other tool: the latest journey called {rec.get('tool_name')}, not {tool}")
         if rec.get("result") != "pass":
             row["missing"].append(rec.get("reason") or f"result {rec.get('result', 'absent')}")
         else:
