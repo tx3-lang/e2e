@@ -41,6 +41,18 @@ class Complete(unittest.TestCase):
         records = replace(complete_records(identity()), "release", sign_off=None)
         r = row(records)
         self.assertEqual((r["status"], r["sign_off"]), ("complete", None))
+        cfg = dict(CONFIG, title="T", summary="S")
+        baseline = dict(BASELINE, summary="B", registry_page="https://tx3.land/protocol/")
+        text = inventory.render_markdown(cfg, baseline, [r])
+        self.assertIn("| sign-off | absent (receipt kept internally) |", text)
+
+    def test_undated_sign_off_renders_without_a_date(self):
+        records = replace(complete_records(identity()), "release", sign_off={"status": "recorded"})
+        r = row(records)
+        cfg = dict(CONFIG, title="T", summary="S")
+        baseline = dict(BASELINE, summary="B", registry_page="https://tx3.land/protocol/")
+        text = inventory.render_markdown(cfg, baseline, [r])
+        self.assertIn("| sign-off | recorded (receipt kept internally) |", text)
 
     def test_test_date_outside_the_period_is_flagged_not_hidden(self):
         r = row(complete_records(identity(), day="2026-12-02"))
