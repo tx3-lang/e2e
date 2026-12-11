@@ -1,0 +1,22 @@
+{
+  "ci_run": "https://github.com/open-tx3/liqwid-protocols/actions/runs/48568522799",
+  "date": "2026-12-10T14:30:00Z",
+  "identity": {
+    "git_sha": "8d4e6f28dda3eee3d8b5f3b702d50d71cf8fe634",
+    "manifest_digest": "sha256:4755370d67d34aa571756ae1605f7db7fe4173ef1a0bd6a29ffdbb385f19fd0e",
+    "name": "liqwid-v2",
+    "network": "preview",
+    "operation": "supply_ada",
+    "scope": "open-tx3",
+    "tii_digest": "sha256:3c959f91250fe6389240042952cf8a64e7bde7ecd1f597fcd75df39016e8d42c",
+    "version": "0.1.1"
+  },
+  "kind": "release",
+  "registry_url": "https://tx3.land/protocol/open-tx3/liqwid-v2",
+  "sign_off": {
+    "date": "2026-12-10",
+    "status": "not requested"
+  },
+  "source_tag": "v0.1.1",
+  "source_url": "https://github.com/open-tx3/liqwid-protocols/tree/v0.1.1/liqwid-v2"
+}

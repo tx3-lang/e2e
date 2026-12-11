@@ -1,22 +1,53 @@
 {
   "coordinate": "open-tx3/dano-clmm",
   "evidence": {},
-  "history": [],
+  "history": [
+    {
+      "date": "2026-12-10T14:32:00Z",
+      "file": "evidence/dano-clmm/20261210T143200Z-release.json",
+      "kind": "release",
+      "reason": null,
+      "result": null,
+      "version": "0.1.1"
+    },
+    {
+      "date": "2026-12-11T00:40:00Z",
+      "file": "evidence/dano-clmm/20261211T004000Z-reconciliation.json",
+      "kind": "reconciliation",
+      "reason": null,
+      "result": "new",
+      "version": null
+    }
+  ],
   "id": "dano-clmm",
-  "identity": null,
+  "identity": {
+    "git_sha": "fac5120a02ba15c7394860cf8c8034326627d9ca",
+    "manifest_digest": "sha256:b282fff3a30997ff89e9e50dc05d30408c06d66418d97e2857a64ff499fa3823",
+    "name": "dano-clmm",
+    "network": "preprod",
+    "operation": "swap_single_pool",
+    "scope": "open-tx3",
+    "tii_digest": "sha256:d976d99a2cd1e5c4b9798ab576f82fb173d783e8374386274bc5902f2dd22c7d",
+    "version": "0.1.1"
+  },
   "missing": [
-    "release: no publication-pass record yet (version, digests, source tag, CI run, sign-off)",
-    "reconciliation: identity not yet checked against existing source, the historical catalog and every live registry namespace",
-    "resolution: waits on the release",
-    "clients: waits on the release",
-    "docs: waits on the release",
-    "tools: waits on the release",
-    "registry: waits on the release"
+    "release: owner sign-off drafted; the publication pass records it",
+    "resolution: no evidence for 0.1.1 yet",
+    "clients: no evidence for 0.1.1 yet",
+    "docs: no evidence for 0.1.1 yet",
+    "tools: no evidence for 0.1.1 yet",
+    "registry: no evidence for 0.1.1 yet"
   ],
   "network": "preprod",
   "operation": "swap_single_pool",
   "protocol": "Dano Finance",
-  "release": null,
+  "release": {
+    "ci_run": "https://github.com/open-tx3/dano-protocols/actions/runs/48568819728",
+    "date": "2026-12-10T14:32:00Z",
+    "registry_url": "https://tx3.land/protocol/open-tx3/dano-clmm",
+    "source_tag": "v0.1.1",
+    "source_url": "https://github.com/open-tx3/dano-protocols/tree/v0.1.1/dano-clmm"
+  },
   "selection": {
     "active wallets": {
       "gap": "no public active-wallet count found at the 2026-11-24 screening"
@@ -30,7 +61,7 @@
       "gap": "no DefiLlama figure recorded in the 2026-11-23 to 2026-11-24 snapshots"
     }
   },
-  "sign_off": null,
+  "sign_off": "drafted",
   "status": "outstanding",
   "team": "Dano Finance (Danogo)",
   "test_date": null,

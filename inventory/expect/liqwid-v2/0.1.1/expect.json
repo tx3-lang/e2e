@@ -1,0 +1,73 @@
+{
+  "network": "preview",
+  "outputs": [
+    {
+      "effect": "action successor",
+      "address": "addr_test1zrdr65772au040dcghd0u4w9lagydrk8th6m30e9caenw3atry0x5jr70sy0c55u0n0xjau2yfpegfmwpnvrpjx9spwsrt7c6x",
+      "lovelace_parts": {
+        "action UTxO": 659399801058,
+        "supplied": 100000000
+      },
+      "assets": {
+        "af829f4472c3728307007831fa000e450883cfca4893d9ef535e8786.": 1
+      },
+      "datum": [
+        {
+          "effect": "batch supplied lovelace",
+          "path": "list.0.list.0.int",
+          "equals": 100000000
+        },
+        {
+          "effect": "batch qADA minted",
+          "path": "list.0.list.1.int",
+          "equals": 4301958468
+        },
+        {
+          "effect": "batch marker kept",
+          "path": "list.1.int",
+          "equals": 610400975
+        }
+      ]
+    },
+    {
+      "effect": "qADA receipt",
+      "address": "addr_test1qq4wzrda3rpszr9s8gelyufs368ke45xk7c6nfk54rc66qxejl3lnzgadpq8arwkxmeg4wkncfpv09uhs8lqc8ugjl3qrmvklh",
+      "assets": {
+        "50e015ec8204db83a4f57aa9ee40ce6ea157e3b7335a149fafe3f370.": 4301958468
+      }
+    }
+  ],
+  "spends": [
+    {
+      "effect": "action UTxO",
+      "ref": "b31366da4a620e8c7b4d8c2158038be0e0882aad6989ed7fb8ee55ab792df150#3"
+    }
+  ],
+  "references": [
+    {
+      "effect": "market state (exchange rate)",
+      "ref": "b31366da4a620e8c7b4d8c2158038be0e0882aad6989ed7fb8ee55ab792df150#1"
+    },
+    {
+      "effect": "market parameters",
+      "ref": "b9af3228334c52d2d20fc0efea18f0ee543836d1d33920e02069a05aea2d72aa#0"
+    },
+    {
+      "effect": "action validator script",
+      "ref": "04dd9fbaa2305b1309843542821c580c724b4bec518d6d6280ec9ac6cdc6f0c9#0"
+    }
+  ],
+  "mint": [
+    {
+      "effect": "qADA minted = floor(supplied x qADA supply / underlying lovelace)",
+      "unit": "50e015ec8204db83a4f57aa9ee40ce6ea157e3b7335a149fafe3f370.",
+      "amount": 4301958468
+    }
+  ],
+  "signers": [
+    {
+      "effect": "supplier signs",
+      "key_hash": "2ae10dbd88c3010cb03a33f271308e8f6cd686b7b1a9a6d4a8f1ad00"
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "network": "mainnet",
+  "outputs": [
+    {
+      "effect": "swap request",
+      "address": "addr1w8qnfkpe5e99m7umz4vxnmelxs5qw5dxytmfjk964rla98q605wte",
+      "lovelace_parts": {
+        "offered": 252000000,
+        "oil": 2000000,
+        "agent fee": 2000000
+      },
+      "assets": {},
+      "datum": [
+        {
+          "effect": "oil",
+          "path": "fields.0.int",
+          "equals": 2000000
+        },
+        {
+          "effect": "beneficiary payment key",
+          "path": "fields.1.fields.0.fields.0.bytes",
+          "equals": "71692fcab70aa1574a340333b401fe2452222fd4a11a6227f1e61dba"
+        },
+        {
+          "effect": "beneficiary stake key",
+          "path": "fields.1.fields.1.fields.0.fields.0.fields.0.bytes",
+          "equals": "513afdfa631a0e6c5709380006fde366f8b5b24e49866f615971d9df"
+        },
+        {
+          "effect": "owner payment key",
+          "path": "fields.2.fields.0.fields.0.bytes",
+          "equals": "71692fcab70aa1574a340333b401fe2452222fd4a11a6227f1e61dba"
+        },
+        {
+          "effect": "owner stake key",
+          "path": "fields.2.fields.1.fields.0.fields.0.fields.0.bytes",
+          "equals": "513afdfa631a0e6c5709380006fde366f8b5b24e49866f615971d9df"
+        },
+        {
+          "effect": "compensation datum type: none",
+          "path": "fields.4.constructor",
+          "equals": 0
+        },
+        {
+          "effect": "deadline (POSIX ms)",
+          "path": "fields.5.int",
+          "equals": 1801353600000
+        },
+        {
+          "effect": "asset A: ADA policy",
+          "path": "fields.6.bytes",
+          "equals": ""
+        },
+        {
+          "effect": "asset A: ADA name",
+          "path": "fields.7.bytes",
+          "equals": ""
+        },
+        {
+          "effect": "asset B: SNEK policy",
+          "path": "fields.8.bytes",
+          "equals": "279c909f348e533da5808898f87f9a14bb2c3dfbbacccd631d927a3f"
+        },
+        {
+          "effect": "asset B: SNEK name",
+          "path": "fields.9.bytes",
+          "equals": "534e454b"
+        },
+        {
+          "effect": "action: swap A to B",
+          "path": "fields.10.fields.0.constructor",
+          "equals": 0
+        },
+        {
+          "effect": "minimum SNEK wanted",
+          "path": "fields.10.fields.1.int",
+          "equals": 87974
+        },
+        {
+          "effect": "A scale",
+          "path": "fields.11.int",
+          "equals": 1
+        },
+        {
+          "effect": "B scale",
+          "path": "fields.12.int",
+          "equals": 1
+        }
+      ]
+    }
+  ],
+  "signers": [
+    {
+      "effect": "owner signs",
+      "key_hash": "71692fcab70aa1574a340333b401fe2452222fd4a11a6227f1e61dba"
+    }
+  ]
+}

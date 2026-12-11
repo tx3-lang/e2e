@@ -1,22 +1,53 @@
 {
   "coordinate": "open-tx3/wingriders-v2",
   "evidence": {},
-  "history": [],
+  "history": [
+    {
+      "date": "2026-12-10T14:31:00Z",
+      "file": "evidence/wingriders-v2/20261210T143100Z-release.json",
+      "kind": "release",
+      "reason": null,
+      "result": null,
+      "version": "0.1.1"
+    },
+    {
+      "date": "2026-12-11T00:40:00Z",
+      "file": "evidence/wingriders-v2/20261211T004000Z-reconciliation.json",
+      "kind": "reconciliation",
+      "reason": null,
+      "result": "new",
+      "version": null
+    }
+  ],
   "id": "wingriders-v2",
-  "identity": null,
+  "identity": {
+    "git_sha": "8df0a3a4ef29c36cb670a0c1bad158d0098fddfb",
+    "manifest_digest": "sha256:81e7cfbdad9e61df477b71d2825e27d9089c1bf11a78a3fa0551a87dbccfeb5e",
+    "name": "wingriders-v2",
+    "network": "mainnet",
+    "operation": "place_swap_request",
+    "scope": "open-tx3",
+    "tii_digest": "sha256:b69e249d79556ddd30feba75c5d0cf3cf8c034eb08ecd79fd6414266f85d3b1f",
+    "version": "0.1.1"
+  },
   "missing": [
-    "release: no publication-pass record yet (version, digests, source tag, CI run, sign-off)",
-    "reconciliation: identity not yet checked against existing source, the historical catalog and every live registry namespace",
-    "resolution: waits on the release",
-    "clients: waits on the release",
-    "docs: waits on the release",
-    "tools: waits on the release",
-    "registry: waits on the release"
+    "release: owner sign-off not requested; the publication pass records it",
+    "resolution: no evidence for 0.1.1 yet",
+    "clients: no evidence for 0.1.1 yet",
+    "docs: no evidence for 0.1.1 yet",
+    "tools: no evidence for 0.1.1 yet",
+    "registry: no evidence for 0.1.1 yet"
   ],
   "network": "mainnet",
   "operation": "place_swap_request",
   "protocol": "WingRiders V2",
-  "release": null,
+  "release": {
+    "ci_run": "https://github.com/open-tx3/wingriders-protocols/actions/runs/48568664826",
+    "date": "2026-12-10T14:31:00Z",
+    "registry_url": "https://tx3.land/protocol/open-tx3/wingriders-v2",
+    "source_tag": "v0.1.1",
+    "source_url": "https://github.com/open-tx3/wingriders-protocols/tree/v0.1.1/wingriders-v2"
+  },
   "selection": {
     "active wallets": {
       "as_of": "read by 2026-11-24; the source shows no snapshot date",
@@ -34,7 +65,7 @@
       "value": "about $0.71M"
     }
   },
-  "sign_off": null,
+  "sign_off": "not requested",
   "status": "outstanding",
   "team": "WingRiders",
   "test_date": null,

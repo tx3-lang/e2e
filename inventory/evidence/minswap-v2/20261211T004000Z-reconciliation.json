@@ -1,0 +1,27 @@
+{
+  "aliases": [
+    "Minswap",
+    "Minswap V2",
+    "minswap-dex-v2"
+  ],
+  "catalog_url": "https://oci.tx3.land/v2/_catalog",
+  "checked": [
+    "existing source",
+    "historical catalog",
+    "all registry namespaces"
+  ],
+  "coordinate": "open-tx3/minswap-v2",
+  "date": "2026-12-11T00:40:00Z",
+  "findings": [
+    "live catalog: 17 repositories in 2 namespaces; open-tx3/minswap-v2 is the only entry for this protocol and its aliases, and the other 16 are the 13 baseline entries and the other three new protocols",
+    "historical catalog: absent from the 13 registry entries of the Milestone 1.1 pack (5 Catalyst Fund 14, 8 Milestone 1.1)",
+    "existing source: no Tx3 source for this protocol or its aliases in the open-tx3 and tx3-lang organizations other than open-tx3/minswap-protocols, which this release is built from",
+    "baseline: not one of the 5 Catalyst Fund 14 or 8 Milestone 1.1 entries, which stay separate and are not counted"
+  ],
+  "kind": "reconciliation",
+  "registry_namespaces": [
+    "open-tx3",
+    "sundaeswap-finance"
+  ],
+  "result": "new"
+}
