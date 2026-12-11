@@ -1,22 +1,52 @@
 {
   "coordinate": "open-tx3/minswap-v2",
   "evidence": {},
-  "history": [],
+  "history": [
+    {
+      "date": "2026-12-10T14:29:00Z",
+      "file": "evidence/minswap-v2/20261210T142900Z-release.json",
+      "kind": "release",
+      "reason": null,
+      "result": null,
+      "version": "0.1.1"
+    },
+    {
+      "date": "2026-12-11T00:40:00Z",
+      "file": "evidence/minswap-v2/20261211T004000Z-reconciliation.json",
+      "kind": "reconciliation",
+      "reason": null,
+      "result": "new",
+      "version": null
+    }
+  ],
   "id": "minswap-v2",
-  "identity": null,
+  "identity": {
+    "git_sha": "49c5f8e853e6d93cd57f6b7384593339e2f9bade",
+    "manifest_digest": "sha256:15ad601c4b434643453067af8df5bd0183ee091a65d51cd7d71b326b1e82cc0c",
+    "name": "minswap-v2",
+    "network": "preprod",
+    "operation": "place_exact_in_order",
+    "scope": "open-tx3",
+    "tii_digest": "sha256:e7c1d647f5c24c329131bda319668c2e698977298e7f996d5d15521e41e0149d",
+    "version": "0.1.1"
+  },
   "missing": [
-    "release: no publication-pass record yet (version, digests, source tag, CI run)",
-    "reconciliation: identity not yet checked against existing source, the historical catalog and every live registry namespace",
-    "resolution: waits on the release",
-    "clients: waits on the release",
-    "docs: waits on the release",
-    "tools: waits on the release",
-    "registry: waits on the release"
+    "resolution: no evidence for 0.1.1 yet",
+    "clients: no evidence for 0.1.1 yet",
+    "docs: no evidence for 0.1.1 yet",
+    "tools: no evidence for 0.1.1 yet",
+    "registry: no evidence for 0.1.1 yet"
   ],
   "network": "preprod",
   "operation": "place_exact_in_order",
   "protocol": "Minswap V2",
-  "release": null,
+  "release": {
+    "ci_run": "https://github.com/open-tx3/minswap-protocols/actions/runs/48568366346",
+    "date": "2026-12-10T14:29:00Z",
+    "registry_url": "https://tx3.land/protocol/open-tx3/minswap-v2",
+    "source_tag": "v0.1.1",
+    "source_url": "https://github.com/open-tx3/minswap-protocols/tree/v0.1.1/minswap-v2"
+  },
   "selection": {
     "active wallets": {
       "as_of": "read by 2026-11-24; the source shows no snapshot date",
@@ -34,8 +64,8 @@
       "value": "about $11.7M"
     }
   },
-  "sign_off": null,
-  "sign_off_date": null,
+  "sign_off": "drafted",
+  "sign_off_date": "2026-12-10",
   "status": "outstanding",
   "team": "Minswap",
   "test_date": null,

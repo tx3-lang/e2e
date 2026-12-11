@@ -285,7 +285,7 @@ class Inventory(unittest.TestCase):
                          ["asteria updated: ship counter increased", "asteria updated: shipyard policy kept"])
         before = {"list": [{"list": [{"int": 0}] * 5}, {"int": 610400975}]}
         self.assertEqual(failures("liqwid-v2", "action successor", datum=before),
-                         ["action successor: supplied total", "action successor: minted total"])
+                         ["action successor: batch supplied lovelace", "action successor: batch qADA minted"])
         expect = inventory.load(fluent_tools.INVENTORY / "expect" / "asteria" / "0.1.1" / "expect.json")
         summary = dict(satisfying(expect), inputs=[])
         self.assertEqual([c["effect"] for c in inventory.compare(summary, expect) if not c["passed"]],
@@ -318,6 +318,18 @@ class Inventory(unittest.TestCase):
         self.assertEqual((code, rec["result"], rec["protocol"]), (1, "outstanding", "transfer"))
         self.assertEqual((rec["identity"]["operation"], rec["identity"]["network"]), ("transfer", "preprod"))
         self.assertTrue(rec["reason"].startswith("the journey failed: JSONDecodeError"), rec["reason"])
+
+    def test_the_journey_sends_clock_inputs_fixed_at_its_date(self):
+        out = self.dir / "evidence"
+        with contextlib.redirect_stdout(io.StringIO()):
+            fluent_tools.main(["--root", str(fluent_tools.DEFAULT_ROOT), "journey", "--protocol", "dano-clmm",
+                               "--image", "ghcr.io/tx3-lang/tx3-fluent:sha-1ba8047", "--ref", "1" * 40,
+                               "--out", str(out), "--data", str(self.dir / "data"),
+                               "--registrations", str(self.regs), "--date", DATE, "--error", "offline", "--", "false"])
+        inputs = inventory.load(out / "tools.json")["inputs"]
+        slot = inventory.slot_at("preprod", DATE)
+        self.assertEqual((inputs["since_slot"], inputs["until_slot"]), (slot - 120, slot + 240))
+        self.assertIsInstance(inputs["current_epoch"], int)
 
     def test_resolver_error(self):
         t = transcript()

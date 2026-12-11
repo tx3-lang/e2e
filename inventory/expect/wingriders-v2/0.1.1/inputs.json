@@ -3,6 +3,6 @@
   "owner_pkh": "71692fcab70aa1574a340333b401fe2452222fd4a11a6227f1e61dba",
   "owner_stake_key": "513afdfa631a0e6c5709380006fde366f8b5b24e49866f615971d9df",
   "offer_lovelace": 252000000,
-  "min_receive": 89185,
-  "deadline_ms": 1795499508453
+  "min_receive": 87974,
+  "deadline_ms": 1801353600000
 }

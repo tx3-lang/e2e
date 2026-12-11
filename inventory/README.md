@@ -10,10 +10,10 @@ New protocols complete: 0 of 4. Each new identity counts once across networks an
 
 | Protocol | Team | Operation | Network | Release | Status | Test date |
 |---|---|---|---|---|---|---|
-| [Minswap V2](#minswap-v2) | Minswap | `place_exact_in_order` | preprod | `open-tx3/minswap-v2` unreleased | outstanding (7) | - |
-| [Liqwid V2](#liqwid-v2) | Liqwid | `supply_ada` | preview | `open-tx3/liqwid-v2` unreleased | outstanding (7) | - |
-| [WingRiders V2](#wingriders-v2) | WingRiders | `place_swap_request` | mainnet | `open-tx3/wingriders-v2` unreleased | outstanding (7) | - |
-| [Dano Finance](#dano-clmm) | Dano Finance (Danogo) | `swap_single_pool` | preprod | `open-tx3/dano-clmm` unreleased | outstanding (7) | - |
+| [Minswap V2](#minswap-v2) | Minswap | `place_exact_in_order` | preprod | `open-tx3/minswap-v2:0.1.1` | outstanding (5) | - |
+| [Liqwid V2](#liqwid-v2) | Liqwid | `supply_ada` | preview | `open-tx3/liqwid-v2:0.1.1` | outstanding (5) | - |
+| [WingRiders V2](#wingriders-v2) | WingRiders | `place_swap_request` | mainnet | `open-tx3/wingriders-v2:0.1.1` | outstanding (5) | - |
+| [Dano Finance](#dano-clmm) | Dano Finance (Danogo) | `swap_single_pool` | preprod | `open-tx3/dano-clmm:0.1.1` | outstanding (5) | - |
 
 <a id="minswap-v2"></a>
 ## Minswap V2
@@ -22,19 +22,39 @@ Team: Minswap. Operation `place_exact_in_order` on preprod, coordinate `open-tx3
 
 Outstanding:
 
-- release: no publication-pass record yet (version, digests, source tag, CI run)
-- reconciliation: identity not yet checked against existing source, the historical catalog and every live registry namespace
-- resolution: waits on the release
-- clients: waits on the release
-- docs: waits on the release
-- tools: waits on the release
-- registry: waits on the release
+- resolution: no evidence for 0.1.1 yet
+- clients: no evidence for 0.1.1 yet
+- docs: no evidence for 0.1.1 yet
+- tools: no evidence for 0.1.1 yet
+- registry: no evidence for 0.1.1 yet
+
+| Field | Value |
+|---|---|
+| scope | `open-tx3` |
+| name | `minswap-v2` |
+| version | `0.1.1` |
+| manifest_digest | `sha256:15ad601c4b434643453067af8df5bd0183ee091a65d51cd7d71b326b1e82cc0c` |
+| tii_digest | `sha256:e7c1d647f5c24c329131bda319668c2e698977298e7f996d5d15521e41e0149d` |
+| git_sha | `49c5f8e853e6d93cd57f6b7384593339e2f9bade` |
+| network | `preprod` |
+| operation | `place_exact_in_order` |
+| date | 2026-12-10T14:29:00Z |
+| source_tag | v0.1.1 |
+| source_url | https://github.com/open-tx3/minswap-protocols/tree/v0.1.1/minswap-v2 |
+| ci_run | https://github.com/open-tx3/minswap-protocols/actions/runs/48568366346 |
+| registry_url | https://tx3.land/protocol/open-tx3/minswap-v2 |
+| sign-off | drafted (2026-12-10; receipt kept internally) |
 
 Selection evidence:
 
 - activity: 162,169 transactions (whole dapp) in the 30 days to 2026-11-15 (2026-11-15; [source](https://cardano.org/apps/leaderboard/))
 - tvl: about $11.7M (DefiLlama snapshots of 2026-11-23 to 2026-11-24; [source](https://defillama.com/chain/cardano))
 - active wallets: about 6,400 (Minswap V2, rolling count) (read by 2026-11-24; the source shows no snapshot date; [source](https://poolflow.net/markets))
+
+| Date | Kind | Version | Result | Diagnosis |
+|---|---|---|---|---|
+| 2026-12-10T14:29:00Z | [release](evidence/minswap-v2/20261210T142900Z-release.json) | 0.1.1 | - |  |
+| 2026-12-11T00:40:00Z | [reconciliation](evidence/minswap-v2/20261211T004000Z-reconciliation.json) | - | new |  |
 
 <a id="liqwid-v2"></a>
 ## Liqwid V2
@@ -43,19 +63,39 @@ Team: Liqwid. Operation `supply_ada` on preview, coordinate `open-tx3/liqwid-v2`
 
 Outstanding:
 
-- release: no publication-pass record yet (version, digests, source tag, CI run)
-- reconciliation: identity not yet checked against existing source, the historical catalog and every live registry namespace
-- resolution: waits on the release
-- clients: waits on the release
-- docs: waits on the release
-- tools: waits on the release
-- registry: waits on the release
+- resolution: no evidence for 0.1.1 yet
+- clients: no evidence for 0.1.1 yet
+- docs: no evidence for 0.1.1 yet
+- tools: no evidence for 0.1.1 yet
+- registry: no evidence for 0.1.1 yet
+
+| Field | Value |
+|---|---|
+| scope | `open-tx3` |
+| name | `liqwid-v2` |
+| version | `0.1.1` |
+| manifest_digest | `sha256:4755370d67d34aa571756ae1605f7db7fe4173ef1a0bd6a29ffdbb385f19fd0e` |
+| tii_digest | `sha256:3c959f91250fe6389240042952cf8a64e7bde7ecd1f597fcd75df39016e8d42c` |
+| git_sha | `8d4e6f28dda3eee3d8b5f3b702d50d71cf8fe634` |
+| network | `preview` |
+| operation | `supply_ada` |
+| date | 2026-12-10T14:30:00Z |
+| source_tag | v0.1.1 |
+| source_url | https://github.com/open-tx3/liqwid-protocols/tree/v0.1.1/liqwid-v2 |
+| ci_run | https://github.com/open-tx3/liqwid-protocols/actions/runs/48568522799 |
+| registry_url | https://tx3.land/protocol/open-tx3/liqwid-v2 |
+| sign-off | not requested (2026-12-10; receipt kept internally) |
 
 Selection evidence:
 
 - activity: 3,188 transactions (whole dapp) in the 30 days to 2026-11-15 (2026-11-15; [source](https://cardano.org/apps/leaderboard/))
 - tvl: about $6.93M (DefiLlama snapshots of 2026-11-23 to 2026-11-24; [source](https://defillama.com/chain/cardano))
 - active wallets: data gap: no public active-wallet count found at the 2026-11-24 screening
+
+| Date | Kind | Version | Result | Diagnosis |
+|---|---|---|---|---|
+| 2026-12-10T14:30:00Z | [release](evidence/liqwid-v2/20261210T143000Z-release.json) | 0.1.1 | - |  |
+| 2026-12-11T00:40:00Z | [reconciliation](evidence/liqwid-v2/20261211T004000Z-reconciliation.json) | - | new |  |
 
 <a id="wingriders-v2"></a>
 ## WingRiders V2
@@ -64,19 +104,39 @@ Team: WingRiders. Operation `place_swap_request` on mainnet, coordinate `open-tx
 
 Outstanding:
 
-- release: no publication-pass record yet (version, digests, source tag, CI run)
-- reconciliation: identity not yet checked against existing source, the historical catalog and every live registry namespace
-- resolution: waits on the release
-- clients: waits on the release
-- docs: waits on the release
-- tools: waits on the release
-- registry: waits on the release
+- resolution: no evidence for 0.1.1 yet
+- clients: no evidence for 0.1.1 yet
+- docs: no evidence for 0.1.1 yet
+- tools: no evidence for 0.1.1 yet
+- registry: no evidence for 0.1.1 yet
+
+| Field | Value |
+|---|---|
+| scope | `open-tx3` |
+| name | `wingriders-v2` |
+| version | `0.1.1` |
+| manifest_digest | `sha256:81e7cfbdad9e61df477b71d2825e27d9089c1bf11a78a3fa0551a87dbccfeb5e` |
+| tii_digest | `sha256:b69e249d79556ddd30feba75c5d0cf3cf8c034eb08ecd79fd6414266f85d3b1f` |
+| git_sha | `8df0a3a4ef29c36cb670a0c1bad158d0098fddfb` |
+| network | `mainnet` |
+| operation | `place_swap_request` |
+| date | 2026-12-10T14:31:00Z |
+| source_tag | v0.1.1 |
+| source_url | https://github.com/open-tx3/wingriders-protocols/tree/v0.1.1/wingriders-v2 |
+| ci_run | https://github.com/open-tx3/wingriders-protocols/actions/runs/48568664826 |
+| registry_url | https://tx3.land/protocol/open-tx3/wingriders-v2 |
+| sign-off | not requested (2026-12-10; receipt kept internally) |
 
 Selection evidence:
 
 - activity: 22,179 transactions (whole dapp) in the 30 days to 2026-11-15 (2026-11-15; [source](https://cardano.org/apps/leaderboard/))
 - tvl: about $0.71M (DefiLlama snapshots of 2026-11-23 to 2026-11-24; [source](https://defillama.com/chain/cardano))
 - active wallets: about 2,000 (WingRiders V2, rolling count) (read by 2026-11-24; the source shows no snapshot date; [source](https://poolflow.net/markets))
+
+| Date | Kind | Version | Result | Diagnosis |
+|---|---|---|---|---|
+| 2026-12-10T14:31:00Z | [release](evidence/wingriders-v2/20261210T143100Z-release.json) | 0.1.1 | - |  |
+| 2026-12-11T00:40:00Z | [reconciliation](evidence/wingriders-v2/20261211T004000Z-reconciliation.json) | - | new |  |
 
 <a id="dano-clmm"></a>
 ## Dano Finance
@@ -85,19 +145,39 @@ Team: Dano Finance (Danogo). Operation `swap_single_pool` on preprod, coordinate
 
 Outstanding:
 
-- release: no publication-pass record yet (version, digests, source tag, CI run)
-- reconciliation: identity not yet checked against existing source, the historical catalog and every live registry namespace
-- resolution: waits on the release
-- clients: waits on the release
-- docs: waits on the release
-- tools: waits on the release
-- registry: waits on the release
+- resolution: no evidence for 0.1.1 yet
+- clients: no evidence for 0.1.1 yet
+- docs: no evidence for 0.1.1 yet
+- tools: no evidence for 0.1.1 yet
+- registry: no evidence for 0.1.1 yet
+
+| Field | Value |
+|---|---|
+| scope | `open-tx3` |
+| name | `dano-clmm` |
+| version | `0.1.1` |
+| manifest_digest | `sha256:b282fff3a30997ff89e9e50dc05d30408c06d66418d97e2857a64ff499fa3823` |
+| tii_digest | `sha256:d976d99a2cd1e5c4b9798ab576f82fb173d783e8374386274bc5902f2dd22c7d` |
+| git_sha | `fac5120a02ba15c7394860cf8c8034326627d9ca` |
+| network | `preprod` |
+| operation | `swap_single_pool` |
+| date | 2026-12-10T14:32:00Z |
+| source_tag | v0.1.1 |
+| source_url | https://github.com/open-tx3/dano-protocols/tree/v0.1.1/dano-clmm |
+| ci_run | https://github.com/open-tx3/dano-protocols/actions/runs/48568819728 |
+| registry_url | https://tx3.land/protocol/open-tx3/dano-clmm |
+| sign-off | drafted (2026-12-10; receipt kept internally) |
 
 Selection evidence:
 
 - activity: 28,350 transactions (whole dapp) in the 30 days to 2026-11-15 (2026-11-15; [source](https://cardano.org/apps/leaderboard/))
 - tvl: data gap: no DefiLlama figure recorded in the 2026-11-23 to 2026-11-24 snapshots
 - active wallets: data gap: no public active-wallet count found at the 2026-11-24 screening
+
+| Date | Kind | Version | Result | Diagnosis |
+|---|---|---|---|---|
+| 2026-12-10T14:32:00Z | [release](evidence/dano-clmm/20261210T143200Z-release.json) | 0.1.1 | - |  |
+| 2026-12-11T00:40:00Z | [reconciliation](evidence/dano-clmm/20261211T004000Z-reconciliation.json) | - | new |  |
 
 ## Baseline
 

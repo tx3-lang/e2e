@@ -56,6 +56,15 @@ check() {
   return 1
 }
 
+# txs_differ <reply> <reply> — both replies carry a transaction, and the two differ.
+txs_differ() {
+  local a b
+  a="$(jq -r '.result.tx? // empty' "$1" 2>/dev/null)" || return 1
+  b="$(jq -r '.result.tx? // empty' "$2" 2>/dev/null)" || return 1
+  [[ -n "${a}" && -n "${b}" && "${a}" != "${b}" ]]
+}
+RESOLVE_ATTEMPTS=3
+
 sha256_of() {
   if command -v sha256sum >/dev/null 2>&1; then
     sha256sum "$1" | cut -d' ' -f1
@@ -94,14 +103,29 @@ if [[ "${KIND}" == "resolution" ]]; then
   trp="$(python3 "${INVENTORY}" endpoint --network "${network}" 2> endpoint.err)" \
     || outstanding "$(last_line endpoint.err)"
   endpoint="${TRP_ENDPOINT:-${trp% *}}"
+  # Inputs that follow the clock (a validity window, say) are fixed now, so the
+  # example resolves as it would for a consumer today.
+  python3 "${INVENTORY}" at --spec "${SPEC}" > spec-at.json 2> at.err || outstanding "$(last_line at.err)"
+  SPEC="${PWD}/spec-at.json"
   python3 "${INVENTORY}" request --spec "${SPEC}" --tii "${CACHE}/main.tii" > request.json 2> request.err \
     || outstanding "$(last_line request.err)"
-  for n in 1 2; do
-    info "→ trp.resolve ${n}/2 on ${endpoint}"
-    curl -sS --max-time 120 -X POST "${endpoint}" -H 'content-type: application/json' \
-      -H "dmtr-api-key: ${TRP_API_KEY:-${trp#* }}" --data @request.json -o "response-${n}.json" || true
+  # An interface that reads the tip (a deadline from tip_slot, say) answers differently once a
+  # block lands between the two calls, so a differing pair is re-sent, a bounded number of times,
+  # until two consecutive replies match byte for byte.
+  attempts=0
+  while (( attempts < RESOLVE_ATTEMPTS )); do
+    attempts=$((attempts + 1))
+    for n in 1 2; do
+      info "→ trp.resolve ${n}/2 (attempt ${attempts}/${RESOLVE_ATTEMPTS}) on ${endpoint}"
+      # curl writes the file only when a body arrives: a failed call must not leave the last attempt's reply.
+      rm -f "response-${n}.json"
+      curl -sS --max-time 120 -X POST "${endpoint}" -H 'content-type: application/json' \
+        -H "dmtr-api-key: ${TRP_API_KEY:-${trp#* }}" --data @request.json -o "response-${n}.json" || true
+    done
+    txs_differ response-1.json response-2.json || break
   done
-  check resolution --endpoint "${endpoint}" --response response-1.json --response response-2.json || failed=1
+  check resolution --endpoint "${endpoint}" --attempts "${attempts}" \
+    --response response-1.json --response response-2.json || failed=1
 else
   info "the release's resolution already passed; rechecking only its registry entry"
 fi

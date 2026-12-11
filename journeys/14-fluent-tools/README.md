@@ -12,8 +12,9 @@ tx3-fluent Git ref, pulls a released Fluent image and writes a stdio configurati
    the journey fetches the layer from the registry by the registration's manifest digest, checks
    both blobs by digest, and compares the served Markdown, without the `## Deployments` section
    Fluent writes, to the layer's body;
-4. calls the operation's tool with `inventory/expect/<protocol>/<version>/inputs.json`, decodes
-   the unsigned CBOR with `inventory/lib/cardano_tx.py` and compares it with `expect.json`;
+4. calls the operation's tool with `inventory/expect/<protocol>/<version>/inputs.json`, its clock
+   inputs fixed at the run as journey 13 fixes them, decodes the unsigned CBOR with
+   `inventory/lib/cardano_tx.py` and compares it with `expect.json`;
 5. for `transfer` only, calls the tool again with an unfunded public address as sender and checks
    the answer is an `insufficient_funds` error that names the shortfall (an amount) and tells the
    user what to do (fund the address, or lower the amount). The exact message is recorded either way.
@@ -30,8 +31,8 @@ tx3-fluent Git ref, pulls a released Fluent image and writes a stdio configurati
   the transaction hash, the decoded effects, every check and the insufficient-funds answer. A
   protocol with no registration at the ref, or one pinning another version, and any failure on
   the way, still writes an `outstanding` record with the reason, and the journey fails.
-- **Chain references:** the operation's arguments are the example's `inputs.json` as committed.
-  Pool, market and manager UTxOs in it move with use; update `inputs.json` and `expect.json` for
+- **Chain references:** the operation's arguments are the example's `inputs.json` as committed,
+  with only its clock inputs fixed at the run. Pool, market and manager UTxOs in it move with use; update `inputs.json` and `expect.json` for
   that version in a reviewed PR before rerunning, as `inventory/REFRESH.md` describes.
 - **Offline test:** `inventory/tests/test_fluent_tools.py` replays a recorded conversation with the
   iteration-2 Fluent (`inventory/tests/fixtures/fluent/`) case by case, and runs this journey

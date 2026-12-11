@@ -1,22 +1,52 @@
 {
   "coordinate": "open-tx3/liqwid-v2",
   "evidence": {},
-  "history": [],
+  "history": [
+    {
+      "date": "2026-12-10T14:30:00Z",
+      "file": "evidence/liqwid-v2/20261210T143000Z-release.json",
+      "kind": "release",
+      "reason": null,
+      "result": null,
+      "version": "0.1.1"
+    },
+    {
+      "date": "2026-12-11T00:40:00Z",
+      "file": "evidence/liqwid-v2/20261211T004000Z-reconciliation.json",
+      "kind": "reconciliation",
+      "reason": null,
+      "result": "new",
+      "version": null
+    }
+  ],
   "id": "liqwid-v2",
-  "identity": null,
+  "identity": {
+    "git_sha": "8d4e6f28dda3eee3d8b5f3b702d50d71cf8fe634",
+    "manifest_digest": "sha256:4755370d67d34aa571756ae1605f7db7fe4173ef1a0bd6a29ffdbb385f19fd0e",
+    "name": "liqwid-v2",
+    "network": "preview",
+    "operation": "supply_ada",
+    "scope": "open-tx3",
+    "tii_digest": "sha256:3c959f91250fe6389240042952cf8a64e7bde7ecd1f597fcd75df39016e8d42c",
+    "version": "0.1.1"
+  },
   "missing": [
-    "release: no publication-pass record yet (version, digests, source tag, CI run)",
-    "reconciliation: identity not yet checked against existing source, the historical catalog and every live registry namespace",
-    "resolution: waits on the release",
-    "clients: waits on the release",
-    "docs: waits on the release",
-    "tools: waits on the release",
-    "registry: waits on the release"
+    "resolution: no evidence for 0.1.1 yet",
+    "clients: no evidence for 0.1.1 yet",
+    "docs: no evidence for 0.1.1 yet",
+    "tools: no evidence for 0.1.1 yet",
+    "registry: no evidence for 0.1.1 yet"
   ],
   "network": "preview",
   "operation": "supply_ada",
   "protocol": "Liqwid V2",
-  "release": null,
+  "release": {
+    "ci_run": "https://github.com/open-tx3/liqwid-protocols/actions/runs/48568522799",
+    "date": "2026-12-10T14:30:00Z",
+    "registry_url": "https://tx3.land/protocol/open-tx3/liqwid-v2",
+    "source_tag": "v0.1.1",
+    "source_url": "https://github.com/open-tx3/liqwid-protocols/tree/v0.1.1/liqwid-v2"
+  },
   "selection": {
     "active wallets": {
       "gap": "no public active-wallet count found at the 2026-11-24 screening"
@@ -32,8 +62,8 @@
       "value": "about $6.93M"
     }
   },
-  "sign_off": null,
-  "sign_off_date": null,
+  "sign_off": "not requested",
+  "sign_off_date": "2026-12-10",
   "status": "outstanding",
   "team": "Liqwid",
   "test_date": null,

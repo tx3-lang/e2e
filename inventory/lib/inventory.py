@@ -2,7 +2,7 @@
 """The protocol onboarding inventory: dated evidence in, public rows out.
 
 `record` and `ingest` add evidence under `evidence/<protocol>/`; `render`
-joins it into `rows/<protocol>.json` and `README.md`. `spec`, `request`,
+joins it into `rows/<protocol>.json` and `README.md`. `spec`, `at`, `request`,
 `resolution` and `registry` back the public-resolution journey. Standard
 library only, so CI and a third party need nothing installed.
 """
@@ -42,6 +42,8 @@ PUBLIC_TRP = {
     "preprod": ("https://cardano-preprod.trp-m1.demeter.run", "trp1mtg35n2n9lv7yauanfa"),
     "preview": ("https://cardano-preview.trp-m1.demeter.run", "trp1ffyf88ugcyg6j6n3yuh"),
 }
+# The POSIX second each network's one-second slots count from: slot = POSIX seconds - zero.
+SLOT_ZERO = {"mainnet": 1591566291, "preprod": 1655683200, "preview": 1666656000}
 STAMP = "%Y-%m-%dT%H:%M:%SZ"
 
 
@@ -597,10 +599,81 @@ def build_request(tii: dict, spec: dict) -> dict:
         raise SystemExit(f"the pulled TII lacks transaction {operation} or profile {profile_name}")
     if spec.get("inputs") is None:
         raise SystemExit(f"no public example inputs supplied for version {spec['identity']['version']}")
+    unfixed = sorted(k for k, v in spec["inputs"].items() if isinstance(v, dict) and "$clock" in v)
+    if unfixed:
+        raise SystemExit(f"inputs {unfixed} still follow the clock; fix them with `inventory.py at` first")
     args = dict(profile.get("environment") or {})
     args.update({k.lower(): v for k, v in (profile.get("parties") or {}).items()})
     args.update(spec["inputs"])
     return {"jsonrpc": "2.0", "method": "trp.resolve", "id": "1", "params": {"tir": tx["tir"], "args": args}}
+
+
+def _seconds(date: str) -> int:
+    return int(datetime.strptime(utc(date), STAMP).replace(tzinfo=timezone.utc).timestamp())
+
+
+def slot_at(network: str, date: str) -> int:
+    if network not in SLOT_ZERO:
+        raise ValueError(f"no slot clock is known for network {network!r}")
+    return _seconds(date) - SLOT_ZERO[network]
+
+
+def clock_value(value, network: str, date: str):
+    """An example input fixed at `date`. `{"$clock": "slot", "offset": s}` is the slot `s`
+    seconds from `date`; `{"$clock": "period", "offset": s, "boundary_ms": b, "length_ms": l,
+    "first": n}` counts fixed periods (a protocol's own epoch, say) from period `n` at `b`."""
+    if not (isinstance(value, dict) and "$clock" in value):
+        return value
+    offset = value.get("offset", 0)
+    try:
+        if value["$clock"] == "slot":
+            return slot_at(network, date) + offset
+        if value["$clock"] == "period":
+            elapsed = (_seconds(date) + offset) * 1000 - value["boundary_ms"]
+            return value["first"] + elapsed // value["length_ms"]
+    except (KeyError, TypeError, ValueError) as err:
+        raise SystemExit(f"clock input {json.dumps(value)} cannot be fixed: {err}") from None
+    raise SystemExit(f"unknown clock input {json.dumps(value)}; expected slot or period")
+
+
+def _bind(expect, inputs):
+    """`expect` with each `{"$input": name}` replaced by that fixed input."""
+    if isinstance(expect, dict):
+        if list(expect) == ["$input"]:
+            if expect["$input"] not in (inputs or {}):
+                raise SystemExit(f"expect.json names unknown input {expect['$input']!r}")
+            return inputs[expect["$input"]]
+        return {k: _bind(v, inputs) for k, v in expect.items()}
+    if isinstance(expect, list):
+        return [_bind(v, inputs) for v in expect]
+    return expect
+
+
+def at_time(spec: dict, date: str) -> dict:
+    """The spec with the example's clock inputs, and the effects that name them, fixed at `date`.
+    A validity window then holds at resolution time instead of expiring after review."""
+    network = spec["identity"]["network"]
+    inputs = spec.get("inputs")
+    if inputs is not None:
+        inputs = {k: clock_value(v, network, date) for k, v in inputs.items()}
+    return dict(spec, inputs=inputs, expect=_bind(spec.get("expect"), inputs))
+
+
+VALIDITY = "validity interval contains the resolution slot"
+
+
+def validity_checks(summary: dict, network: str, date: str) -> list:
+    """A transaction is only evidence while the ledger would still accept it at `date`."""
+    start, ttl = summary.get("validity_start"), summary.get("ttl")
+    if start is None and ttl is None:
+        return []
+    window = f"[{'-' if start is None else start}, {'-' if ttl is None else ttl})"
+    try:
+        slot = slot_at(network, date)
+    except ValueError as err:
+        return [{"effect": VALIDITY, "expected": str(err), "actual": window, "passed": False}]
+    inside = (start is None or start <= slot) and (ttl is None or slot < ttl)
+    return [{"effect": VALIDITY, "expected": f"slot {slot}", "actual": window, "passed": inside}]
 
 
 def at_path(data, path: str):
@@ -694,14 +767,17 @@ def _reply_problem(reply):
     return None
 
 
-def resolution_record(spec, endpoint, replies, date, error=None):
+def resolution_record(spec, endpoint, replies, date, error=None, attempts=None):
     """The dated resolution record and the transaction hex, or None on error.
 
     `replies` are the parsed JSON-RPC answers to repeated identical requests,
-    None where an answer was not JSON.
+    None where an answer was not JSON. `attempts` counts the times the journey
+    sent them, re-sending a pair whose transactions differed.
     """
     rec = {"kind": "resolution", "date": date, "identity": spec["identity"], "profile": spec["profile"],
            "endpoint": _public(endpoint) if endpoint else None, "inputs": spec.get("inputs"), "result": "outstanding"}
+    if attempts is not None:
+        rec["attempts"] = attempts
     if error:
         rec["reason"] = error
         return rec, None
@@ -718,6 +794,7 @@ def resolution_record(spec, endpoint, replies, date, error=None):
         return rec, None
     checks = [_check("hash the endpoint returned", envelopes[0].get("hash"), summary["tx_hash"])]
     checks += compare(summary, spec["expect"]) if spec.get("expect") else []
+    checks += validity_checks(summary, spec["identity"]["network"], date)
     failed = [c["effect"] for c in checks if not c["passed"]]
     rec.update(tx_hash=summary["tx_hash"], cbor=f"cbor/{summary['tx_hash']}.hex", cbor_bytes=len(tx) // 2,
                reproducible=len(envelopes) > 1 and all(e["tx"].strip() == tx for e in envelopes),
@@ -784,7 +861,8 @@ def _serialized(rec) -> tuple:
     try:
         return rec, dump(rec)
     except (ValueError, TypeError, RecursionError) as err:
-        kept = {k: rec[k] for k in ("kind", "date", "identity", "profile", "endpoint", "inputs", "tx_hash", "cbor") if k in rec}
+        kept = {k: rec[k] for k in ("kind", "date", "identity", "profile", "endpoint", "inputs", "attempts", "tx_hash",
+                                     "cbor") if k in rec}
         rec = dict(kept, result="outstanding", reason=f"the decoded transaction could not be recorded: {err}")
         return rec, dump(rec)
 
@@ -808,6 +886,12 @@ def main(argv=None) -> int:
     cmd = sub.add_parser("pending", help="refresh branches whose records are unmerged; exits 1 if any")
     cmd.add_argument("--protocol", required=True)
     cmd.add_argument("--remote", default="origin")
+    cmd = sub.add_parser("at", help="the spec with its example's clock inputs fixed at --date (default now)")
+    cmd.add_argument("--spec", required=True)
+    cmd.add_argument("--date", default=None)
+    cmd = sub.add_parser("inputs", help="the current release's example inputs, clock inputs fixed at --date")
+    cmd.add_argument("--protocol", required=True)
+    cmd.add_argument("--date", default=None)
     cmd = sub.add_parser("request", help="the trp.resolve request for a pulled TII")
     cmd.add_argument("--spec", required=True)
     cmd.add_argument("--tii", required=True)
@@ -819,6 +903,7 @@ def main(argv=None) -> int:
         cmd.add_argument("--error", help="record this failure as the outstanding reason")
     sub.choices["resolution"].add_argument("--endpoint")
     sub.choices["resolution"].add_argument("--response", action="append", default=[])
+    sub.choices["resolution"].add_argument("--attempts", type=int, help="times the request pair was sent")
     sub.choices["registry"].add_argument("--readme")
     args = parser.parse_args(argv)
 
@@ -848,6 +933,15 @@ def main(argv=None) -> int:
             print(f"{name} holds {args.protocol} evidence this checkout lacks; merge its PR, "
                   "or close it and delete the branch, before refreshing again", file=sys.stderr)
         return 1 if branches else 0
+    if args.command == "at":
+        print(dump(at_time(load(args.spec), args.date or now())), end="")
+        return 0
+    if args.command == "inputs":
+        spec = at_time(build_spec(args.root, args.protocol), args.date or now())
+        if spec["inputs"] is None:
+            raise SystemExit(f"{args.protocol}: no example inputs for version {spec['identity']['version']}")
+        print(dump(spec["inputs"]), end="")
+        return 0
     if args.command == "request":
         print(dump(build_request(load(args.tii), load(args.spec))), end="")
         return 0
@@ -856,7 +950,8 @@ def main(argv=None) -> int:
     tx = None
     try:
         if args.command == "resolution":
-            rec, tx = resolution_record(spec, args.endpoint, [_reply(path) for path in args.response], date, args.error)
+            rec, tx = resolution_record(spec, args.endpoint, [_reply(path) for path in args.response], date,
+                                        args.error, args.attempts)
         else:
             readme = Path(args.readme or "")
             rec = registry_record(spec, readme.read_text() if readme.is_file() else "", date, error=args.error)

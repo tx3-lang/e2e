@@ -3,10 +3,14 @@
 One released protocol interface, checked the way a third party would check it. In a fresh
 consumer, `trix use <scope>/<name>:<version>` pulls the release anonymously from the public
 registry. The journey checks the OCI manifest digest, the TII digest and the recorded commit
-against the release. It then resolves the release's public example on its network's public
-TRP, twice, and decodes the unsigned transaction with an independent decoder
+against the release. It then fixes the example's clock inputs (a validity window, say) to now, resolves the
+release's public example on its network's public TRP, twice, and decodes the unsigned transaction with an independent decoder
 (`inventory/lib/cardano_tx.py`, which reads only the CBOR). The decoded result is compared with
-the operation's expected effects. Last, the journey checks that the release README exposes the
+the operation's expected effects, and its validity interval, if any, must contain the slot it was
+resolved at. An interface that reads the chain tip (a deadline from `tip_slot`, say) answers
+differently when a block lands between the two calls, so a pair whose transactions differ is sent
+again, up to three times in all, until two consecutive replies match byte for byte; the record
+keeps the count as `attempts`. Last, the journey checks that the release README exposes the
 version, the six client package references, the docs and example links and the MCP tools and
 Skill links, and that each link answers.
 
@@ -19,8 +23,9 @@ Skill links, and that each link answers.
   auto-discovered suite.
 - **Output:** dated `resolution` and `registry` records, plus the unsigned CBOR under
   `cbor/<tx hash>.hex`, in `PUBLIC_RESOLUTION_OUT` (default `./evidence`). A failed pull, a digest
-  mismatch, an endpoint error or malformed reply, a mismatched effect, CBOR that a second
-  identical request does not reproduce byte for byte, or a check that fails unexpectedly all write
+  mismatch, an endpoint error or malformed reply, a mismatched effect, an expired or future
+  validity interval, CBOR that a second
+  identical request does not reproduce byte for byte in any of the three attempts, or a check that fails unexpectedly all write
   an `outstanding` record with the reason, and fail the journey.
 - **Registry-only refresh:** when the spec says `"resolve": false` (the release's latest
   resolution passed and the refresh was not asked to resolve again), the journey pulls and

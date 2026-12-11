@@ -7,11 +7,23 @@
   "trader_utxo": "e3c8feaf24df734424565b890ecf66fe27cf89aa60941ebe6c5d2b218528714c#4",
   "amount_in": 1000000,
   "amount_out": 366101,
-  "current_epoch": 82357,
+  "current_epoch": {
+    "$clock": "period",
+    "offset": -120,
+    "boundary_ms": 1647899091000,
+    "length_ms": 1800000,
+    "first": 328
+  },
   "staking_reward": 0,
   "pool_index": "00",
   "config_index": "01",
   "delta_word": "00000000000000000000000000000000000000000000000000000000000f4240",
-  "since_slot": 139869410,
-  "until_slot": 139869770
+  "since_slot": {
+    "$clock": "slot",
+    "offset": -120
+  },
+  "until_slot": {
+    "$clock": "slot",
+    "offset": 240
+  }
 }

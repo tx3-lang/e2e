@@ -4,7 +4,11 @@
     {
       "effect": "swap request",
       "address": "addr1w8qnfkpe5e99m7umz4vxnmelxs5qw5dxytmfjk964rla98q605wte",
-      "lovelace": 256000000,
+      "lovelace_parts": {
+        "offered": 252000000,
+        "oil": 2000000,
+        "agent fee": 2000000
+      },
       "assets": {},
       "datum": [
         {
@@ -33,57 +37,52 @@
           "equals": "513afdfa631a0e6c5709380006fde366f8b5b24e49866f615971d9df"
         },
         {
-          "effect": "compensation datum",
-          "path": "fields.3.list",
-          "equals": []
-        },
-        {
-          "effect": "no compensation datum",
+          "effect": "compensation datum type: none",
           "path": "fields.4.constructor",
           "equals": 0
         },
         {
-          "effect": "deadline",
+          "effect": "deadline (POSIX ms)",
           "path": "fields.5.int",
-          "equals": 1795499508453
+          "equals": 1801353600000
         },
         {
-          "effect": "asset a policy",
+          "effect": "asset A: ADA policy",
           "path": "fields.6.bytes",
           "equals": ""
         },
         {
-          "effect": "asset a name",
+          "effect": "asset A: ADA name",
           "path": "fields.7.bytes",
           "equals": ""
         },
         {
-          "effect": "asset b policy",
+          "effect": "asset B: SNEK policy",
           "path": "fields.8.bytes",
           "equals": "279c909f348e533da5808898f87f9a14bb2c3dfbbacccd631d927a3f"
         },
         {
-          "effect": "asset b name",
+          "effect": "asset B: SNEK name",
           "path": "fields.9.bytes",
           "equals": "534e454b"
         },
         {
-          "effect": "swap a to b",
+          "effect": "action: swap A to B",
           "path": "fields.10.fields.0.constructor",
           "equals": 0
         },
         {
-          "effect": "minimum received",
+          "effect": "minimum SNEK wanted",
           "path": "fields.10.fields.1.int",
-          "equals": 89185
+          "equals": 87974
         },
         {
-          "effect": "a scale",
+          "effect": "A scale",
           "path": "fields.11.int",
           "equals": 1
         },
         {
-          "effect": "b scale",
+          "effect": "B scale",
           "path": "fields.12.int",
           "equals": 1
         }

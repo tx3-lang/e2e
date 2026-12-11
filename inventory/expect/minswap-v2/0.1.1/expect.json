@@ -4,61 +4,75 @@
     {
       "effect": "order output",
       "address": "addr_test1zrdf2f2x8pq3wwk3yv936ksmt59rz94mm66yzge8zj9pk7nzkt5t2r5rth0z0unjeyxyd8y0tapapa7c8s3u7ckuj2uqwqj3ap",
-      "lovelace": 14000000,
+      "lovelace_parts": {
+        "offered": 10000000,
+        "batcher fee": 2000000,
+        "deposit": 2000000
+      },
       "assets": {},
       "datum": [
         {
-          "effect": "canceller",
+          "effect": "canceller signs (OAMSignature)",
           "path": "fields.0.fields.0.bytes",
           "equals": "f5ea30947bef0507095d12ea2a4ee6994174c69cb80efad3419bef41"
         },
         {
-          "effect": "refund payment key",
+          "effect": "refund receiver payment key",
           "path": "fields.1.fields.0.fields.0.bytes",
           "equals": "f5ea30947bef0507095d12ea2a4ee6994174c69cb80efad3419bef41"
         },
         {
-          "effect": "refund stake key",
+          "effect": "refund receiver stake key",
           "path": "fields.1.fields.1.fields.0.fields.0.fields.0.bytes",
           "equals": "62b2e8b50e835dde27f272c90c469c8f5f43d0f7d83c23cf62dc92b8"
         },
         {
-          "effect": "receiver payment key",
+          "effect": "success receiver payment key",
           "path": "fields.3.fields.0.fields.0.bytes",
           "equals": "f5ea30947bef0507095d12ea2a4ee6994174c69cb80efad3419bef41"
         },
         {
-          "effect": "receiver stake key",
+          "effect": "success receiver stake key",
           "path": "fields.3.fields.1.fields.0.fields.0.fields.0.bytes",
           "equals": "62b2e8b50e835dde27f272c90c469c8f5f43d0f7d83c23cf62dc92b8"
         },
         {
-          "effect": "pool lp policy",
+          "effect": "refund receiver datum: none",
+          "path": "fields.2.constructor",
+          "equals": 0
+        },
+        {
+          "effect": "success receiver datum: none",
+          "path": "fields.4.constructor",
+          "equals": 0
+        },
+        {
+          "effect": "LP policy (pool authentication)",
           "path": "fields.5.fields.0.bytes",
           "equals": "d6aae2059baee188f74917493cf7637e679cd219bdfbbf4dcbeb1d0b"
         },
         {
-          "effect": "pool lp name",
+          "effect": "ADA/MIN pool LP asset name",
           "path": "fields.5.fields.1.bytes",
           "equals": "6c3ea488e6ff940bb6fb1b18fd605b5931d9fefde6440117015ba484cf321200"
         },
         {
-          "effect": "swap exact in",
+          "effect": "step: SwapExactIn",
           "path": "fields.6.constructor",
           "equals": 0
         },
         {
-          "effect": "ada to min",
+          "effect": "direction A to B (ADA to MIN)",
           "path": "fields.6.fields.0.constructor",
           "equals": 1
         },
         {
-          "effect": "swap amount",
+          "effect": "swap amount (SAOSpecificAmount)",
           "path": "fields.6.fields.1.fields.0.int",
           "equals": 10000000
         },
         {
-          "effect": "minimum received",
+          "effect": "minimum MIN received",
           "path": "fields.6.fields.2.int",
           "equals": 892879821
         },
@@ -68,7 +82,7 @@
           "equals": 0
         },
         {
-          "effect": "batcher fee",
+          "effect": "max batcher fee",
           "path": "fields.7.int",
           "equals": 2000000
         },

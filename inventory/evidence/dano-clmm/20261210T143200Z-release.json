@@ -1,0 +1,22 @@
+{
+  "ci_run": "https://github.com/open-tx3/dano-protocols/actions/runs/48568819728",
+  "date": "2026-12-10T14:32:00Z",
+  "identity": {
+    "git_sha": "fac5120a02ba15c7394860cf8c8034326627d9ca",
+    "manifest_digest": "sha256:b282fff3a30997ff89e9e50dc05d30408c06d66418d97e2857a64ff499fa3823",
+    "name": "dano-clmm",
+    "network": "preprod",
+    "operation": "swap_single_pool",
+    "scope": "open-tx3",
+    "tii_digest": "sha256:d976d99a2cd1e5c4b9798ab576f82fb173d783e8374386274bc5902f2dd22c7d",
+    "version": "0.1.1"
+  },
+  "kind": "release",
+  "registry_url": "https://tx3.land/protocol/open-tx3/dano-clmm",
+  "sign_off": {
+    "date": "2026-12-10",
+    "status": "drafted"
+  },
+  "source_tag": "v0.1.1",
+  "source_url": "https://github.com/open-tx3/dano-protocols/tree/v0.1.1/dano-clmm"
+}

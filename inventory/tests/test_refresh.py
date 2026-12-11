@@ -51,6 +51,15 @@ class Committed(unittest.TestCase):
     def test_live_inventory_is_rendered(self):
         self.assertEqual(inventory.render(LIVE, check=True), 0)
 
+    def test_committed_examples_fix_to_plain_arguments(self):
+        for inputs in sorted(LIVE.glob("expect/*/*/inputs.json")):
+            with self.subTest(str(inputs.relative_to(LIVE))):
+                network = inventory.load(inputs.parent / "expect.json")["network"]
+                s = inventory.at_time({"identity": {"network": network}, "inputs": inventory.load(inputs),
+                                       "expect": inventory.load(inputs.parent / "expect.json")}, inventory.now())
+                self.assertNotIn("$clock", json.dumps(s["inputs"]))
+                self.assertNotIn("$input", json.dumps(s["expect"]))
+
     def test_example_shows_one_complete_and_one_outstanding_row(self):
         with tempfile.TemporaryDirectory() as tmp:
             build_fixtures.build(Path(tmp) / "example")

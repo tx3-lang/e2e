@@ -25,7 +25,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from cardano_tx import decode_tx  # noqa: E402
-from inventory import _check, add_record, compare, dump, joinable, load, now, public_trp, records, sync  # noqa: E402
+from inventory import _check, add_record, at_time, compare, dump, joinable, load, now, public_trp, records, sync  # noqa: E402
 
 INVENTORY = Path(__file__).resolve().parents[1]
 DEFAULT_ROOT = INVENTORY / "tools-and-skills"
@@ -301,6 +301,8 @@ def journey(args, command) -> dict:
     date, tx, spec = args.date or now(), None, None
     try:
         spec = build_spec(args.root, args.protocol, args.registrations, fluent)
+        if spec["inputs"] is not None:  # clock inputs, and the effects naming them, fixed at this run
+            spec = at_time(spec, date)
         if args.error or spec.get("missing"):
             rec = base_record(spec, date, args.error or spec["missing"])
         elif spec["inputs"] is None:
