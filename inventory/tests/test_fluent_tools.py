@@ -290,6 +290,13 @@ class Inventory(unittest.TestCase):
         summary = dict(satisfying(expect), inputs=[])
         self.assertEqual([c["effect"] for c in inventory.compare(summary, expect) if not c["passed"]],
                          ["asteria input"])
+        expect = inventory.load(fluent_tools.INVENTORY / "expect" / "liqwid-v2" / "0.1.1" / "expect.json")
+        stranger = ("addr_test1qr0ptck76cpvpve5af8rhmsz3amek36pszjtpyyteh5akhkejl3lnzgadpq8arwkxmeg4wkncfpv09"
+                    "uhs8lqc8ugjl3qcqsqkf")
+        summary = satisfying(expect)
+        summary["outputs"].append({"address": stranger, "lovelace": 50_000_000, "assets": {}, "datum": None})
+        self.assertEqual([(c["effect"], c["actual"]) for c in inventory.compare(summary, expect) if not c["passed"]],
+                         [("outputs: only stated", [stranger])])
 
     def test_an_unreadable_example_still_writes_an_outstanding_record(self):
         out = self.dir / "evidence"
