@@ -45,7 +45,10 @@
     },
     {
       "effect": "asteria updated",
-      "address": "addr1w824uvev63kj40lzfhaq2kxzmmwsz9xsqsjr2t4cq74vzdcdw8c77"
+      "address": "addr1w824uvev63kj40lzfhaq2kxzmmwsz9xsqsjr2t4cq74vzdcdw8c77",
+      "assets_include": {
+        "db0d968cda2cc636b28c0f377e66691a065b8004e57be5129aeef822.61757468": 1
+      }
     }
   ],
   "references": [

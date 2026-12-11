@@ -89,6 +89,9 @@ def _put(data, parts, value):
     return data
 
 
+VALUE_KEYS = {"lovelace", "lovelace_parts", "assets", "assets_include", "datum"}
+
+
 def satisfying(expect):
     """A decoded-transaction summary that has exactly the effects `expect` states."""
     outputs = []
@@ -97,8 +100,8 @@ def satisfying(expect):
         for d in want.get("datum", []):
             datum = _put(datum, d["path"].split("."), d["equals"])
         lovelace = want.get("lovelace", sum((want.get("lovelace_parts") or {}).values()))
-        outputs.append({"address": want["address"], "lovelace": lovelace, "assets": want.get("assets", {}),
-                        "datum": datum})
+        assets = dict(want.get("assets", {}), **want.get("assets_include", {}))
+        outputs.append({"address": want["address"], "lovelace": lovelace, "assets": assets, "datum": datum})
     return {"outputs": outputs, "inputs": [i["ref"] for i in expect.get("spends", [])],
             "reference_inputs": [i["ref"] for i in expect.get("references", [])],
             "required_signers": [i["key_hash"] for i in expect.get("signers", [])],
@@ -254,6 +257,8 @@ class Inventory(unittest.TestCase):
                 self.assertIsInstance(inventory.load(example / "inputs.json"), dict)
                 expect = inventory.load(example / "expect.json")
                 self.assertEqual(expect["network"], proto["network"])
+                for want in expect.get("outputs", []):  # an address alone says nothing about what it receives
+                    self.assertTrue(VALUE_KEYS & want.keys(), want["effect"])
                 stated = [c for c in inventory.compare(satisfying(expect), expect) if c["effect"] != "network"]
                 self.assertTrue(stated)
                 self.assertEqual([c for c in stated if not c["passed"]], [])

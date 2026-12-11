@@ -628,6 +628,9 @@ def _output_checks(want, out) -> list:
         checks.append(_check(f"{name}: lovelace = {' + '.join(parts)}", sum(parts.values()), out["lovelace"]))
     if "assets" in want:
         checks.append(_check(f"{name}: assets", want["assets"], out["assets"]))
+    # Per unit, so the output may also hold unrelated wallet tokens but not a partial amount.
+    for unit, amount in (want.get("assets_include") or {}).items():
+        checks.append(_check(f"{name}: holds {unit}", amount, out["assets"].get(unit, 0)))
     for d in want.get("datum", []):
         checks.append(_check(f"{name}: {d['effect']}", d["equals"], at_path(out.get("datum"), d["path"])))
     return checks

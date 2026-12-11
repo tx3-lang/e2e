@@ -196,7 +196,10 @@ Datum paths walk the Plutus data in its detailed JSON form (`constructor`, `fiel
 
 An output matches on its address, then on exactly its `lovelace` (or the sum of its named
 `lovelace_parts`), exactly its `assets` and each datum field. Every output address must belong to
-`network`.
+`network`. Where the output also holds tokens the example does not fix (wallet change, a script
+UTxO the resolver picks), state `assets_include` instead of `assets`: each listed unit must be held
+in exactly that amount, and other units are ignored. State at least one of these value or datum
+keys for every output, so the example says what the address receives.
 
 ## Reproducing a row by hand
 

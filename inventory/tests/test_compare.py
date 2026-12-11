@@ -8,8 +8,8 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from support import (BATCHER_FEE, DEPOSIT, FUNDING, OFFERED, Tag, cbor, identity, order_expect, order_output,
-                     order_tx, spec)
+from support import (BATCHER_FEE, DEPOSIT, FUNDING, OFFERED, USER_KEY, USER_STAKE, Tag, address, cbor, identity,
+                     order_expect, order_output, order_tx, spec)
 
 import inventory
 
@@ -103,6 +103,27 @@ class FailurePaths(unittest.TestCase):
         self.assertEqual([e for e, c in checks.items() if not c["passed"]],
                          ["config reference", "owner signs", "receipt minted"])
         self.assertEqual(checks["receipt minted"]["actual"], 42)
+
+    def test_a_minted_token_is_checked_where_it_lands(self):
+        policy, other = bytes.fromhex("ab" * 28), bytes.fromhex("cd" * 28)
+        user = bytes([0x00]) + USER_KEY + USER_STAKE
+        stranger = bytes([0x00]) + bytes.fromhex("ee" * 28) + USER_STAKE
+        unit = policy.hex() + "."
+        expect = {"network": "preprod", "mint": [{"effect": "receipt minted", "unit": unit, "amount": 42}],
+                  "outputs": [{"effect": "receipt", "address": address(user), "assets_include": {unit: 42}}]}
+
+        def failures(*outputs):
+            body = {0: Tag(258, [[FUNDING, 0]]), 1: list(outputs), 2: 1, 9: {policy: {b"": 42}}}
+            summary = inventory.decode_tx(cbor([body, {}, True, None]).hex())
+            return [c["effect"] for c in inventory.compare(summary, expect) if not c["passed"]]
+
+        held = f"receipt: holds {unit}"
+        self.assertEqual(failures([user, 5_000_000], [stranger, [2_000_000, {policy: {b"": 42}}]]), [held])
+        self.assertEqual(failures([user, [5_000_000, {policy: {b"": 41}}]], [stranger, [2_000_000, {policy: {b"": 1}}]]),
+                         [held])
+        self.assertEqual(failures([user, [5_000_000, {policy: {b"": 42}, other: {b"X": 1}}]]), [])
+        self.assertEqual(failures([user, [3_000_000, {other: {b"X": 1}}]], [user, [2_000_000, {policy: {b"": 42}}]]),
+                         [])
 
 
 class Replies(unittest.TestCase):

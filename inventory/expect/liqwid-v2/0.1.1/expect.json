@@ -11,7 +11,10 @@
     },
     {
       "effect": "qada receipt",
-      "address": "addr_test1qq4wzrda3rpszr9s8gelyufs368ke45xk7c6nfk54rc66qxejl3lnzgadpq8arwkxmeg4wkncfpv09uhs8lqc8ugjl3qrmvklh"
+      "address": "addr_test1qq4wzrda3rpszr9s8gelyufs368ke45xk7c6nfk54rc66qxejl3lnzgadpq8arwkxmeg4wkncfpv09uhs8lqc8ugjl3qrmvklh",
+      "assets_include": {
+        "50e015ec8204db83a4f57aa9ee40ce6ea157e3b7335a149fafe3f370.": 4305236194
+      }
     }
   ],
   "spends": [
