@@ -5,7 +5,7 @@
   "id": "liqwid-v2",
   "identity": null,
   "missing": [
-    "release: no publication-pass record yet (version, digests, source tag, CI run, sign-off)",
+    "release: no publication-pass record yet (version, digests, source tag, CI run)",
     "reconciliation: identity not yet checked against existing source, the historical catalog and every live registry namespace",
     "resolution: waits on the release",
     "clients: waits on the release",
@@ -33,6 +33,7 @@
     }
   },
   "sign_off": null,
+  "sign_off_date": null,
   "status": "outstanding",
   "team": "Liqwid",
   "test_date": null,

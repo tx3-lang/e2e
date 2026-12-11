@@ -27,6 +27,21 @@ class Complete(unittest.TestCase):
         records = complete_records(identity())
         self.assertEqual(row(records + [copy.deepcopy(records[0])])["status"], "complete")
 
+    def test_complete_while_sign_off_is_still_requested(self):
+        records = replace(complete_records(identity()), "release", sign_off={"status": "requested", "date": "2026-11-21"})
+        r = row(records)
+        self.assertEqual((r["status"], r["missing"], r["sign_off"]), ("complete", [], "requested"))
+        cfg = dict(CONFIG, title="T", summary="S")
+        baseline = dict(BASELINE, summary="B", registry_page="https://tx3.land/protocol/")
+        text = inventory.render_markdown(cfg, baseline, [r])
+        self.assertIn("| sign-off | requested (2026-11-21; receipt kept internally) |", text)
+        self.assertIn("New protocols complete: 1 of 1", text)
+
+    def test_complete_without_any_sign_off(self):
+        records = replace(complete_records(identity()), "release", sign_off=None)
+        r = row(records)
+        self.assertEqual((r["status"], r["sign_off"]), ("complete", None))
+
     def test_test_date_outside_the_period_is_flagged_not_hidden(self):
         r = row(complete_records(identity(), day="2026-12-02"))
         self.assertEqual((r["status"], r["within_period"]), ("complete", False))
@@ -165,12 +180,6 @@ class Outstanding(unittest.TestCase):
     def test_release_without_a_digest(self):
         records = replace(complete_records(identity()), "release", identity=dict(identity(), tii_digest=None))
         self.assertIn("release: tii_digest missing", row(records)["missing"])
-
-    def test_sign_off_not_recorded(self):
-        records = replace(complete_records(identity()), "release", sign_off={"status": "pending"})
-        self.assertEqual(
-            row(records)["missing"], ["release: owner sign-off pending; the publication pass records it"]
-        )
 
     def test_failed_resolution_keeps_its_diagnosis(self):
         records = replace(complete_records(identity()), "resolution", result="outstanding",

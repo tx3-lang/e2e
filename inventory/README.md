@@ -22,7 +22,7 @@ Team: Minswap. Operation `place_exact_in_order` on preprod, coordinate `open-tx3
 
 Outstanding:
 
-- release: no publication-pass record yet (version, digests, source tag, CI run, sign-off)
+- release: no publication-pass record yet (version, digests, source tag, CI run)
 - reconciliation: identity not yet checked against existing source, the historical catalog and every live registry namespace
 - resolution: waits on the release
 - clients: waits on the release
@@ -43,7 +43,7 @@ Team: Liqwid. Operation `supply_ada` on preview, coordinate `open-tx3/liqwid-v2`
 
 Outstanding:
 
-- release: no publication-pass record yet (version, digests, source tag, CI run, sign-off)
+- release: no publication-pass record yet (version, digests, source tag, CI run)
 - reconciliation: identity not yet checked against existing source, the historical catalog and every live registry namespace
 - resolution: waits on the release
 - clients: waits on the release
@@ -64,7 +64,7 @@ Team: WingRiders. Operation `place_swap_request` on mainnet, coordinate `open-tx
 
 Outstanding:
 
-- release: no publication-pass record yet (version, digests, source tag, CI run, sign-off)
+- release: no publication-pass record yet (version, digests, source tag, CI run)
 - reconciliation: identity not yet checked against existing source, the historical catalog and every live registry namespace
 - resolution: waits on the release
 - clients: waits on the release
@@ -85,7 +85,7 @@ Team: Dano Finance (Danogo). Operation `swap_single_pool` on preprod, coordinate
 
 Outstanding:
 
-- release: no publication-pass record yet (version, digests, source tag, CI run, sign-off)
+- release: no publication-pass record yet (version, digests, source tag, CI run)
 - reconciliation: identity not yet checked against existing source, the historical catalog and every live registry namespace
 - resolution: waits on the release
 - clients: waits on the release
