@@ -201,6 +201,11 @@ UTxO the resolver picks), state `assets_include` instead of `assets`: each liste
 in exactly that amount, and other units are ignored. State at least one of these value or datum
 keys for every output, so the example says what the address receives.
 
+Outputs the example does not state are checked only for their network. Where the operation fixes
+every output (for example "the successor and the receipt only"), set `"exact_outputs": true` at the
+top level: the check `outputs: only stated` then fails and names each output address that no stated
+output names. Several outputs at one stated address, such as change beside a receipt, still pass.
+
 ## Reproducing a row by hand
 
 Take the TII layer of the release (its digest is in the row) and its `transactions.<operation>.tir`.

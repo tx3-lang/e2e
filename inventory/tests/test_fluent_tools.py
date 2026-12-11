@@ -262,13 +262,34 @@ class Inventory(unittest.TestCase):
                 stated = [c for c in inventory.compare(satisfying(expect), expect) if c["effect"] != "network"]
                 self.assertTrue(stated)
                 self.assertEqual([c for c in stated if not c["passed"]], [])
-                missed = inventory.compare(empty, expect)[1:]
+                missed = [c for c in inventory.compare(empty, expect)[1:] if c["effect"] != "outputs: only stated"]
                 self.assertEqual([c for c in missed if c["passed"]], [])
         examples = sorted(fluent_tools.INVENTORY.glob("expect/*/*/*.json"))
         self.assertEqual({p.name for p in examples}, {"inputs.json", "expect.json"})
         for path in examples:
             with self.subTest(str(path.relative_to(fluent_tools.INVENTORY))):
                 inventory.load(path)
+
+    def test_an_example_fails_a_transaction_that_skips_a_checked_effect(self):
+        def failures(proto, effect, **change):
+            expect = inventory.load(fluent_tools.INVENTORY / "expect" / proto / "0.1.1" / "expect.json")
+            summary = satisfying(expect)
+            out = next(o for o, w in zip(summary["outputs"], expect["outputs"]) if w["effect"] == effect)
+            out.update(change)
+            return [c["effect"] for c in inventory.compare(summary, expect) if not c["passed"]]
+
+        no_fee = "asteria updated: lovelace"
+        self.assertEqual(failures("asteria", "asteria updated", lovelace=25_966_797), [no_fee])
+        same_counter = {"constructor": 0, "fields": [{"int": 66}, {"bytes": "00" * 28}]}
+        self.assertEqual(failures("asteria", "asteria updated", datum=same_counter),
+                         ["asteria updated: ship counter increased", "asteria updated: shipyard policy kept"])
+        before = {"list": [{"list": [{"int": 0}] * 5}, {"int": 610400975}]}
+        self.assertEqual(failures("liqwid-v2", "action successor", datum=before),
+                         ["action successor: supplied total", "action successor: minted total"])
+        expect = inventory.load(fluent_tools.INVENTORY / "expect" / "asteria" / "0.1.1" / "expect.json")
+        summary = dict(satisfying(expect), inputs=[])
+        self.assertEqual([c["effect"] for c in inventory.compare(summary, expect) if not c["passed"]],
+                         ["asteria input"])
 
     def test_an_unreadable_example_still_writes_an_outstanding_record(self):
         out = self.dir / "evidence"

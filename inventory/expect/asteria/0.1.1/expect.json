@@ -46,9 +46,28 @@
     {
       "effect": "asteria updated",
       "address": "addr1w824uvev63kj40lzfhaq2kxzmmwsz9xsqsjr2t4cq74vzdcdw8c77",
+      "lovelace": 26966797,
       "assets_include": {
         "db0d968cda2cc636b28c0f377e66691a065b8004e57be5129aeef822.61757468": 1
-      }
+      },
+      "datum": [
+        {
+          "effect": "ship counter increased",
+          "path": "fields.0.int",
+          "equals": 67
+        },
+        {
+          "effect": "shipyard policy kept",
+          "path": "fields.1.bytes",
+          "equals": "0291ae7aebaf064b785542093c2b13169effb34462301e68d4b44f43"
+        }
+      ]
+    }
+  ],
+  "spends": [
+    {
+      "effect": "asteria input",
+      "ref": "7e60106705f41f0336f07ce331500bd5f703c7b4cf00ec819c07ea8b5ed4061f#1"
     }
   ],
   "references": [

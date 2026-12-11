@@ -657,6 +657,10 @@ def compare(summary: dict, expect: dict) -> list:
             continue
         options = [_output_checks(want, o) for o in candidates]
         checks += max(options, key=lambda cs: sum(c["passed"] for c in cs))
+    if expect.get("exact_outputs"):
+        stated = {want["address"] for want in expect.get("outputs", [])}
+        extra = sorted({o["address"] for o in summary["outputs"] if o["address"] not in stated})
+        checks.append(_check("outputs: only stated", "only stated", extra or "only stated"))
     return checks
 
 

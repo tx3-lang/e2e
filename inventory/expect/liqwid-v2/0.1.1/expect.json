@@ -1,5 +1,6 @@
 {
   "network": "preview",
+  "exact_outputs": true,
   "outputs": [
     {
       "effect": "action successor",
@@ -7,7 +8,39 @@
       "lovelace": 653422374153,
       "assets": {
         "af829f4472c3728307007831fa000e450883cfca4893d9ef535e8786.": 1
-      }
+      },
+      "datum": [
+        {
+          "effect": "supplied total",
+          "path": "list.0.list.0.int",
+          "equals": 100000000
+        },
+        {
+          "effect": "minted total",
+          "path": "list.0.list.1.int",
+          "equals": 4305236194
+        },
+        {
+          "effect": "f2 unchanged",
+          "path": "list.0.list.2.int",
+          "equals": 0
+        },
+        {
+          "effect": "f3 unchanged",
+          "path": "list.0.list.3.int",
+          "equals": 0
+        },
+        {
+          "effect": "f4 unchanged",
+          "path": "list.0.list.4.int",
+          "equals": 0
+        },
+        {
+          "effect": "marker unchanged",
+          "path": "list.1.int",
+          "equals": 610400975
+        }
+      ]
     },
     {
       "effect": "qada receipt",

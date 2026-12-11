@@ -125,6 +125,23 @@ class FailurePaths(unittest.TestCase):
         self.assertEqual(failures([user, [3_000_000, {other: {b"X": 1}}]], [user, [2_000_000, {policy: {b"": 42}}]]),
                          [])
 
+    def test_exact_outputs_names_every_unstated_output(self):
+        user = bytes([0x00]) + USER_KEY + USER_STAKE
+        stranger = bytes([0x00]) + bytes.fromhex("ee" * 28) + USER_STAKE
+        stated = {"network": "preprod", "outputs": [{"effect": "payment", "address": address(user), "lovelace": 5_000_000}]}
+
+        def failures(expect, *outputs):
+            body = {0: Tag(258, [[FUNDING, 0]]), 1: list(outputs), 2: 1}
+            summary = inventory.decode_tx(cbor([body, {}, True, None]).hex())
+            return [(c["effect"], c["actual"]) for c in inventory.compare(summary, expect) if not c["passed"]]
+
+        exact = dict(stated, exact_outputs=True)
+        leak = ([user, 5_000_000], [stranger, 50_000_000])
+        self.assertEqual(failures(exact, *leak), [("outputs: only stated", [address(stranger)])])
+        self.assertEqual(failures(stated, *leak), [])
+        self.assertEqual(failures(exact, [user, 5_000_000]), [])
+        self.assertEqual(failures(exact, [user, 5_000_000], [user, 2_000_000]), [])
+
 
 class Replies(unittest.TestCase):
     """Whatever the endpoint answers, the result is a record, never a crash."""
