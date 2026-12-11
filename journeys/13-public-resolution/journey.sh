@@ -117,6 +117,8 @@ if [[ "${KIND}" == "resolution" ]]; then
     attempts=$((attempts + 1))
     for n in 1 2; do
       info "→ trp.resolve ${n}/2 (attempt ${attempts}/${RESOLVE_ATTEMPTS}) on ${endpoint}"
+      # curl writes the file only when a body arrives: a failed call must not leave the last attempt's reply.
+      rm -f "response-${n}.json"
       curl -sS --max-time 120 -X POST "${endpoint}" -H 'content-type: application/json' \
         -H "dmtr-api-key: ${TRP_API_KEY:-${trp#* }}" --data @request.json -o "response-${n}.json" || true
     done

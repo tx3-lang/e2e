@@ -46,7 +46,8 @@ TII = {
 
 class TRP(http.server.BaseHTTPRequestHandler):
     """Answers the n-th POST with replies[n] (the last one once they run out) and
-    records each request body, path and `dmtr-api-key` header."""
+    records each request body, path and `dmtr-api-key` header. A reply of None
+    drops the connection without answering."""
 
     replies = []
     requests = []
@@ -55,7 +56,11 @@ class TRP(http.server.BaseHTTPRequestHandler):
     def do_POST(self):
         TRP.requests.append(json.loads(self.rfile.read(int(self.headers["Content-Length"]))))
         TRP.seen.append((self.path, self.headers.get("dmtr-api-key")))
-        self._send(json.dumps(TRP.replies[min(len(TRP.requests), len(TRP.replies)) - 1]).encode())
+        reply = TRP.replies[min(len(TRP.requests), len(TRP.replies)) - 1]
+        if reply is None:
+            self.close_connection = True
+            return
+        self._send(json.dumps(reply).encode())
 
     def do_GET(self):
         self._send(b"ok", 200 if self.path.startswith("/ok/") else 404)
@@ -204,6 +209,16 @@ class Journey(unittest.TestCase):
         self.assertEqual(rec["tx_hash"], GOLDEN_HASH)
         self.assertEqual(len(TRP.requests), 4)
         self.assertEqual(len({json.dumps(r, sort_keys=True) for r in TRP.requests}), 1, "every request is identical")
+
+    def test_a_dropped_resend_is_an_endpoint_error_not_the_earlier_reply(self):
+        # The endpoint goes down after a differing first pair: the re-sent pair gets no reply.
+        TRP.replies[:] = [TRP.replies[0], self.reply(order_tx()), None]
+        done, found = self.run_journey()
+        self.assertNotEqual(done.returncode, 0)
+        rec = found["resolution"]
+        self.assertEqual((rec["result"], rec["reason"], rec["attempts"]),
+                         ("outstanding", "endpoint error: no JSON-RPC response", 2))
+        self.assertEqual(len(TRP.requests), 4)
 
     def test_a_matching_first_pair_is_sent_once(self):
         done, found = self.run_journey()
