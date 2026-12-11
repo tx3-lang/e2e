@@ -755,14 +755,17 @@ def _reply_problem(reply):
     return None
 
 
-def resolution_record(spec, endpoint, replies, date, error=None):
+def resolution_record(spec, endpoint, replies, date, error=None, attempts=None):
     """The dated resolution record and the transaction hex, or None on error.
 
     `replies` are the parsed JSON-RPC answers to repeated identical requests,
-    None where an answer was not JSON.
+    None where an answer was not JSON. `attempts` counts the times the journey
+    sent them, re-sending a pair whose transactions differed.
     """
     rec = {"kind": "resolution", "date": date, "identity": spec["identity"], "profile": spec["profile"],
            "endpoint": _public(endpoint) if endpoint else None, "inputs": spec.get("inputs"), "result": "outstanding"}
+    if attempts is not None:
+        rec["attempts"] = attempts
     if error:
         rec["reason"] = error
         return rec, None
@@ -846,7 +849,8 @@ def _serialized(rec) -> tuple:
     try:
         return rec, dump(rec)
     except (ValueError, TypeError, RecursionError) as err:
-        kept = {k: rec[k] for k in ("kind", "date", "identity", "profile", "endpoint", "inputs", "tx_hash", "cbor") if k in rec}
+        kept = {k: rec[k] for k in ("kind", "date", "identity", "profile", "endpoint", "inputs", "attempts", "tx_hash",
+                                     "cbor") if k in rec}
         rec = dict(kept, result="outstanding", reason=f"the decoded transaction could not be recorded: {err}")
         return rec, dump(rec)
 
@@ -887,6 +891,7 @@ def main(argv=None) -> int:
         cmd.add_argument("--error", help="record this failure as the outstanding reason")
     sub.choices["resolution"].add_argument("--endpoint")
     sub.choices["resolution"].add_argument("--response", action="append", default=[])
+    sub.choices["resolution"].add_argument("--attempts", type=int, help="times the request pair was sent")
     sub.choices["registry"].add_argument("--readme")
     args = parser.parse_args(argv)
 
@@ -933,7 +938,8 @@ def main(argv=None) -> int:
     tx = None
     try:
         if args.command == "resolution":
-            rec, tx = resolution_record(spec, args.endpoint, [_reply(path) for path in args.response], date, args.error)
+            rec, tx = resolution_record(spec, args.endpoint, [_reply(path) for path in args.response], date,
+                                        args.error, args.attempts)
         else:
             readme = Path(args.readme or "")
             rec = registry_record(spec, readme.read_text() if readme.is_file() else "", date, error=args.error)

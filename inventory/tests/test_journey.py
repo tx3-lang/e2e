@@ -114,6 +114,10 @@ class Journey(unittest.TestCase):
     def tearDown(self):
         self.tmp.cleanup()
 
+    @staticmethod
+    def reply(tx):
+        return {"jsonrpc": "2.0", "id": "1", "result": {"tx": tx, "hash": inventory.decode_tx(tx)["tx_hash"]}}
+
     def run_journey(self, **overrides):
         """Run journey 13; an override of None unsets that variable."""
         spec, out = self.dir / "spec.json", self.dir / "evidence"
@@ -181,14 +185,30 @@ class Journey(unittest.TestCase):
         self.assertFalse([text for text in stored if key in text], "the key never appears in a record")
 
     def test_cbor_a_second_request_does_not_reproduce_is_outstanding(self):
-        other = order_tx()
-        TRP.replies.append({"jsonrpc": "2.0", "id": "1", "result": {"tx": other, "hash": inventory.decode_tx(other)["tx_hash"]}})
+        # Every pair differs, so each bounded re-send fails too.
+        TRP.replies[:] = [TRP.replies[0], self.reply(order_tx())] * 3
         done, found = self.run_journey()
         self.assertNotEqual(done.returncode, 0)
         rec = found["resolution"]
         self.assertEqual((rec["result"], rec["reproducible"], rec["reason"]),
                          ("outstanding", False, "a repeated resolution returned different CBOR"))
-        self.assertEqual(len(TRP.requests), 2)
+        self.assertEqual((len(TRP.requests), rec["attempts"]), (6, 3))
+
+    def test_a_differing_pair_is_resent_until_two_replies_match(self):
+        # A block between the first two calls: that pair differs, the next one matches.
+        TRP.replies[:] = [self.reply(order_tx()), TRP.replies[0]]
+        done, found = self.run_journey()
+        self.assertEqual(done.returncode, 0, done.stdout)
+        rec = found["resolution"]
+        self.assertEqual((rec["result"], rec["reproducible"], rec["attempts"]), ("pass", True, 2))
+        self.assertEqual(rec["tx_hash"], GOLDEN_HASH)
+        self.assertEqual(len(TRP.requests), 4)
+        self.assertEqual(len({json.dumps(r, sort_keys=True) for r in TRP.requests}), 1, "every request is identical")
+
+    def test_a_matching_first_pair_is_sent_once(self):
+        done, found = self.run_journey()
+        self.assertEqual(done.returncode, 0, done.stdout)
+        self.assertEqual((found["resolution"]["attempts"], len(TRP.requests)), (1, 2))
 
     def test_a_malformed_reply_is_an_outstanding_record(self):
         TRP.replies[:] = [{"error": "Unauthorized"}]
