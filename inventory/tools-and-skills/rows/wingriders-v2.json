@@ -1,0 +1,15 @@
+{
+  "coordinate": "open-tx3/wingriders-v2",
+  "history": [],
+  "hosted_endpoint": "https://fluent.tx3.land/mcp",
+  "id": "wingriders-v2",
+  "missing": [
+    "no journey record yet"
+  ],
+  "network": "mainnet",
+  "operation": "place_swap_request",
+  "protocol": "WingRiders V2",
+  "registry_url": "https://tx3.land/protocol/open-tx3/wingriders-v2",
+  "status": "outstanding",
+  "version": "0.1.1"
+}

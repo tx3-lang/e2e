@@ -1,0 +1,11 @@
+{
+  "network": "preprod",
+  "outputs": [
+    {
+      "effect": "payment to the receiver",
+      "address": "addr_test1qpwms9gqr76nar77cja9yq6dl44zdn3wflmd96h4wp3ae9yzg29hdhjxjuf3jpgqq2df60v0aq63dn96ey9mh6njcatsdynmak",
+      "lovelace": 2000000,
+      "assets": {}
+    }
+  ]
+}

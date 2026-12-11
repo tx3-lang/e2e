@@ -402,6 +402,11 @@ def render(root: Path, check: bool = False) -> int:
     rows = [build_row(cfg, baseline, p, records(root, p["id"])) for p in cfg["protocols"]]
     files = {root / "rows" / f"{r['id']}.json": dump(r) for r in rows}
     files[root / "README.md"] = render_markdown(cfg, baseline, rows)
+    return sync(root, files, check)
+
+
+def sync(root: Path, files: dict, check: bool = False) -> int:
+    """Write each generated file whose text changed; with `check`, only list them and fail."""
     stale = [p for p, text in files.items() if not p.exists() or p.read_text() != text]
     if check:
         for path in stale:
@@ -623,6 +628,9 @@ def _output_checks(want, out) -> list:
         checks.append(_check(f"{name}: lovelace = {' + '.join(parts)}", sum(parts.values()), out["lovelace"]))
     if "assets" in want:
         checks.append(_check(f"{name}: assets", want["assets"], out["assets"]))
+    # Per unit, so the output may also hold unrelated wallet tokens but not a partial amount.
+    for unit, amount in (want.get("assets_include") or {}).items():
+        checks.append(_check(f"{name}: holds {unit}", amount, out["assets"].get(unit, 0)))
     for d in want.get("datum", []):
         checks.append(_check(f"{name}: {d['effect']}", d["equals"], at_path(out.get("datum"), d["path"])))
     return checks
@@ -649,6 +657,10 @@ def compare(summary: dict, expect: dict) -> list:
             continue
         options = [_output_checks(want, o) for o in candidates]
         checks += max(options, key=lambda cs: sum(c["passed"] for c in cs))
+    if expect.get("exact_outputs"):
+        stated = {want["address"] for want in expect.get("outputs", [])}
+        extra = sorted({o["address"] for o in summary["outputs"] if o["address"] not in stated})
+        checks.append(_check("outputs: only stated", "only stated", extra or "only stated"))
     return checks
 
 

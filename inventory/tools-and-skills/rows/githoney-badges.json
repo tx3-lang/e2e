@@ -1,0 +1,15 @@
+{
+  "coordinate": "open-tx3/githoney-badges",
+  "history": [],
+  "hosted_endpoint": "https://fluent.tx3.land/mcp",
+  "id": "githoney-badges",
+  "missing": [
+    "no journey record yet"
+  ],
+  "network": "preprod",
+  "operation": "mint_badge",
+  "protocol": "GitHoney Badges",
+  "registry_url": "https://tx3.land/protocol/open-tx3/githoney-badges",
+  "status": "outstanding",
+  "version": "0.1.1"
+}

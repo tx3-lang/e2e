@@ -1,0 +1,28 @@
+{
+  "network": "mainnet",
+  "outputs": [
+    {
+      "effect": "swap order",
+      "address": "addr1wykq7svdj3ys97tyyn9uv55r5x9azmef8p4yjy4a50v0r7qmspxts",
+      "lovelace": 101900000,
+      "assets": {},
+      "datum": [
+        {
+          "effect": "user credentials",
+          "path": "fields.0.bytes",
+          "equals": "636d0d0118a8933ac167d4c448150bb325deaf7a4fdfb44adc7f2f5ae39b5f40aa85fbc121a625d777a776eca1cb4c923426949c997d8828"
+        },
+        {
+          "effect": "swap a to b",
+          "path": "fields.1.constructor",
+          "equals": 3
+        },
+        {
+          "effect": "minimum received",
+          "path": "fields.1.fields.0.int",
+          "equals": 500000
+        }
+      ]
+    }
+  ]
+}

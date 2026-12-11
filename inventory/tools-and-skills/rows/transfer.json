@@ -1,0 +1,15 @@
+{
+  "coordinate": "open-tx3/transfer",
+  "history": [],
+  "hosted_endpoint": "https://fluent.tx3.land/mcp",
+  "id": "transfer",
+  "missing": [
+    "no journey record yet"
+  ],
+  "network": "preprod",
+  "operation": "transfer",
+  "protocol": "Transfer",
+  "registry_url": "https://tx3.land/protocol/open-tx3/transfer",
+  "status": "outstanding",
+  "version": "0.1.1"
+}

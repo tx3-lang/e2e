@@ -1,0 +1,59 @@
+{
+  "network": "mainnet",
+  "outputs": [
+    {
+      "effect": "buy position",
+      "address": "addr1w9jw5wpd06f5v53sltrvxpkymraugehamf86r5z3vyl9jygxlhyt4",
+      "lovelace": 8265560,
+      "assets": {},
+      "datum": [
+        {
+          "effect": "buyer",
+          "path": "fields.1.bytes",
+          "equals": "b2d0834973ca3f26aee1f012c1b4f03cc0dcd96a5e299c62beb86237"
+        },
+        {
+          "effect": "buyer stake key",
+          "path": "fields.2.fields.0.bytes",
+          "equals": "fc246784befd6b6e5b7a84ac1feb0aa9f2d587c8674a0f3cb950f063"
+        },
+        {
+          "effect": "position type buy",
+          "path": "fields.3.constructor",
+          "equals": 0
+        },
+        {
+          "effect": "shares",
+          "path": "fields.4.int",
+          "equals": 10
+        },
+        {
+          "effect": "batcher fee",
+          "path": "fields.5.int",
+          "equals": 700000
+        },
+        {
+          "effect": "admin fee",
+          "path": "fields.6.int",
+          "equals": 200
+        },
+        {
+          "effect": "unit price",
+          "path": "fields.7.int",
+          "equals": 536556
+        },
+        {
+          "effect": "candidate yes",
+          "path": "fields.8.constructor",
+          "equals": 0
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "effect": "market info reference",
+      "ref": "fc914f41696c345b1a782e53ef6117c90aee1d7561d4442574a1380d40df71c3#0"
+    }
+  ]
+}

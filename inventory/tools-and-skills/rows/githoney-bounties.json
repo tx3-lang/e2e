@@ -1,0 +1,15 @@
+{
+  "coordinate": "open-tx3/githoney-bounties",
+  "history": [],
+  "hosted_endpoint": "https://fluent.tx3.land/mcp",
+  "id": "githoney-bounties",
+  "missing": [
+    "no journey record yet"
+  ],
+  "network": "preprod",
+  "operation": "assign_bounty",
+  "protocol": "GitHoney Bounties",
+  "registry_url": "https://tx3.land/protocol/open-tx3/githoney-bounties",
+  "status": "outstanding",
+  "version": "0.1.1"
+}

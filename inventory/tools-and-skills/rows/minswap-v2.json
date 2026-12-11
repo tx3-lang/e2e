@@ -1,0 +1,15 @@
+{
+  "coordinate": "open-tx3/minswap-v2",
+  "history": [],
+  "hosted_endpoint": "https://fluent.tx3.land/mcp",
+  "id": "minswap-v2",
+  "missing": [
+    "no journey record yet"
+  ],
+  "network": "preprod",
+  "operation": "place_exact_in_order",
+  "protocol": "Minswap V2",
+  "registry_url": "https://tx3.land/protocol/open-tx3/minswap-v2",
+  "status": "outstanding",
+  "version": "0.1.1"
+}

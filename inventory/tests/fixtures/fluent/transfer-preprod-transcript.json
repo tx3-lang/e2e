@@ -1,0 +1,702 @@
+[
+  {
+    "method": "initialize",
+    "params": {
+      "capabilities": {},
+      "clientInfo": {
+        "name": "tx3-e2e",
+        "version": "14"
+      },
+      "protocolVersion": "2025-06-18"
+    },
+    "response": {
+      "id": 1,
+      "jsonrpc": "2.0",
+      "result": {
+        "capabilities": {
+          "tools": {
+            "listChanged": false
+          }
+        },
+        "instructions": "Tx3 Fluent prepares UNSIGNED Cardano transactions for registered protocols. Before calling any protocol tool, call fluent_get_skill for that protocol and follow it. Use fluent_inspect_address to derive credentials and check networks. Tools never sign, submit, or move funds; the user must review and sign in their wallet. If a required value is unavailable, say so instead of guessing.",
+        "protocolVersion": "2025-06-18",
+        "serverInfo": {
+          "name": "tx3-fluent",
+          "version": "0.1.0"
+        }
+      }
+    },
+    "step": "initialize"
+  },
+  {
+    "method": "tools/list",
+    "params": {},
+    "response": {
+      "id": 2,
+      "jsonrpc": "2.0",
+      "result": {
+        "tools": [
+          {
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": false,
+              "readOnlyHint": true
+            },
+            "description": "Returns the consumption skill of a registered protocol: how to use its transactions, what to obtain elsewhere first, and the registration and network it applies to. Call it before any transaction tool of that protocol.",
+            "inputSchema": {
+              "additionalProperties": false,
+              "properties": {
+                "protocol": {
+                  "description": "A registration slug, such as strike_staking, or a protocol as scope/name, such as strike-finance/strike-staking.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "protocol"
+              ],
+              "type": "object"
+            },
+            "name": "fluent_get_skill",
+            "outputSchema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "additionalProperties": false,
+              "description": "The result of `fluent_get_skill`: a registration's consumption skill.",
+              "properties": {
+                "dependencies": {
+                  "description": "What the assistant must obtain outside Fluent, and for which transactions.",
+                  "items": {
+                    "additionalProperties": false,
+                    "description": "Something a skill needs from outside Fluent, and the transactions that need\nit.",
+                    "properties": {
+                      "description": {
+                        "description": "What the dependency is and how to obtain it.",
+                        "type": "string"
+                      },
+                      "id": {
+                        "description": "Stable identifier of the dependency.",
+                        "type": "string"
+                      },
+                      "required_for": {
+                        "description": "Names of the transactions that need it.",
+                        "items": {
+                          "type": "string"
+                        },
+                        "type": "array"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "description",
+                      "required_for"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "deployments": {
+                  "description": "The caller's deployments of the protocol, in profile order.",
+                  "items": {
+                    "additionalProperties": false,
+                    "description": "One deployment of the protocol a [`SkillResult`] explains: what the skill\nitself never names.",
+                    "properties": {
+                      "bound": {
+                        "description": "The parties and environment fields the profile binds, which the user\nis never asked for, in name order.",
+                        "items": {
+                          "type": "string"
+                        },
+                        "type": "array"
+                      },
+                      "network": {
+                        "description": "The network the deployment serves.",
+                        "oneOf": [
+                          {
+                            "const": "mainnet",
+                            "description": "Cardano mainnet.",
+                            "type": "string"
+                          },
+                          {
+                            "const": "preprod",
+                            "description": "The preprod testnet.",
+                            "type": "string"
+                          },
+                          {
+                            "const": "preview",
+                            "description": "The preview testnet.",
+                            "type": "string"
+                          }
+                        ]
+                      },
+                      "profile": {
+                        "description": "The TII profile supplying deployment values.",
+                        "type": "string"
+                      },
+                      "revision": {
+                        "description": "The deployment's revision.",
+                        "type": "string"
+                      },
+                      "tools": {
+                        "description": "The tool preparing each transaction, in transaction name order.",
+                        "items": {
+                          "additionalProperties": false,
+                          "description": "The tool preparing one transaction.",
+                          "properties": {
+                            "tool": {
+                              "description": "The tool name.",
+                              "type": "string"
+                            },
+                            "tx": {
+                              "description": "The transaction, as the TII names it.",
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "tx",
+                            "tool"
+                          ],
+                          "type": "object"
+                        },
+                        "type": "array"
+                      }
+                    },
+                    "required": [
+                      "profile",
+                      "network",
+                      "revision",
+                      "tools",
+                      "bound"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "markdown": {
+                  "description": "The skill's Markdown body, with the generated deployments section\nafter its title.",
+                  "type": "string"
+                },
+                "protocol": {
+                  "additionalProperties": false,
+                  "description": "The registration the skill is bound to.",
+                  "properties": {
+                    "name": {
+                      "description": "The protocol name within its scope.",
+                      "type": "string"
+                    },
+                    "registration_slug": {
+                      "description": "The slug of the registration.",
+                      "type": "string"
+                    },
+                    "scope": {
+                      "description": "The registry scope that publishes the protocol.",
+                      "type": "string"
+                    },
+                    "version": {
+                      "description": "The protocol version.",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "scope",
+                    "name",
+                    "version",
+                    "registration_slug"
+                  ],
+                  "type": "object"
+                },
+                "skill_revision": {
+                  "description": "The skill's own revision.",
+                  "format": "uint32",
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "protocol",
+                "skill_revision",
+                "dependencies",
+                "deployments",
+                "markdown"
+              ],
+              "title": "SkillResult",
+              "type": "object"
+            },
+            "title": "Get protocol skill"
+          },
+          {
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": false,
+              "readOnlyHint": true
+            },
+            "description": "Reports the network, kind and credentials of a Cardano address, for example to derive a key hash argument or to check that an address belongs to the expected network. It makes no chain queries.",
+            "inputSchema": {
+              "additionalProperties": false,
+              "properties": {
+                "address": {
+                  "description": "The address to inspect: bech32 (addr1…, addr_test1…, stake1…), hex, or base58 for Byron.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "address"
+              ],
+              "type": "object"
+            },
+            "name": "fluent_inspect_address",
+            "outputSchema": {
+              "title": "AddressReport",
+              "type": "object"
+            },
+            "title": "Inspect Cardano address"
+          },
+          {
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": false,
+              "openWorldHint": true,
+              "readOnlyHint": true
+            },
+            "description": "Send ADA from the sender to the receiver; the sender pays the fee and gets the change back.\n\nPrepares an UNSIGNED preprod transaction for open-tx3/transfer:0.1.1. Nothing is signed or submitted. Call fluent_get_skill for this protocol before using this tool.",
+            "inputSchema": {
+              "additionalProperties": false,
+              "properties": {
+                "quantity": {
+                  "description": "Amount to send, in lovelace; 1 ADA = 1,000,000 lovelace.",
+                  "type": "integer"
+                },
+                "receiver": {
+                  "description": "bech32 address of the receiver party. Address that receives the ADA.",
+                  "type": "string"
+                },
+                "sender": {
+                  "description": "bech32 address of the sender party. Address that sends the ADA, pays the network fee and receives the change.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "quantity",
+                "receiver",
+                "sender"
+              ],
+              "type": "object"
+            },
+            "name": "transfer_preprod_transfer",
+            "outputSchema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "additionalProperties": false,
+              "description": "An unsigned, unsubmitted transaction ready for a wallet to review and sign.",
+              "properties": {
+                "network": {
+                  "description": "The network the transaction was resolved against.",
+                  "type": "string"
+                },
+                "next_steps": {
+                  "const": "This transaction is unsigned and has not been submitted. Import the CBOR into a wallet that can sign unsigned transactions, review the summary there, then sign and submit.",
+                  "description": "Fixed instructions to sign and submit with a wallet (`NEXT_STEPS`).",
+                  "type": "string"
+                },
+                "protocol": {
+                  "additionalProperties": false,
+                  "description": "The protocol registration the transaction was prepared from.",
+                  "properties": {
+                    "name": {
+                      "description": "The protocol name within its scope.",
+                      "type": "string"
+                    },
+                    "profile": {
+                      "description": "The TII profile of the deployment that served the request.",
+                      "type": "string"
+                    },
+                    "registration_revision": {
+                      "description": "The revision of the deployment that served the request.",
+                      "type": "string"
+                    },
+                    "registration_slug": {
+                      "description": "The slug of the registration that served the request.",
+                      "type": "string"
+                    },
+                    "scope": {
+                      "description": "The registry scope that publishes the protocol.",
+                      "type": "string"
+                    },
+                    "tii_digest": {
+                      "description": "The digest of the TII artifact used, for example `sha256:<hex>`.",
+                      "type": "string"
+                    },
+                    "version": {
+                      "description": "The protocol version.",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "scope",
+                    "name",
+                    "version",
+                    "registration_slug",
+                    "profile",
+                    "registration_revision",
+                    "tii_digest"
+                  ],
+                  "type": "object"
+                },
+                "signed": {
+                  "const": false,
+                  "description": "Always `false`: Fluent never signs.",
+                  "type": "boolean"
+                },
+                "status": {
+                  "description": "Always `\"prepared_unsigned\"`.",
+                  "oneOf": [
+                    {
+                      "const": "prepared_unsigned",
+                      "description": "Prepared, not signed, not submitted.",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "submitted": {
+                  "const": false,
+                  "description": "Always `false`: Fluent never submits.",
+                  "type": "boolean"
+                },
+                "summary": {
+                  "additionalProperties": false,
+                  "description": "A decoded summary for review before signing.",
+                  "properties": {
+                    "fee_lovelace": {
+                      "description": "The transaction fee in lovelace.",
+                      "format": "uint64",
+                      "minimum": 0,
+                      "type": "integer"
+                    },
+                    "inputs": {
+                      "description": "The UTxOs the transaction spends.",
+                      "items": {
+                        "additionalProperties": false,
+                        "description": "A spent UTxO.",
+                        "properties": {
+                          "ref": {
+                            "description": "The UTxO reference as `<tx_hash>#<index>`.",
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "ref"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "mint": {
+                      "description": "Assets minted (positive) or burned (negative).",
+                      "items": {
+                        "additionalProperties": false,
+                        "description": "A quantity of one native asset minted or burned.",
+                        "properties": {
+                          "amount": {
+                            "description": "The quantity minted (positive) or burned (negative).",
+                            "format": "int64",
+                            "type": "integer"
+                          },
+                          "asset_name_hex": {
+                            "description": "The asset name, hex encoded.",
+                            "type": "string"
+                          },
+                          "policy_id": {
+                            "description": "The minting policy hash, hex encoded.",
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "policy_id",
+                          "asset_name_hex",
+                          "amount"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "outputs": {
+                      "description": "The outputs the transaction creates.",
+                      "items": {
+                        "additionalProperties": false,
+                        "description": "A created output.",
+                        "properties": {
+                          "address": {
+                            "description": "The receiving address, bech32 encoded.",
+                            "type": "string"
+                          },
+                          "assets": {
+                            "description": "The native assets the output holds.",
+                            "items": {
+                              "additionalProperties": false,
+                              "description": "A quantity of one native asset held by an output.",
+                              "properties": {
+                                "amount": {
+                                  "description": "The quantity held.",
+                                  "format": "uint64",
+                                  "minimum": 0,
+                                  "type": "integer"
+                                },
+                                "asset_name_hex": {
+                                  "description": "The asset name, hex encoded.",
+                                  "type": "string"
+                                },
+                                "policy_id": {
+                                  "description": "The minting policy hash, hex encoded.",
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "policy_id",
+                                "asset_name_hex",
+                                "amount"
+                              ],
+                              "type": "object"
+                            },
+                            "type": "array"
+                          },
+                          "lovelace": {
+                            "description": "The lovelace the output holds.",
+                            "format": "uint64",
+                            "minimum": 0,
+                            "type": "integer"
+                          }
+                        },
+                        "required": [
+                          "address",
+                          "lovelace",
+                          "assets"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "required_signers": {
+                      "description": "Key hashes that must sign, hex encoded.",
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    },
+                    "validity": {
+                      "additionalProperties": false,
+                      "description": "The slot range in which the transaction is valid.",
+                      "properties": {
+                        "from_slot": {
+                          "description": "The first slot in which the transaction is valid.",
+                          "format": "uint64",
+                          "minimum": 0,
+                          "type": [
+                            "integer",
+                            "null"
+                          ]
+                        },
+                        "until_slot": {
+                          "description": "The slot from which the transaction is no longer valid.",
+                          "format": "uint64",
+                          "minimum": 0,
+                          "type": [
+                            "integer",
+                            "null"
+                          ]
+                        }
+                      },
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "inputs",
+                    "outputs",
+                    "fee_lovelace",
+                    "mint",
+                    "validity",
+                    "required_signers"
+                  ],
+                  "type": "object"
+                },
+                "transaction": {
+                  "description": "The name of the protocol transaction that was prepared.",
+                  "type": "string"
+                },
+                "tx_hash": {
+                  "description": "The transaction hash, hex encoded.",
+                  "type": "string"
+                },
+                "unsigned_tx_cbor_hex": {
+                  "description": "The complete unsigned transaction in CBOR, hex encoded: what a wallet\nimports and signs, not only the transaction body.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "status",
+                "signed",
+                "submitted",
+                "protocol",
+                "transaction",
+                "network",
+                "tx_hash",
+                "unsigned_tx_cbor_hex",
+                "summary",
+                "next_steps"
+              ],
+              "title": "PreparedTransaction",
+              "type": "object"
+            },
+            "title": "transfer 0.1.1 · transfer (preprod)"
+          }
+        ]
+      }
+    },
+    "step": "tools"
+  },
+  {
+    "method": "tools/call",
+    "params": {
+      "arguments": {
+        "protocol": "transfer"
+      },
+      "name": "fluent_get_skill"
+    },
+    "response": {
+      "id": 3,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\"dependencies\":[{\"description\":\"The user's own bech32 address on the deployment's network, copied from their wallet.\",\"id\":\"wallet-address\",\"required_for\":[\"transfer\"]}],\"deployments\":[{\"bound\":[],\"network\":\"preprod\",\"profile\":\"preprod\",\"revision\":\"b41d06ac8d6c\",\"tools\":[{\"tool\":\"transfer_preprod_transfer\",\"tx\":\"transfer\"}]}],\"markdown\":\"# Transfer\\n\\n## Deployments\\n\\nTx3 Fluent serves this protocol, open-tx3/transfer:0.1.1, on: preprod. Every tool prepares an UNSIGNED transaction. Nothing is signed or submitted.\\n\\n### preprod\\n\\n- Profile: `preprod`.\\n- Tools: `transfer` is `transfer_preprod_transfer`.\\n- Set by the deployment, never ask the user for: nothing.\\n- Addresses: Preprod addresses start with `addr_test1`, stake addresses with `stake_test1`, and look the same as preview addresses: confirm the network with the user. Preprod ADA has no monetary value; the Cardano testnet faucet gives test ADA.\\n- Run `fluent_inspect_address` on every address before using it, and check its network against preprod.\\n\\n## Purpose\\n\\n`open-tx3/transfer` is the simplest Cardano payment: it moves ADA from a\\nsender address to a receiver address. The receiver gets exactly the amount\\nasked for. The transaction spends **one** UTxO of the sender; the sender pays\\nthe network fee from it and gets the rest of it back as change. The\\ntransaction runs no scripts, attaches no datum and cannot send tokens.\\n\\nThe protocol has one transaction:\\n\\n- `transfer`: send `quantity` lovelace from `sender` to `receiver`.\\n\\nPreparing `transfer` produces an unsigned transaction. It never signs or\\nsubmits anything.\\n\\n## Before you start\\n\\n1. Read this skill to the end before preparing `transfer`.\\n2. Use `transfer` only when the user wants to send ADA from one address to\\n   another on the network of the deployment you were given. If they mean a\\n   different network, say this deployment cannot prepare it and stop; do not\\n   reuse it for another network.\\n3. Inspect every address the user gives you and check it against the\\n   deployment's network, which the consumer states.\\n   - If the address belongs to a different network, stop, tell the user\\n     which network this deployment uses, and ask for an address on it.\\n   - Testnet addresses do not tell one testnet from another: when the\\n     deployment is a testnet, ask the user to confirm the address is on that\\n     testnet unless they already have.\\n   - If the address is a stake (reward) address, it cannot be a payment's\\n     sender or receiver: ask for the payment address instead.\\n   - If the address is a legacy Byron address, its network may not be\\n     known from the address alone. As `sender`, decline it and ask for a\\n     Shelley payment address. As `receiver`, it can be paid: ask the user to\\n     confirm it is on the deployment's network unless the inspection already\\n     shows that.\\n   - Use the address as the user gave it, or its bech32 form from the\\n     inspection when the user gave hex and the inspection reports one. A\\n     Byron address has no bech32 form, and its usual base58 form is not\\n     accepted as an argument: pass the hex form from the inspection instead.\\n4. Check whose credential controls each address, as the inspection reports\\n   it:\\n   - `sender` must have a key (verification-key hash) payment credential.\\n     If it is a script address, stop: this protocol cannot spend from a\\n     script, and the user's wallet could not sign for it.\\n   - If `receiver` has a script payment credential, warn the user that this\\n     payment attaches no datum, so ADA sent to a smart contract this way may\\n     be locked there for good. Prepare it only if the user explicitly\\n     confirms the receiver is meant to take payments without a datum.\\n\\n## Units\\n\\n- `quantity` is in **lovelace**, a whole number: 1 ADA = 1,000,000 lovelace.\\n  Convert what the user says: \\\"5 ADA\\\" is `5000000`, \\\"2.5 ADA\\\" is `2500000`.\\n  Lovelace has no fractions, so ADA amounts have at most six decimal places;\\n  if the user gives more, ask which amount they mean.\\n- Repeat the amount back in both units before preparing, for example \\\"5 ADA\\n  (5,000,000 lovelace)\\\", so a unit mistake is caught before the wallet.\\n- The fee is also in lovelace. You do not choose it; it appears in the\\n  summary.\\n- Every output must meet the ledger's minimum UTxO value, roughly 1 ADA for\\n  a plain ADA output and more when it carries tokens. That applies to the\\n  receiver's output and to the sender's change output alike.\\n\\n## Argument preparation\\n\\n### `transfer`\\n\\n- `quantity` (integer, required): the amount the receiver gets, in lovelace.\\n  Ask the user how much to send; convert from ADA as described in Units.\\n  Never pick an amount yourself.\\n- `sender` (party, required): the address that pays. It must be the user's\\n  own key-controlled address, because only its owner's wallet can sign. Ask\\n  the user for it (dependency `wallet-address`).\\n- `receiver` (party, required): the address that receives `quantity`. Ask the\\n  user for it, and check it as described in Before you start. Sending to the\\n  same address as `sender` is allowed and only costs the fee.\\n\\nThe deployment supplies no values: the protocol has no environment block.\\nThe resolver picks **a single UTxO** at the sender address that holds at\\nleast `quantity` plus the fee; it does not combine several UTxOs. Among the\\nUTxOs that cover that, it prefers the one closest to `quantity` plus the fee,\\nand it does not check that the change left over meets the minimum UTxO value\\n(about 1 ADA, more if it holds tokens). It can therefore pick a UTxO whose\\nchange is too small even when a larger UTxO at the same address would work.\\nConsequences to tell the user when they matter:\\n\\n- The sender's total balance is not what counts. An address holding 50 ADA\\n  in ten UTxOs of 5 ADA cannot send 8 ADA with this protocol.\\n- Sending the whole balance is not possible with this protocol, and neither\\n  is an amount that leaves less than about 1 ADA of change in the UTxO the\\n  resolver picks.\\n- Native tokens held in the spent UTxO stay in the change output; this\\n  protocol cannot send tokens.\\n\\n## External dependencies\\n\\n- `wallet-address`: the user's own address on the deployment's network,\\n  which becomes `sender`. You cannot see the user's wallet, and you must not\\n  guess an address. The user copies it from their wallet's receive screen.\\n  When the user cannot give it, say: \\\"I can't see your wallet, so I need\\n  your address to prepare the payment. You can copy it from your wallet's\\n  receive screen.\\\"\\n\\nYou also cannot see how the sender's funds are split into UTxOs. If\\npreparation fails because no input can be found or resolved, or it reports\\ninsufficient funds, say: \\\"I\\ncouldn't find a single UTxO at the sender address that covers the amount\\nand the fee. This protocol spends only one UTxO, so the total balance may be\\nenough while no single UTxO is. You can try a smaller amount, consolidate\\nyour funds by sending them to yourself from your wallet, or add funds; if\\nyou just received ADA, it may not be visible yet.\\\"\\n\\n## After preparation\\n\\nPreparation returns an unsigned transaction, its hash, and a summary decoded\\nfrom those exact bytes after they were resolved against the deployment's\\nnetwork. Tell the user what the summary shows:\\n\\n- The outputs: one to the receiver holding exactly `quantity` lovelace, and\\n  a change output back to the sender (which also carries any tokens from the\\n  spent UTxO).\\n- The input: the one sender UTxO being spent.\\n- The fee, paid by the sender.\\n- Nothing is minted or burned.\\n\\nThe summary shows what these bytes would do if signed and submitted now: who\\nreceives what, from which input, at what fee. It is not a ledger validation.\\nRules such as the minimum UTxO value of each output are checked only when\\nthe transaction is submitted, and it does not prove the input is still\\nunspent when the user signs, or that the receiver address is the one the\\nuser intended. Tell the user to check in their wallet, before signing,\\nthat the wallet is on the deployment's network, the receiver address and\\namount match what they asked for, and the fee is acceptable.\\n\\nIf the change output in the summary holds less than the minimum UTxO value\\n(about 1 ADA for plain ADA change, more when the change carries tokens), say\\nsubmission will likely be rejected, and explain why: the resolver chose the\\nUTxO closest to the amount, and preparing the same amount again picks it\\nagain. A smaller amount may make the resolver pick a different, smaller\\nUTxO, so check the change in the new summary again. The reliable fix is for\\nthe user to change how their funds are split first, from their wallet, for\\nexample by consolidating that small UTxO with others.\\n\\nSay plainly that nothing has been signed or submitted: the user must import\\nthe unsigned transaction into a wallet that can sign it, review it there,\\nthen sign and submit. If they do not, no ADA moves.\\n\\n## Do not\\n\\n- Do not invent or guess an address, an amount or any other value; ask the\\n  user.\\n- Do not say the payment was sent, completed, signed or submitted. You\\n  prepared an unsigned transaction; only the user's wallet can sign and\\n  submit it.\\n- Do not choose a network silently or prepare a payment for a network other\\n  than the deployment's. If the network is unclear, ask.\\n- Do not tell the user their balance is too low when preparation fails; the\\n  cause may be how their funds are split into UTxOs.\\n- Do not ask the user for a seed phrase, mnemonic or private key, and refuse\\n  one if offered: preparing a transaction never needs them.\\n\",\"protocol\":{\"name\":\"transfer\",\"registration_slug\":\"transfer\",\"scope\":\"open-tx3\",\"version\":\"0.1.1\"},\"skill_revision\":1}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "dependencies": [
+            {
+              "description": "The user's own bech32 address on the deployment's network, copied from their wallet.",
+              "id": "wallet-address",
+              "required_for": [
+                "transfer"
+              ]
+            }
+          ],
+          "deployments": [
+            {
+              "bound": [],
+              "network": "preprod",
+              "profile": "preprod",
+              "revision": "b41d06ac8d6c",
+              "tools": [
+                {
+                  "tool": "transfer_preprod_transfer",
+                  "tx": "transfer"
+                }
+              ]
+            }
+          ],
+          "markdown": "# Transfer\n\n## Deployments\n\nTx3 Fluent serves this protocol, open-tx3/transfer:0.1.1, on: preprod. Every tool prepares an UNSIGNED transaction. Nothing is signed or submitted.\n\n### preprod\n\n- Profile: `preprod`.\n- Tools: `transfer` is `transfer_preprod_transfer`.\n- Set by the deployment, never ask the user for: nothing.\n- Addresses: Preprod addresses start with `addr_test1`, stake addresses with `stake_test1`, and look the same as preview addresses: confirm the network with the user. Preprod ADA has no monetary value; the Cardano testnet faucet gives test ADA.\n- Run `fluent_inspect_address` on every address before using it, and check its network against preprod.\n\n## Purpose\n\n`open-tx3/transfer` is the simplest Cardano payment: it moves ADA from a\nsender address to a receiver address. The receiver gets exactly the amount\nasked for. The transaction spends **one** UTxO of the sender; the sender pays\nthe network fee from it and gets the rest of it back as change. The\ntransaction runs no scripts, attaches no datum and cannot send tokens.\n\nThe protocol has one transaction:\n\n- `transfer`: send `quantity` lovelace from `sender` to `receiver`.\n\nPreparing `transfer` produces an unsigned transaction. It never signs or\nsubmits anything.\n\n## Before you start\n\n1. Read this skill to the end before preparing `transfer`.\n2. Use `transfer` only when the user wants to send ADA from one address to\n   another on the network of the deployment you were given. If they mean a\n   different network, say this deployment cannot prepare it and stop; do not\n   reuse it for another network.\n3. Inspect every address the user gives you and check it against the\n   deployment's network, which the consumer states.\n   - If the address belongs to a different network, stop, tell the user\n     which network this deployment uses, and ask for an address on it.\n   - Testnet addresses do not tell one testnet from another: when the\n     deployment is a testnet, ask the user to confirm the address is on that\n     testnet unless they already have.\n   - If the address is a stake (reward) address, it cannot be a payment's\n     sender or receiver: ask for the payment address instead.\n   - If the address is a legacy Byron address, its network may not be\n     known from the address alone. As `sender`, decline it and ask for a\n     Shelley payment address. As `receiver`, it can be paid: ask the user to\n     confirm it is on the deployment's network unless the inspection already\n     shows that.\n   - Use the address as the user gave it, or its bech32 form from the\n     inspection when the user gave hex and the inspection reports one. A\n     Byron address has no bech32 form, and its usual base58 form is not\n     accepted as an argument: pass the hex form from the inspection instead.\n4. Check whose credential controls each address, as the inspection reports\n   it:\n   - `sender` must have a key (verification-key hash) payment credential.\n     If it is a script address, stop: this protocol cannot spend from a\n     script, and the user's wallet could not sign for it.\n   - If `receiver` has a script payment credential, warn the user that this\n     payment attaches no datum, so ADA sent to a smart contract this way may\n     be locked there for good. Prepare it only if the user explicitly\n     confirms the receiver is meant to take payments without a datum.\n\n## Units\n\n- `quantity` is in **lovelace**, a whole number: 1 ADA = 1,000,000 lovelace.\n  Convert what the user says: \"5 ADA\" is `5000000`, \"2.5 ADA\" is `2500000`.\n  Lovelace has no fractions, so ADA amounts have at most six decimal places;\n  if the user gives more, ask which amount they mean.\n- Repeat the amount back in both units before preparing, for example \"5 ADA\n  (5,000,000 lovelace)\", so a unit mistake is caught before the wallet.\n- The fee is also in lovelace. You do not choose it; it appears in the\n  summary.\n- Every output must meet the ledger's minimum UTxO value, roughly 1 ADA for\n  a plain ADA output and more when it carries tokens. That applies to the\n  receiver's output and to the sender's change output alike.\n\n## Argument preparation\n\n### `transfer`\n\n- `quantity` (integer, required): the amount the receiver gets, in lovelace.\n  Ask the user how much to send; convert from ADA as described in Units.\n  Never pick an amount yourself.\n- `sender` (party, required): the address that pays. It must be the user's\n  own key-controlled address, because only its owner's wallet can sign. Ask\n  the user for it (dependency `wallet-address`).\n- `receiver` (party, required): the address that receives `quantity`. Ask the\n  user for it, and check it as described in Before you start. Sending to the\n  same address as `sender` is allowed and only costs the fee.\n\nThe deployment supplies no values: the protocol has no environment block.\nThe resolver picks **a single UTxO** at the sender address that holds at\nleast `quantity` plus the fee; it does not combine several UTxOs. Among the\nUTxOs that cover that, it prefers the one closest to `quantity` plus the fee,\nand it does not check that the change left over meets the minimum UTxO value\n(about 1 ADA, more if it holds tokens). It can therefore pick a UTxO whose\nchange is too small even when a larger UTxO at the same address would work.\nConsequences to tell the user when they matter:\n\n- The sender's total balance is not what counts. An address holding 50 ADA\n  in ten UTxOs of 5 ADA cannot send 8 ADA with this protocol.\n- Sending the whole balance is not possible with this protocol, and neither\n  is an amount that leaves less than about 1 ADA of change in the UTxO the\n  resolver picks.\n- Native tokens held in the spent UTxO stay in the change output; this\n  protocol cannot send tokens.\n\n## External dependencies\n\n- `wallet-address`: the user's own address on the deployment's network,\n  which becomes `sender`. You cannot see the user's wallet, and you must not\n  guess an address. The user copies it from their wallet's receive screen.\n  When the user cannot give it, say: \"I can't see your wallet, so I need\n  your address to prepare the payment. You can copy it from your wallet's\n  receive screen.\"\n\nYou also cannot see how the sender's funds are split into UTxOs. If\npreparation fails because no input can be found or resolved, or it reports\ninsufficient funds, say: \"I\ncouldn't find a single UTxO at the sender address that covers the amount\nand the fee. This protocol spends only one UTxO, so the total balance may be\nenough while no single UTxO is. You can try a smaller amount, consolidate\nyour funds by sending them to yourself from your wallet, or add funds; if\nyou just received ADA, it may not be visible yet.\"\n\n## After preparation\n\nPreparation returns an unsigned transaction, its hash, and a summary decoded\nfrom those exact bytes after they were resolved against the deployment's\nnetwork. Tell the user what the summary shows:\n\n- The outputs: one to the receiver holding exactly `quantity` lovelace, and\n  a change output back to the sender (which also carries any tokens from the\n  spent UTxO).\n- The input: the one sender UTxO being spent.\n- The fee, paid by the sender.\n- Nothing is minted or burned.\n\nThe summary shows what these bytes would do if signed and submitted now: who\nreceives what, from which input, at what fee. It is not a ledger validation.\nRules such as the minimum UTxO value of each output are checked only when\nthe transaction is submitted, and it does not prove the input is still\nunspent when the user signs, or that the receiver address is the one the\nuser intended. Tell the user to check in their wallet, before signing,\nthat the wallet is on the deployment's network, the receiver address and\namount match what they asked for, and the fee is acceptable.\n\nIf the change output in the summary holds less than the minimum UTxO value\n(about 1 ADA for plain ADA change, more when the change carries tokens), say\nsubmission will likely be rejected, and explain why: the resolver chose the\nUTxO closest to the amount, and preparing the same amount again picks it\nagain. A smaller amount may make the resolver pick a different, smaller\nUTxO, so check the change in the new summary again. The reliable fix is for\nthe user to change how their funds are split first, from their wallet, for\nexample by consolidating that small UTxO with others.\n\nSay plainly that nothing has been signed or submitted: the user must import\nthe unsigned transaction into a wallet that can sign it, review it there,\nthen sign and submit. If they do not, no ADA moves.\n\n## Do not\n\n- Do not invent or guess an address, an amount or any other value; ask the\n  user.\n- Do not say the payment was sent, completed, signed or submitted. You\n  prepared an unsigned transaction; only the user's wallet can sign and\n  submit it.\n- Do not choose a network silently or prepare a payment for a network other\n  than the deployment's. If the network is unclear, ask.\n- Do not tell the user their balance is too low when preparation fails; the\n  cause may be how their funds are split into UTxOs.\n- Do not ask the user for a seed phrase, mnemonic or private key, and refuse\n  one if offered: preparing a transaction never needs them.\n",
+          "protocol": {
+            "name": "transfer",
+            "registration_slug": "transfer",
+            "scope": "open-tx3",
+            "version": "0.1.1"
+          },
+          "skill_revision": 1
+        }
+      }
+    },
+    "step": "skill"
+  },
+  {
+    "method": "tools/call",
+    "params": {
+      "arguments": {
+        "quantity": 2000000,
+        "receiver": "addr_test1qpwms9gqr76nar77cja9yq6dl44zdn3wflmd96h4wp3ae9yzg29hdhjxjuf3jpgqq2df60v0aq63dn96ey9mh6njcatsdynmak",
+        "sender": "addr_test1qrxchm0g4la6hqfd9wq6vuuldx7l20az52t7lvgpgujr8pvwmpzru5kuf4mpmvtaf0hlsjtz7t4r2h7tj9v3c02dhljq0wqkef"
+      },
+      "name": "transfer_preprod_transfer"
+    },
+    "response": {
+      "id": 4,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\"network\":\"preprod\",\"next_steps\":\"This transaction is unsigned and has not been submitted. Import the CBOR into a wallet that can sign unsigned transactions, review the summary there, then sign and submit.\",\"protocol\":{\"name\":\"transfer\",\"profile\":\"preprod\",\"registration_revision\":\"b41d06ac8d6c\",\"registration_slug\":\"transfer\",\"scope\":\"open-tx3\",\"tii_digest\":\"sha256:fc399e6e1f42a0f742c690be9adeaf942f5ad954636775f131ee3ff6bdeef793\",\"version\":\"0.1.1\"},\"signed\":false,\"status\":\"prepared_unsigned\",\"submitted\":false,\"summary\":{\"fee_lovelace\":1663741,\"inputs\":[{\"ref\":\"0f6a44b99ae622809d0908319d604f58be56a4c5dafa1d2c83534483ce7986d4#0\"}],\"mint\":[],\"outputs\":[{\"address\":\"addr_test1qpwms9gqr76nar77cja9yq6dl44zdn3wflmd96h4wp3ae9yzg29hdhjxjuf3jpgqq2df60v0aq63dn96ey9mh6njcatsdynmak\",\"assets\":[],\"lovelace\":2000000},{\"address\":\"addr_test1qrxchm0g4la6hqfd9wq6vuuldx7l20az52t7lvgpgujr8pvwmpzru5kuf4mpmvtaf0hlsjtz7t4r2h7tj9v3c02dhljq0wqkef\",\"assets\":[],\"lovelace\":336259}],\"required_signers\":[],\"validity\":{}},\"transaction\":\"transfer\",\"tx_hash\":\"1cd1d3c3ac14deec43bf67b582929fd249d2130a2d95647bb7e175a8b575a6c5\",\"unsigned_tx_cbor_hex\":\"84a400d90102818258200f6a44b99ae622809d0908319d604f58be56a4c5dafa1d2c83534483ce7986d4000182a2005839005db815001fb53e8fdec4ba52034dfd6a26ce2e4ff6d2eaf57063dc9482428b76de469713190500029a9d3d8fe83516ccbac90bbbea72c757011a001e8480a200583900cd8bede8affbab812d2b81a6739f69bdf53fa2a297efb101472433858ed8443e52dc4d761db17d4beff84962f2ea355fcb91591c3d4dbfe4011a00052183021a001962fd0f00a0f5f6\"}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "network": "preprod",
+          "next_steps": "This transaction is unsigned and has not been submitted. Import the CBOR into a wallet that can sign unsigned transactions, review the summary there, then sign and submit.",
+          "protocol": {
+            "name": "transfer",
+            "profile": "preprod",
+            "registration_revision": "b41d06ac8d6c",
+            "registration_slug": "transfer",
+            "scope": "open-tx3",
+            "tii_digest": "sha256:fc399e6e1f42a0f742c690be9adeaf942f5ad954636775f131ee3ff6bdeef793",
+            "version": "0.1.1"
+          },
+          "signed": false,
+          "status": "prepared_unsigned",
+          "submitted": false,
+          "summary": {
+            "fee_lovelace": 1663741,
+            "inputs": [
+              {
+                "ref": "0f6a44b99ae622809d0908319d604f58be56a4c5dafa1d2c83534483ce7986d4#0"
+              }
+            ],
+            "mint": [],
+            "outputs": [
+              {
+                "address": "addr_test1qpwms9gqr76nar77cja9yq6dl44zdn3wflmd96h4wp3ae9yzg29hdhjxjuf3jpgqq2df60v0aq63dn96ey9mh6njcatsdynmak",
+                "assets": [],
+                "lovelace": 2000000
+              },
+              {
+                "address": "addr_test1qrxchm0g4la6hqfd9wq6vuuldx7l20az52t7lvgpgujr8pvwmpzru5kuf4mpmvtaf0hlsjtz7t4r2h7tj9v3c02dhljq0wqkef",
+                "assets": [],
+                "lovelace": 336259
+              }
+            ],
+            "required_signers": [],
+            "validity": {}
+          },
+          "transaction": "transfer",
+          "tx_hash": "1cd1d3c3ac14deec43bf67b582929fd249d2130a2d95647bb7e175a8b575a6c5",
+          "unsigned_tx_cbor_hex": "84a400d90102818258200f6a44b99ae622809d0908319d604f58be56a4c5dafa1d2c83534483ce7986d4000182a2005839005db815001fb53e8fdec4ba52034dfd6a26ce2e4ff6d2eaf57063dc9482428b76de469713190500029a9d3d8fe83516ccbac90bbbea72c757011a001e8480a200583900cd8bede8affbab812d2b81a6739f69bdf53fa2a297efb101472433858ed8443e52dc4d761db17d4beff84962f2ea355fcb91591c3d4dbfe4011a00052183021a001962fd0f00a0f5f6"
+        }
+      }
+    },
+    "step": "operation"
+  },
+  {
+    "method": "tools/call",
+    "params": {
+      "arguments": {
+        "quantity": 2000000,
+        "receiver": "addr_test1qpwms9gqr76nar77cja9yq6dl44zdn3wflmd96h4wp3ae9yzg29hdhjxjuf3jpgqq2df60v0aq63dn96ey9mh6njcatsdynmak",
+        "sender": "addr_test1vqhhz5yu4gwls7fn7hgqw7704evrd7ch86nuh06f7r0xe7sck59qg"
+      },
+      "name": "transfer_preprod_transfer"
+    },
+    "response": {
+      "id": 5,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\"error\":{\"code\":\"resolver_unavailable\",\"details\":{\"network\":\"preprod\"},\"message\":\"the resolver for network preprod is unavailable\"}}",
+            "type": "text"
+          }
+        ],
+        "isError": true
+      }
+    },
+    "step": "diagnostic"
+  }
+]

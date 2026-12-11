@@ -1,0 +1,15 @@
+{
+  "coordinate": "open-tx3/strike-staking",
+  "history": [],
+  "hosted_endpoint": "https://fluent.tx3.land/mcp",
+  "id": "strike-staking",
+  "missing": [
+    "no journey record yet"
+  ],
+  "network": "mainnet",
+  "operation": "stake",
+  "protocol": "Strike Staking",
+  "registry_url": "https://tx3.land/protocol/open-tx3/strike-staking",
+  "status": "outstanding",
+  "version": "0.2.0"
+}

@@ -1,0 +1,51 @@
+{
+  "network": "mainnet",
+  "outputs": [
+    {
+      "effect": "stake position",
+      "address": "addr1z9yh4zcqs4gh78ysvh8nqp40fsnxg49nn3h6x25az9k8tms6409492020k6xml8uvwn34wrexagjh5fsk5xk96jyxk2qf3a7kj",
+      "lovelace": 2500000,
+      "assets": {
+        "f13ac4d66b3ee19a6aa0f2a22298737bd907cc95121662fc971b5275.535452494b45": 10000000,
+        "497a8b0085517f1c9065cf3006af4c266454b39c6fa32a9d116c75ee.535452494b45": 1,
+        "497a8b0085517f1c9065cf3006af4c266454b39c6fa32a9d116c75ee.e3e6e8fac01d1088528a5853dfad54d07b3ee288d386a79d83b4b28e": 1
+      },
+      "datum": [
+        {
+          "effect": "owner",
+          "path": "fields.0.bytes",
+          "equals": "e3e6e8fac01d1088528a5853dfad54d07b3ee288d386a79d83b4b28e"
+        },
+        {
+          "effect": "mint policy",
+          "path": "fields.2.bytes",
+          "equals": "497a8b0085517f1c9065cf3006af4c266454b39c6fa32a9d116c75ee"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "effect": "staking script reference",
+      "ref": "486c6c010d1518b1e032d2a288483fba55cee4f054b6e97f4e7eadeccb173768#0"
+    }
+  ],
+  "mint": [
+    {
+      "effect": "tracker token minted",
+      "unit": "497a8b0085517f1c9065cf3006af4c266454b39c6fa32a9d116c75ee.535452494b45",
+      "amount": 1
+    },
+    {
+      "effect": "owner token minted",
+      "unit": "497a8b0085517f1c9065cf3006af4c266454b39c6fa32a9d116c75ee.e3e6e8fac01d1088528a5853dfad54d07b3ee288d386a79d83b4b28e",
+      "amount": 1
+    }
+  ],
+  "signers": [
+    {
+      "effect": "owner signs",
+      "key_hash": "e3e6e8fac01d1088528a5853dfad54d07b3ee288d386a79d83b4b28e"
+    }
+  ]
+}

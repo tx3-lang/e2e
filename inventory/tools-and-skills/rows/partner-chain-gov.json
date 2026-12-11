@@ -1,0 +1,15 @@
+{
+  "coordinate": "open-tx3/partner-chain-gov",
+  "history": [],
+  "hosted_endpoint": "https://fluent.tx3.land/mcp",
+  "id": "partner-chain-gov",
+  "missing": [
+    "no journey record yet"
+  ],
+  "network": "preprod",
+  "operation": "register_candidate",
+  "protocol": "Partner Chain Governance",
+  "registry_url": "https://tx3.land/protocol/open-tx3/partner-chain-gov",
+  "status": "outstanding",
+  "version": "0.1.1"
+}
