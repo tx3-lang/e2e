@@ -104,6 +104,7 @@
   },
   "selection": null,
   "sign_off": "recorded",
+  "sign_off_date": "2026-11-20",
   "status": "complete",
   "team": "Example team",
   "test_date": "2026-11-20T12:00:00Z",

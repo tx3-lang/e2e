@@ -1,0 +1,15 @@
+{
+  "coordinate": "open-tx3/hydra-heads",
+  "history": [],
+  "hosted_endpoint": "https://fluent.tx3.land/mcp",
+  "id": "hydra-heads",
+  "missing": [
+    "no journey record yet"
+  ],
+  "network": "preprod",
+  "operation": "deposit",
+  "protocol": "Hydra Heads",
+  "registry_url": "https://tx3.land/protocol/open-tx3/hydra-heads",
+  "status": "outstanding",
+  "version": "0.0.1"
+}

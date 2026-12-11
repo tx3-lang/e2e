@@ -1,0 +1,15 @@
+{
+  "coordinate": "open-tx3/bodega-market",
+  "history": [],
+  "hosted_endpoint": "https://fluent.tx3.land/mcp",
+  "id": "bodega-market",
+  "missing": [
+    "no journey record yet"
+  ],
+  "network": "mainnet",
+  "operation": "buy_position_yes",
+  "protocol": "Bodega Market",
+  "registry_url": "https://tx3.land/protocol/open-tx3/bodega-market",
+  "status": "outstanding",
+  "version": "0.1.1"
+}

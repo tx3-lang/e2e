@@ -1,0 +1,157 @@
+name: Fluent tools
+
+# Check protocols' Fluent tools from a clean client and open an evidence PR.
+# Each verify job runs journey 14 for one protocol on the stable toolchain with
+# a read-only token: a released Fluent image serves the reviewed registrations
+# of one tx3-fluent ref with that protocol's deployment selected, and the
+# journey lists the tools, reads the skill and prepares the documented
+# operation. Only the publish job can write: it stores the records under
+# inventory/tools-and-skills/evidence/, re-renders the inventory and opens the
+# PR. See journeys/14-fluent-tools/README.md.
+
+on:
+  workflow_dispatch:
+    inputs:
+      protocol:
+        description: 'Protocol id from inventory/tools-and-skills/protocols.json, or all'
+        required: true
+        default: all
+      image:
+        description: 'Released Fluent image, ghcr.io/tx3-lang/tx3-fluent:<tag>'
+        required: true
+      ref:
+        description: 'tx3-fluent Git ref whose deploy/hosted/registrations are served'
+        required: true
+        default: main
+
+# Runs for one protocol queue; different protocols write disjoint evidence.
+concurrency:
+  group: fluent-tools-${{ inputs.protocol }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    name: protocols
+    runs-on: ubuntu-latest
+    outputs:
+      protocols: ${{ steps.list.outputs.protocols }}
+    env:
+      PROTOCOL: ${{ inputs.protocol }}
+      IMAGE: ${{ inputs.image }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Protocols to check
+        id: list
+        run: |
+          case "$IMAGE" in
+            ghcr.io/tx3-lang/tx3-fluent:*|ghcr.io/tx3-lang/tx3-fluent@sha256:*) ;;
+            *) echo "::error::image must be a released ghcr.io/tx3-lang/tx3-fluent image"; exit 1 ;;
+          esac
+          all="$(python3 inventory/lib/fluent_tools.py protocols)"
+          if [ "$PROTOCOL" = all ]; then
+            echo "protocols=${all}" >> "$GITHUB_OUTPUT"
+          elif python3 -c 'import json, sys; sys.exit(sys.argv[1] not in json.loads(sys.argv[2]))' "$PROTOCOL" "$all"; then
+            echo "protocols=[\"${PROTOCOL}\"]" >> "$GITHUB_OUTPUT"
+          else
+            echo "::error::unknown protocol ${PROTOCOL}; expected all or one of ${all}"; exit 1
+          fi
+
+  verify:
+    name: verify (${{ matrix.protocol }})
+    needs: plan
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        protocol: ${{ fromJSON(needs.plan.outputs.protocols) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      # An outstanding protocol still writes its record, so the PR carries the
+      # diagnosis; the publish job reports the overall result.
+      - name: Clean-client journey
+        continue-on-error: true
+        uses: ./.github/actions/dx-e2e-run
+        env:
+          FLUENT_TOOLS_IMAGE: ${{ inputs.image }}
+          FLUENT_TOOLS_REF: ${{ inputs.ref }}
+          FLUENT_TOOLS_PROTOCOL: ${{ matrix.protocol }}
+          FLUENT_TOOLS_OUT: ${{ runner.temp }}/fluent-tools
+          FLUENT_TOOLS_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        with:
+          channel: stable
+          journey: 14-fluent-tools
+          github-token: ${{ github.token }}
+          save-cache: 'false'
+
+      # A journey that left no record (the toolchain never installed, say)
+      # fails here, and its protocol is left out of the PR.
+      - name: Upload the record
+        uses: actions/upload-artifact@v4
+        with:
+          name: fluent-tools-${{ matrix.protocol }}
+          path: ${{ runner.temp }}/fluent-tools
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    name: publish
+    needs: [plan, verify]
+    if: ${{ !cancelled() && needs.plan.result == 'success' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      PROTOCOL: ${{ inputs.protocol }}
+      IMAGE: ${{ inputs.image }}
+      REF: ${{ inputs.ref }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: fluent-tools-*
+          path: ${{ runner.temp }}/records
+
+      - name: Store the records and render
+        run: python3 inventory/lib/fluent_tools.py ingest "$RUNNER_TEMP"/records/*/
+
+      - name: Open the evidence PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -- inventory/tools-and-skills
+          if git diff --cached --quiet; then
+            echo "no new evidence"
+            exit 0
+          fi
+          branch="inventory/fluent-tools-${PROTOCOL}-$(date -u +%Y%m%dT%H%M%SZ)"
+          title="chore(inventory): Fluent tools evidence for ${PROTOCOL}"
+          run_url="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+          git switch -c "${branch}"
+          git -c user.name='github-actions[bot]' \
+            -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -m "${title}" -m "Generated by ${run_url} from ${IMAGE} and tx3-fluent ${REF}."
+          git push origin "${branch}"
+          gh pr create --base main --head "${branch}" --title "${title}" \
+            --body "Generated by the Fluent tools run ${run_url} (image ${IMAGE}, registrations at tx3-fluent ${REF}). Rows that stay outstanding name their reason in inventory/tools-and-skills/README.md. Review the records, then merge."
+
+      - name: Fail the run when a protocol stays outstanding
+        run: |
+          python3 - "$RUNNER_TEMP"/records/*/tools.json <<'EOF'
+          import json, sys
+          bad = [(r["protocol"], r.get("reason")) for r in map(lambda p: json.load(open(p)), sys.argv[1:]) if r["result"] != "pass"]
+          for pid, reason in bad:
+              print(f"::error::{pid} stays outstanding: {reason}")
+          sys.exit(1 if bad else 0)
+          EOF

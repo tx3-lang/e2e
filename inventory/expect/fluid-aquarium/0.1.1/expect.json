@@ -1,0 +1,53 @@
+{
+  "network": "mainnet",
+  "outputs": [
+    {
+      "effect": "babel tank",
+      "address": "addr1z8uhynz89x08gh95758e6dkthtwdlplqzk5an8vj0hzwsesyydsh4rjtkg43kx6pggueuqtwxgjxfhcdqwv56q606meqr5j5ys",
+      "lovelace": 6000000,
+      "assets": {},
+      "datum": [
+        {
+          "effect": "allowed tokens",
+          "path": "fields.0.list",
+          "equals": []
+        },
+        {
+          "effect": "owner payment key",
+          "path": "fields.1.fields.0.fields.0.bytes",
+          "equals": "f07250ea11613cf51ecfa8682f637ff3b78b59575645be004eba613e"
+        },
+        {
+          "effect": "owner stake key",
+          "path": "fields.1.fields.1.fields.0.fields.0.fields.0.bytes",
+          "equals": "0423617a8e4bb22b1b1b4142399e016e322464df0d03994d034fd6f2"
+        },
+        {
+          "effect": "whitelist",
+          "path": "fields.2.list",
+          "equals": []
+        },
+        {
+          "effect": "execution time",
+          "path": "fields.3.int",
+          "equals": 0
+        },
+        {
+          "effect": "destination payment key",
+          "path": "fields.4.fields.0.fields.0.bytes",
+          "equals": "f07250ea11613cf51ecfa8682f637ff3b78b59575645be004eba613e"
+        },
+        {
+          "effect": "no scheduled oracle",
+          "path": "fields.5.fields.4.constructor",
+          "equals": 1
+        },
+        {
+          "effect": "no reward oracle",
+          "path": "fields.6.fields.4.constructor",
+          "equals": 1
+        }
+      ]
+    }
+  ]
+}

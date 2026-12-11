@@ -1,0 +1,15 @@
+{
+  "coordinate": "open-tx3/liqwid-v2",
+  "history": [],
+  "hosted_endpoint": "https://fluent.tx3.land/mcp",
+  "id": "liqwid-v2",
+  "missing": [
+    "no journey record yet"
+  ],
+  "network": "preview",
+  "operation": "supply_ada",
+  "protocol": "Liqwid V2",
+  "registry_url": "https://tx3.land/protocol/open-tx3/liqwid-v2",
+  "status": "outstanding",
+  "version": "0.1.1"
+}

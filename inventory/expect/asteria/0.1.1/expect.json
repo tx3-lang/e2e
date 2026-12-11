@@ -1,0 +1,104 @@
+{
+  "network": "mainnet",
+  "outputs": [
+    {
+      "effect": "new ship",
+      "address": "addr1wypfrtn6awhsvjmc24pqj0ptzvtfalang33rq8ng6j6y7scnlkytx",
+      "assets": {
+        "0291ae7aebaf064b785542093c2b13169effb34462301e68d4b44f43.534849503636": 1,
+        "3babcffc6102ec25ced40e1a24fba20371925c46f0299b2b9456360e.4655454c": 5
+      },
+      "datum": [
+        {
+          "effect": "position x",
+          "path": "fields.0.int",
+          "equals": 25
+        },
+        {
+          "effect": "position y",
+          "path": "fields.1.int",
+          "equals": 25
+        },
+        {
+          "effect": "ship name",
+          "path": "fields.2.bytes",
+          "equals": "534849503636"
+        },
+        {
+          "effect": "pilot name",
+          "path": "fields.3.bytes",
+          "equals": "50494c4f543636"
+        },
+        {
+          "effect": "last move time",
+          "path": "fields.4.int",
+          "equals": 1796315807000
+        }
+      ]
+    },
+    {
+      "effect": "pilot token",
+      "address": "addr1q8mpaycqdadu8rzsh5s79p0f0vpdep089cgej0dye3phyghlcs86luykvl7egvgw9hvmmr5kel7rznd0sj0da4t6efkqk62732",
+      "assets": {
+        "0291ae7aebaf064b785542093c2b13169effb34462301e68d4b44f43.50494c4f543636": 1
+      }
+    },
+    {
+      "effect": "asteria updated",
+      "address": "addr1w824uvev63kj40lzfhaq2kxzmmwsz9xsqsjr2t4cq74vzdcdw8c77",
+      "lovelace": 26966797,
+      "assets_include": {
+        "db0d968cda2cc636b28c0f377e66691a065b8004e57be5129aeef822.61757468": 1
+      },
+      "datum": [
+        {
+          "effect": "ship counter increased",
+          "path": "fields.0.int",
+          "equals": 67
+        },
+        {
+          "effect": "shipyard policy kept",
+          "path": "fields.1.bytes",
+          "equals": "0291ae7aebaf064b785542093c2b13169effb34462301e68d4b44f43"
+        }
+      ]
+    }
+  ],
+  "spends": [
+    {
+      "effect": "asteria input",
+      "ref": "7e60106705f41f0336f07ce331500bd5f703c7b4cf00ec819c07ea8b5ed4061f#1"
+    }
+  ],
+  "references": [
+    {
+      "effect": "asteria script",
+      "ref": "3d308c0f3deb1eff764cbb765452c53d30704748681d7acd61c7775aeb8a8e46#0"
+    },
+    {
+      "effect": "spacetime script",
+      "ref": "3d308c0f3deb1eff764cbb765452c53d30704748681d7acd61c7775aeb8a8e46#1"
+    },
+    {
+      "effect": "pellet script",
+      "ref": "3d308c0f3deb1eff764cbb765452c53d30704748681d7acd61c7775aeb8a8e46#2"
+    }
+  ],
+  "mint": [
+    {
+      "effect": "ship minted",
+      "unit": "0291ae7aebaf064b785542093c2b13169effb34462301e68d4b44f43.534849503636",
+      "amount": 1
+    },
+    {
+      "effect": "pilot minted",
+      "unit": "0291ae7aebaf064b785542093c2b13169effb34462301e68d4b44f43.50494c4f543636",
+      "amount": 1
+    },
+    {
+      "effect": "fuel minted",
+      "unit": "3babcffc6102ec25ced40e1a24fba20371925c46f0299b2b9456360e.4655454c",
+      "amount": 5
+    }
+  ]
+}

@@ -33,7 +33,7 @@ Team: Example team. Operation `place_order` on preprod, coordinate `example/swap
 | source_url | https://example.test/swap/tree/v0.1.0 |
 | ci_run | https://example.test/swap/actions/1 |
 | registry_url | https://example.test/swap/registry |
-| sign-off | recorded (receipt kept internally) |
+| sign-off | recorded (2026-11-20; receipt kept internally) |
 
 Evidence:
 
@@ -77,7 +77,7 @@ Outstanding:
 | source_url | https://example.test/lending/tree/v0.1.0 |
 | ci_run | https://example.test/lending/actions/1 |
 | registry_url | https://example.test/lending/registry |
-| sign-off | recorded (receipt kept internally) |
+| sign-off | recorded (2026-11-20; receipt kept internally) |
 
 Evidence:
 

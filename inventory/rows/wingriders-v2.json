@@ -31,7 +31,6 @@
     "version": "0.1.1"
   },
   "missing": [
-    "release: owner sign-off not requested; the publication pass records it",
     "resolution: no evidence for 0.1.1 yet",
     "clients: no evidence for 0.1.1 yet",
     "docs: no evidence for 0.1.1 yet",
@@ -66,6 +65,7 @@
     }
   },
   "sign_off": "not requested",
+  "sign_off_date": "2026-12-10",
   "status": "outstanding",
   "team": "WingRiders",
   "test_date": null,

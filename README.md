@@ -136,6 +136,15 @@ documents how each release refreshes its row.
 - `.github/workflows/inventory-refresh.yml` is dispatched per protocol. A read-only job runs journey
   13 on the stable channel; a separate job stores its records and opens a generated evidence PR.
 
+## Tools and Skills inventory
+
+[`inventory/tools-and-skills/README.md`](inventory/tools-and-skills/README.md) shows, for each
+onboarded protocol, whether a released Tx3 Fluent serves its reviewed registration with the right
+tool, the artifact's own skill and a transaction whose decoded effects match the example. It is
+generated from the records of journey `14-fluent-tools` by `inventory/lib/fluent_tools.py`.
+`.github/workflows/fluent-tools.yml`, dispatched per protocol or for `all`, runs the journey and
+opens an evidence PR; the offline `Inventory` workflow tests it and checks its rendering.
+
 ## Adding a journey
 
 See the **`add-e2e-journey` skill** (`skills/add-e2e-journey/SKILL.md`) — the canonical guide for

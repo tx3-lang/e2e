@@ -1,0 +1,15 @@
+{
+  "coordinate": "open-tx3/snek-fun",
+  "history": [],
+  "hosted_endpoint": "https://fluent.tx3.land/mcp",
+  "id": "snek-fun",
+  "missing": [
+    "no journey record yet"
+  ],
+  "network": "mainnet",
+  "operation": "place_buy_order",
+  "protocol": "Snek.fun",
+  "registry_url": "https://tx3.land/protocol/open-tx3/snek-fun",
+  "status": "outstanding",
+  "version": "0.1.1"
+}

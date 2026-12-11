@@ -1,0 +1,15 @@
+{
+  "coordinate": "open-tx3/vyfi",
+  "history": [],
+  "hosted_endpoint": "https://fluent.tx3.land/mcp",
+  "id": "vyfi",
+  "missing": [
+    "no journey record yet"
+  ],
+  "network": "mainnet",
+  "operation": "swap_a_to_b",
+  "protocol": "VyFi",
+  "registry_url": "https://tx3.land/protocol/open-tx3/vyfi",
+  "status": "outstanding",
+  "version": "0.1.1"
+}

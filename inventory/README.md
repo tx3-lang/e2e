@@ -10,10 +10,10 @@ New protocols complete: 0 of 4. Each new identity counts once across networks an
 
 | Protocol | Team | Operation | Network | Release | Status | Test date |
 |---|---|---|---|---|---|---|
-| [Minswap V2](#minswap-v2) | Minswap | `place_exact_in_order` | preprod | `open-tx3/minswap-v2:0.1.1` | outstanding (6) | - |
-| [Liqwid V2](#liqwid-v2) | Liqwid | `supply_ada` | preview | `open-tx3/liqwid-v2:0.1.1` | outstanding (6) | - |
-| [WingRiders V2](#wingriders-v2) | WingRiders | `place_swap_request` | mainnet | `open-tx3/wingriders-v2:0.1.1` | outstanding (6) | - |
-| [Dano Finance](#dano-clmm) | Dano Finance (Danogo) | `swap_single_pool` | preprod | `open-tx3/dano-clmm:0.1.1` | outstanding (6) | - |
+| [Minswap V2](#minswap-v2) | Minswap | `place_exact_in_order` | preprod | `open-tx3/minswap-v2:0.1.1` | outstanding (5) | - |
+| [Liqwid V2](#liqwid-v2) | Liqwid | `supply_ada` | preview | `open-tx3/liqwid-v2:0.1.1` | outstanding (5) | - |
+| [WingRiders V2](#wingriders-v2) | WingRiders | `place_swap_request` | mainnet | `open-tx3/wingriders-v2:0.1.1` | outstanding (5) | - |
+| [Dano Finance](#dano-clmm) | Dano Finance (Danogo) | `swap_single_pool` | preprod | `open-tx3/dano-clmm:0.1.1` | outstanding (5) | - |
 
 <a id="minswap-v2"></a>
 ## Minswap V2
@@ -22,7 +22,6 @@ Team: Minswap. Operation `place_exact_in_order` on preprod, coordinate `open-tx3
 
 Outstanding:
 
-- release: owner sign-off drafted; the publication pass records it
 - resolution: no evidence for 0.1.1 yet
 - clients: no evidence for 0.1.1 yet
 - docs: no evidence for 0.1.1 yet
@@ -44,7 +43,7 @@ Outstanding:
 | source_url | https://github.com/open-tx3/minswap-protocols/tree/v0.1.1/minswap-v2 |
 | ci_run | https://github.com/open-tx3/minswap-protocols/actions/runs/48568366346 |
 | registry_url | https://tx3.land/protocol/open-tx3/minswap-v2 |
-| sign-off | drafted (receipt kept internally) |
+| sign-off | drafted (2026-12-10; receipt kept internally) |
 
 Selection evidence:
 
@@ -64,7 +63,6 @@ Team: Liqwid. Operation `supply_ada` on preview, coordinate `open-tx3/liqwid-v2`
 
 Outstanding:
 
-- release: owner sign-off not requested; the publication pass records it
 - resolution: no evidence for 0.1.1 yet
 - clients: no evidence for 0.1.1 yet
 - docs: no evidence for 0.1.1 yet
@@ -86,7 +84,7 @@ Outstanding:
 | source_url | https://github.com/open-tx3/liqwid-protocols/tree/v0.1.1/liqwid-v2 |
 | ci_run | https://github.com/open-tx3/liqwid-protocols/actions/runs/48568522799 |
 | registry_url | https://tx3.land/protocol/open-tx3/liqwid-v2 |
-| sign-off | not requested (receipt kept internally) |
+| sign-off | not requested (2026-12-10; receipt kept internally) |
 
 Selection evidence:
 
@@ -106,7 +104,6 @@ Team: WingRiders. Operation `place_swap_request` on mainnet, coordinate `open-tx
 
 Outstanding:
 
-- release: owner sign-off not requested; the publication pass records it
 - resolution: no evidence for 0.1.1 yet
 - clients: no evidence for 0.1.1 yet
 - docs: no evidence for 0.1.1 yet
@@ -128,7 +125,7 @@ Outstanding:
 | source_url | https://github.com/open-tx3/wingriders-protocols/tree/v0.1.1/wingriders-v2 |
 | ci_run | https://github.com/open-tx3/wingriders-protocols/actions/runs/48568664826 |
 | registry_url | https://tx3.land/protocol/open-tx3/wingriders-v2 |
-| sign-off | not requested (receipt kept internally) |
+| sign-off | not requested (2026-12-10; receipt kept internally) |
 
 Selection evidence:
 
@@ -148,7 +145,6 @@ Team: Dano Finance (Danogo). Operation `swap_single_pool` on preprod, coordinate
 
 Outstanding:
 
-- release: owner sign-off drafted; the publication pass records it
 - resolution: no evidence for 0.1.1 yet
 - clients: no evidence for 0.1.1 yet
 - docs: no evidence for 0.1.1 yet
@@ -170,7 +166,7 @@ Outstanding:
 | source_url | https://github.com/open-tx3/dano-protocols/tree/v0.1.1/dano-clmm |
 | ci_run | https://github.com/open-tx3/dano-protocols/actions/runs/48568819728 |
 | registry_url | https://tx3.land/protocol/open-tx3/dano-clmm |
-| sign-off | drafted (receipt kept internally) |
+| sign-off | drafted (2026-12-10; receipt kept internally) |
 
 Selection evidence:
 

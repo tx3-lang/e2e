@@ -216,7 +216,7 @@ def conflicted_versions(recs) -> set:
 
 def _release_gaps(proto, recs, release) -> list:
     if release is None:
-        return ["release: no publication-pass record yet (version, digests, source tag, CI run, sign-off)"]
+        return ["release: no publication-pass record yet (version, digests, source tag, CI run)"]
     ident = identity_of(release)
     gaps = []
     if ident["version"] in conflicted_versions(recs):
@@ -234,9 +234,7 @@ def _release_gaps(proto, recs, release) -> list:
         for k in actual
         if actual[k] != proto[k]
     ]
-    sign_off = (release.get("sign_off") or {}).get("status") or "absent"
-    if sign_off != "recorded":
-        gaps.append(f"release: owner sign-off {sign_off}; the publication pass records it")
+    # Owner sign-off is shown in the row, never required for it to be complete.
     return gaps
 
 
@@ -299,6 +297,7 @@ def build_row(cfg, baseline, proto, stored) -> dict:
         "identity": ident,
         "release": shown,
         "sign_off": (release.get("sign_off") or {}).get("status") if release else None,
+        "sign_off_date": (release.get("sign_off") or {}).get("date") if release else None,
         "evidence": evidence,
         "test_date": test_date,
         "within_period": (period["start"] <= test_date[:10] <= period["end"]) if test_date else None,
@@ -372,7 +371,8 @@ def render_markdown(cfg, baseline, rows) -> str:
             out += ["", "| Field | Value |", "|---|---|"]
             out += [f"| {k} | `{_cell(v)}` |" for k, v in r["identity"].items() if v]
             out += [f"| {k} | {_cell(v)} |" for k, v in r["release"].items() if v]
-            out.append(f"| sign-off | {r['sign_off'] or 'absent'} (receipt kept internally) |")
+            dated = f"{r['sign_off_date']}; " if r.get("sign_off_date") else ""
+            out.append(f"| sign-off | {r['sign_off'] or 'absent'} ({dated}receipt kept internally) |")
         if r["evidence"]:
             out += ["", "Evidence:", ""]
             out += [f"- {kind}: [{e['file']}]({e['file']}) ({e['date']})" for kind, e in r["evidence"].items()]
@@ -404,6 +404,11 @@ def render(root: Path, check: bool = False) -> int:
     rows = [build_row(cfg, baseline, p, records(root, p["id"])) for p in cfg["protocols"]]
     files = {root / "rows" / f"{r['id']}.json": dump(r) for r in rows}
     files[root / "README.md"] = render_markdown(cfg, baseline, rows)
+    return sync(root, files, check)
+
+
+def sync(root: Path, files: dict, check: bool = False) -> int:
+    """Write each generated file whose text changed; with `check`, only list them and fail."""
     stale = [p for p, text in files.items() if not p.exists() or p.read_text() != text]
     if check:
         for path in stale:
@@ -696,6 +701,9 @@ def _output_checks(want, out) -> list:
         checks.append(_check(f"{name}: lovelace = {' + '.join(parts)}", sum(parts.values()), out["lovelace"]))
     if "assets" in want:
         checks.append(_check(f"{name}: assets", want["assets"], out["assets"]))
+    # Per unit, so the output may also hold unrelated wallet tokens but not a partial amount.
+    for unit, amount in (want.get("assets_include") or {}).items():
+        checks.append(_check(f"{name}: holds {unit}", amount, out["assets"].get(unit, 0)))
     for d in want.get("datum", []):
         checks.append(_check(f"{name}: {d['effect']}", d["equals"], at_path(out.get("datum"), d["path"])))
     return checks
@@ -722,6 +730,10 @@ def compare(summary: dict, expect: dict) -> list:
             continue
         options = [_output_checks(want, o) for o in candidates]
         checks += max(options, key=lambda cs: sum(c["passed"] for c in cs))
+    if expect.get("exact_outputs"):
+        stated = {want["address"] for want in expect.get("outputs", [])}
+        extra = sorted({o["address"] for o in summary["outputs"] if o["address"] not in stated})
+        checks.append(_check("outputs: only stated", "only stated", extra or "only stated"))
     return checks
 
 

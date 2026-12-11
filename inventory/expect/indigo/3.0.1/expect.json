@@ -1,0 +1,85 @@
+{
+  "network": "mainnet",
+  "outputs": [
+    {
+      "effect": "staking position",
+      "address": "addr1wygjn9htqy0jp6kv9r0dsmx7zaa98mfzye8qzvgenjvr5ls2dl3wc",
+      "assets": {
+        "533bb94a8850ee3ccbe483106489399112b74c905342cb1792a797a0.494e4459": 1000000000,
+        "fd0d72fafee1d230a74c31ac503a192abd5b71888ae3f94128c1e634.5354414b494e475f504f534954494f4e": 1
+      },
+      "datum": [
+        {
+          "effect": "position variant",
+          "path": "constructor",
+          "equals": 1
+        },
+        {
+          "effect": "owner",
+          "path": "fields.0.fields.0.bytes",
+          "equals": "e3f91d75e077ccc09ac25223a36ae2c050b57009858301e35e6cd1bc"
+        },
+        {
+          "effect": "no locked votes",
+          "path": "fields.0.fields.1.list",
+          "equals": []
+        },
+        {
+          "effect": "position snapshot",
+          "path": "fields.0.fields.2.fields.0.int",
+          "equals": 1423157470784
+        }
+      ]
+    },
+    {
+      "effect": "staking manager updated",
+      "address": "addr1wygjn9htqy0jp6kv9r0dsmx7zaa98mfzye8qzvgenjvr5ls2dl3wc",
+      "datum": [
+        {
+          "effect": "manager variant",
+          "path": "constructor",
+          "equals": 0
+        },
+        {
+          "effect": "total stake",
+          "path": "fields.0.fields.0.int",
+          "equals": 13082098710122
+        },
+        {
+          "effect": "manager snapshot",
+          "path": "fields.0.fields.1.fields.0.int",
+          "equals": 1423157470784
+        }
+      ]
+    }
+  ],
+  "spends": [
+    {
+      "effect": "staking manager input",
+      "ref": "666c8b29a115d16a77fc0be87233de91ae7941ab822827d1c7a46967c3ef4a21#0"
+    }
+  ],
+  "references": [
+    {
+      "effect": "staking script",
+      "ref": "03a6b59ef3ca62527282aaf3461f374009392eb8a79aad635196077c17e74b28#0"
+    },
+    {
+      "effect": "position mint script",
+      "ref": "71dc6b81e8832192bb28ecbc6a4f71b6e0dc0407c708f169020804371450b4e7#0"
+    }
+  ],
+  "mint": [
+    {
+      "effect": "position token minted",
+      "unit": "fd0d72fafee1d230a74c31ac503a192abd5b71888ae3f94128c1e634.5354414b494e475f504f534954494f4e",
+      "amount": 1
+    }
+  ],
+  "signers": [
+    {
+      "effect": "owner signs",
+      "key_hash": "e3f91d75e077ccc09ac25223a36ae2c050b57009858301e35e6cd1bc"
+    }
+  ]
+}

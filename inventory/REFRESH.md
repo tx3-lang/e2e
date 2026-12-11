@@ -27,7 +27,7 @@ conflict.
 
 | Kind | Supplied by | Complete when |
 |---|---|---|
-| `release` | the protocol's publication pass | every identity field, the UTC release `date`, `source_tag`, `source_url`, the tagged `ci_run`, the `registry_url` page and `sign_off.status: recorded` are present. The approval receipt stays internal: only its status and date appear here. Two records of one version that state different values for an identity field are a conflict, because a published version is never replaced. A later record that fills a field an earlier one left empty is a correction. A correction keeps the version's first release `date`: the row shows the date of the version's first release record, whatever date the correction carries |
+| `release` | the protocol's publication pass | every identity field, the UTC release `date`, `source_tag`, `source_url`, the tagged `ci_run` and the `registry_url` page are present. Owner sign-off is not a completion condition: the row shows its status (requested, recorded or absent) and date whatever it is, and the approval receipt stays internal. Two records of one version that state different values for an identity field are a conflict, because a published version is never replaced. A later record that fills a field an earlier one left empty is a correction. A correction keeps the version's first release `date`: the row shows the date of the version's first release record, whatever date the correction carries |
 | `reconciliation` | TxPipe, before counting | `coordinate` matches and `result` is `new`. Public identities and aliases (for example Dano Finance and Danogo) are checked against existing source, the historical catalog and every live registry namespace, and the record lists what was `checked`. A coordinate already in the baseline never counts |
 | `resolution` | journey 13, via the refresh workflow | the pulled release matched both digests, the network's public TRP returned an unsigned transaction that a second identical request reproduced byte for byte (a differing pair is re-sent, up to three attempts, and the record keeps `attempts`), its independently decoded effects match `expect.json`, and its validity interval, when it has one, contains the slot it was resolved at |
 | `registry` | journey 13 | the release README carries the version, the six client package references and the docs, example, MCP tools and Skill links, every recorded link answers, and the links it checked are the ones the current `docs` and `tools` records name. When the pull or a digest check fails first, the row shows that reason |
@@ -198,13 +198,24 @@ Datum paths walk the Plutus data in its detailed JSON form (`constructor`, `fiel
 
 An output matches on its address, then on exactly its `lovelace` (or the sum of its named
 `lovelace_parts`), exactly its `assets` and each datum field. Every output address must belong to
-`network`. A transaction with a validity interval must also contain the slot it was resolved at,
+`network`. Where the output also holds tokens the example does not fix (wallet change, a script
+UTxO the resolver picks), state `assets_include` instead of `assets`: each listed unit must be held
+in exactly that amount, and other units are ignored. State at least one of these value or datum
+keys for every output, so the example says what the address receives.
+
+Outputs the example does not state are checked only for their network. Where the operation fixes
+every output (for example "the successor and the receipt only"), set `"exact_outputs": true` at the
+top level: the check `outputs: only stated` then fails and names each output address that no stated
+output names. Several outputs at one stated address, such as change beside a receipt, still pass.
+
+A transaction with a validity interval must also contain the slot it was resolved at,
 so an expired window never counts.
 
 ## Clock inputs
 
 An `inputs.json` value can follow the clock. The journey fixes it just before it resolves the
-example (`inventory.py at`), and the resolution record stores the values it sent.
+example (`inventory.py at`), and the resolution record stores the values it sent. Journey 14 fixes
+it the same way before it calls the operation's tool.
 
 | Value | Fixed as |
 |---|---|

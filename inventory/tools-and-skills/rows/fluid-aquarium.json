@@ -1,0 +1,15 @@
+{
+  "coordinate": "open-tx3/fluid-aquarium",
+  "history": [],
+  "hosted_endpoint": "https://fluent.tx3.land/mcp",
+  "id": "fluid-aquarium",
+  "missing": [
+    "no journey record yet"
+  ],
+  "network": "mainnet",
+  "operation": "create_babel_tank",
+  "protocol": "Fluid Aquarium",
+  "registry_url": "https://tx3.land/protocol/open-tx3/fluid-aquarium",
+  "status": "outstanding",
+  "version": "0.1.1"
+}
