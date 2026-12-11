@@ -69,13 +69,18 @@ def order_output(network=0, offered=OFFERED, receiver=USER_KEY, direction=0, min
     return {0: order_address, 1: [lovelace, assets] if assets else lovelace, 2: [1, Tag(24, cbor(datum))]}
 
 
-def order_tx(network=0, before=(), network_id=None, **output) -> str:
-    """A swap order paid to a script address with an inline datum (hex); `before` outputs come first."""
+def order_tx(network=0, before=(), network_id=None, since=None, until=None, **output) -> str:
+    """A swap order paid to a script address with an inline datum (hex); `before` outputs come first.
+    `since` and `until` set the validity interval's first slot and its exclusive end (the ttl)."""
     user_address = bytes([0x00 | network]) + USER_KEY + USER_STAKE
     outputs = [*before, order_output(network, **output), [user_address, 30_000_000]]
     body = {0: Tag(258, [[FUNDING, 0]]), 1: outputs, 2: 180_000}
     if network_id is not None:
         body[15] = network_id
+    if until is not None:
+        body[3] = until
+    if since is not None:
+        body[8] = since
     return cbor([body, {}, True, None]).hex()
 
 

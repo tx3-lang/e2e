@@ -29,7 +29,7 @@ conflict.
 |---|---|---|
 | `release` | the protocol's publication pass | every identity field, the UTC release `date`, `source_tag`, `source_url`, the tagged `ci_run`, the `registry_url` page and `sign_off.status: recorded` are present. The approval receipt stays internal: only its status and date appear here. Two records of one version that state different values for an identity field are a conflict, because a published version is never replaced. A later record that fills a field an earlier one left empty is a correction. A correction keeps the version's first release `date`: the row shows the date of the version's first release record, whatever date the correction carries |
 | `reconciliation` | TxPipe, before counting | `coordinate` matches and `result` is `new`. Public identities and aliases (for example Dano Finance and Danogo) are checked against existing source, the historical catalog and every live registry namespace, and the record lists what was `checked`. A coordinate already in the baseline never counts |
-| `resolution` | journey 13, via the refresh workflow | the pulled release matched both digests, the network's public TRP returned an unsigned transaction that a second identical request reproduced byte for byte, and its independently decoded effects match `expect.json` |
+| `resolution` | journey 13, via the refresh workflow | the pulled release matched both digests, the network's public TRP returned an unsigned transaction that a second identical request reproduced byte for byte, its independently decoded effects match `expect.json`, and its validity interval, when it has one, contains the slot it was resolved at |
 | `registry` | journey 13 | the release README carries the version, the six client package references and the docs, example, MCP tools and Skill links, every recorded link answers, and the links it checked are the ones the current `docs` and `tools` records name. When the pull or a digest check fails first, the row shows that reason |
 | `clients` | the client checks' combined result (`client_check.py combine` in journey `13-client-checks`) | each of the six languages in `protocols.json` has a row with `language`, `runtime_package`, `runtime_version`, `tx3c_version`, `trix_version`, `run_url`, `date` and `result: pass`, and any identity field a row states is the release's |
 | `docs` | the documentation producer | `docs_url` and the versioned `example_url` are recorded with `result: pass` |
@@ -84,8 +84,10 @@ starts the public verification.
    and `references`, which is how "at the same market state" is checked. The mapping's checked-in
    comparison fixture shows which effects to expect, but its inputs are usually spent already,
    because pool and market UTxOs move with every batch or swap. If they move before the first
-   refresh passes, update both files for that version in a reviewed PR and refresh again. Store the
-   `reconciliation` record the same way.
+   refresh passes, update both files for that version in a reviewed PR and refresh again. An input
+   that depends on when the example resolves, such as a validity window or a protocol's own epoch,
+   is a clock input (see [Clock inputs](#clock-inputs)), never a fixed value: a fixed window
+   expires minutes after review. Store the `reconciliation` record the same way.
 3. Open a PR with only those files, and the `rows/` and `README.md` files `record` regenerated.
    Review and merge it.
 4. Start the public verification:
@@ -196,12 +198,31 @@ Datum paths walk the Plutus data in its detailed JSON form (`constructor`, `fiel
 
 An output matches on its address, then on exactly its `lovelace` (or the sum of its named
 `lovelace_parts`), exactly its `assets` and each datum field. Every output address must belong to
-`network`.
+`network`. A transaction with a validity interval must also contain the slot it was resolved at,
+so an expired window never counts.
+
+## Clock inputs
+
+An `inputs.json` value can follow the clock. The journey fixes it just before it resolves the
+example (`inventory.py at`), and the resolution record stores the values it sent.
+
+| Value | Fixed as |
+|---|---|
+| `{"$clock": "slot", "offset": -120}` | the network's slot `offset` seconds from now |
+| `{"$clock": "period", "offset": -120, "boundary_ms": 1647899091000, "length_ms": 1800000, "first": 328}` | the count of fixed periods (a protocol's own epoch, say) at `offset` seconds from now: `first` plus the whole periods of `length_ms` since `boundary_ms` |
+
+An `expect.json` value written `{"$input": "<name>"}` is that input's fixed value, so an effect
+that records the epoch or slot is still checked exactly. For example, the Dano example's window is
+two minutes before now to four minutes after, inside the pool's 360-slot limit, and its
+`current_epoch` is the Danogo epoch at the window's start. `inventory.py inputs --protocol <id>`
+prints the current release's inputs fixed now, as the client checks' `args` take them.
 
 ## Reproducing a row by hand
 
 Take the TII layer of the release (its digest is in the row) and its `transactions.<operation>.tir`.
-Merge the profile's `environment` and `parties` with the example's `inputs.json` into `args`. POST
+Merge the profile's `environment` and `parties` with the example's inputs into `args`. Take the
+inputs from the resolution record, or fix clock inputs to now with
+`python3 inventory/lib/inventory.py inputs --protocol <id>`. POST
 `{"jsonrpc":"2.0","method":"trp.resolve","id":"1","params":{"tir":<tir>,"args":<args>}}` to the
 network's public endpoint, `https://cardano-<network>.trp-m1.demeter.run`, with the public
 `dmtr-api-key` that `trix` ships (`python3 inventory/lib/inventory.py endpoint --network <network>`

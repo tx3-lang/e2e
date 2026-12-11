@@ -105,6 +105,80 @@ class FailurePaths(unittest.TestCase):
         self.assertEqual(checks["receipt minted"]["actual"], 42)
 
 
+class Validity(unittest.TestCase):
+    """A resolution only counts while the ledger would still accept its transaction."""
+
+    DATE = "2026-11-20T12:00:00Z"
+    SLOT = inventory.slot_at("preprod", DATE)
+
+    def test_the_slot_clock_matches_a_known_preprod_slot(self):
+        self.assertEqual(inventory.slot_at("preprod", "2026-12-11T00:45:47Z"), 141266747)
+
+    def test_a_window_around_the_resolution_passes(self):
+        for since, until in ((self.SLOT - 120, self.SLOT + 240), (None, self.SLOT + 1), (self.SLOT, None)):
+            with self.subTest(since=since, until=until):
+                rec = resolve(order_tx(since=since, until=until))
+                self.assertEqual((rec["result"], failed(rec)), ("pass", []))
+                self.assertIn(inventory.VALIDITY, [c["effect"] for c in rec["checks"]])
+
+    def test_an_expired_or_future_window_is_outstanding(self):
+        for since, until in ((self.SLOT - 480, self.SLOT - 120), (None, self.SLOT), (self.SLOT + 1, self.SLOT + 360)):
+            with self.subTest(since=since, until=until):
+                rec = resolve(order_tx(since=since, until=until))
+                self.assertEqual((rec["result"], failed(rec)), ("outstanding", [inventory.VALIDITY]))
+                self.assertIn("decoded effects differ", rec["reason"])
+
+    def test_a_window_on_a_network_without_a_known_clock_is_outstanding(self):
+        s = spec(identity(network="devnet"), expect=order_expect("devnet"))
+        rec = resolve(order_tx(until=self.SLOT + 240), s=s)
+        self.assertIn(inventory.VALIDITY, failed(rec))
+
+    def test_a_transaction_without_a_window_has_no_validity_check(self):
+        self.assertNotIn(inventory.VALIDITY, [c["effect"] for c in resolve(order_tx())["checks"]])
+
+
+class Clock(unittest.TestCase):
+    """Example inputs that follow the clock are fixed when the refresh resolves them."""
+
+    PERIOD = {"$clock": "period", "offset": -120, "boundary_ms": 1647899091000, "length_ms": 1800000, "first": 328}
+    DATE = "2026-11-20T12:00:00Z"
+
+    def clocked(self):
+        inputs = {"sender": "addr_test1example", "since": {"$clock": "slot", "offset": -120},
+                  "until": {"$clock": "slot", "offset": 240}, "epoch": self.PERIOD}
+        expect = order_expect()
+        expect["outputs"][0]["datum"].append({"effect": "epoch", "path": "fields.9.int", "equals": {"$input": "epoch"}})
+        return spec(identity(), inputs=inputs, expect=expect)
+
+    def test_inputs_and_the_effects_naming_them_are_fixed_at_a_date(self):
+        fixed = inventory.at_time(self.clocked(), "2026-12-11T00:47:47Z")
+        self.assertEqual({k: fixed["inputs"][k] for k in ("since", "until", "epoch")},
+                         {"since": 141266747, "until": 141267107, "epoch": 83134})
+        self.assertEqual(fixed["inputs"]["sender"], "addr_test1example")
+        self.assertEqual(fixed["expect"]["outputs"][0]["datum"][-1]["equals"], 83134)
+        self.assertEqual(fixed["expect"]["outputs"][0]["datum"][:-1], order_expect()["outputs"][0]["datum"])
+
+    def test_a_period_follows_the_clock(self):
+        # An SDK-built preprod swap with validity start 2026-09-21T08:14:53Z recorded Danogo epoch 79261.
+        self.assertEqual(inventory.clock_value(dict(self.PERIOD, offset=0), "preprod", "2026-09-21T08:14:53Z"), 79261)
+        self.assertEqual(inventory.clock_value(dict(self.PERIOD, offset=0), "preprod", "2026-09-21T08:44:53Z"), 79262)
+
+    def test_unfixed_or_unknown_clock_inputs_are_refused(self):
+        tii = Request.TII
+        with self.assertRaises(SystemExit):
+            inventory.build_request(tii, self.clocked())
+        fixed = inventory.at_time(self.clocked(), "2026-12-11T00:47:47Z")
+        self.assertEqual(inventory.build_request(tii, fixed)["params"]["args"]["since"], 141266747)
+        bad = [{"$clock": "moon"}, {"$clock": "period", "offset": 0}]
+        for value in bad:
+            with self.subTest(value=value), self.assertRaises(SystemExit):
+                inventory.at_time(spec(identity(), inputs={"x": value}), "2026-12-11T00:47:47Z")
+        with self.assertRaises(SystemExit):
+            inventory.at_time(spec(identity(), expect={"network": "preprod", "x": {"$input": "absent"}}), self.DATE)
+        with self.assertRaises(SystemExit):
+            inventory.at_time(spec(identity(network="devnet"), inputs={"x": {"$clock": "slot"}}), self.DATE)
+
+
 class Replies(unittest.TestCase):
     """Whatever the endpoint answers, the result is a record, never a crash."""
 

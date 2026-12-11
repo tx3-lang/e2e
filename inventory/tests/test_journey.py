@@ -137,6 +137,15 @@ class Journey(unittest.TestCase):
         self.assertEqual([r["method"] for r in TRP.requests], ["trp.resolve", "trp.resolve"])
         self.assertEqual(TRP.requests[0]["params"]["args"], {"quantity": 2_000_000})
 
+    def test_clock_inputs_are_sent_fixed_and_recorded_as_sent(self):
+        self.spec["inputs"]["until"] = {"$clock": "slot", "offset": 240}
+        done, found = self.run_journey()
+        self.assertEqual(done.returncode, 0, done.stdout)
+        sent = TRP.requests[0]["params"]["args"]["until"]
+        self.assertIsInstance(sent, int)
+        self.assertEqual(found["resolution"]["inputs"]["until"], sent)
+        self.assertEqual(TRP.requests[1]["params"]["args"]["until"], sent)
+
     def test_a_pull_unlike_the_release_is_never_resolved(self):
         cases = {
             "TII digest": lambda: (self.pull / "main.tii").write_text(json.dumps(TII) + " "),

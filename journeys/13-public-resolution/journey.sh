@@ -94,6 +94,10 @@ if [[ "${KIND}" == "resolution" ]]; then
   trp="$(python3 "${INVENTORY}" endpoint --network "${network}" 2> endpoint.err)" \
     || outstanding "$(last_line endpoint.err)"
   endpoint="${TRP_ENDPOINT:-${trp% *}}"
+  # Inputs that follow the clock (a validity window, say) are fixed now, so the
+  # example resolves as it would for a consumer today.
+  python3 "${INVENTORY}" at --spec "${SPEC}" > spec-at.json 2> at.err || outstanding "$(last_line at.err)"
+  SPEC="${PWD}/spec-at.json"
   python3 "${INVENTORY}" request --spec "${SPEC}" --tii "${CACHE}/main.tii" > request.json 2> request.err \
     || outstanding "$(last_line request.err)"
   for n in 1 2; do

@@ -46,9 +46,11 @@
           "equals": 1675509228
         },
         {
-          "effect": "last withdraw epoch",
+          "effect": "last withdraw epoch = the Danogo epoch at the validity start",
           "path": "fields.11.int",
-          "equals": 83134
+          "equals": {
+            "$input": "current_epoch"
+          }
         }
       ]
     },
