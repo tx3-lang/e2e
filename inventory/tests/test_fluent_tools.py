@@ -74,6 +74,37 @@ def step(t, name):
     return next(e for e in t if e["step"] == name)
 
 
+def _put(data, parts, value):
+    """`data` with `value` placed at the dotted `parts`, in the shape `inventory.at_path` reads."""
+    if not parts:
+        return value
+    head, rest = parts[0], parts[1:]
+    if head.isdigit():
+        data = data if isinstance(data, list) else []
+        data += [None] * (int(head) + 1 - len(data))
+        data[int(head)] = _put(data[int(head)], rest, value)
+    else:
+        data = data if isinstance(data, dict) else {}
+        data[head] = _put(data.get(head), rest, value)
+    return data
+
+
+def satisfying(expect):
+    """A decoded-transaction summary that has exactly the effects `expect` states."""
+    outputs = []
+    for want in expect.get("outputs", []):
+        datum = None
+        for d in want.get("datum", []):
+            datum = _put(datum, d["path"].split("."), d["equals"])
+        lovelace = want.get("lovelace", sum((want.get("lovelace_parts") or {}).values()))
+        outputs.append({"address": want["address"], "lovelace": lovelace, "assets": want.get("assets", {}),
+                        "datum": datum})
+    return {"outputs": outputs, "inputs": [i["ref"] for i in expect.get("spends", [])],
+            "reference_inputs": [i["ref"] for i in expect.get("references", [])],
+            "required_signers": [i["key_hash"] for i in expect.get("signers", [])],
+            "mint": {m["unit"]: m["amount"] for m in expect.get("mint", [])}}
+
+
 def write_registrations(folder: Path, url="https://oci.tx3.land", version="0.1.1"):
     (folder / "transfer").mkdir(parents=True)
     (folder / "transfer" / "registration.toml").write_text(REGISTRATION.format(url=url, version=version))
@@ -193,6 +224,8 @@ class Inventory(unittest.TestCase):
         rec["_file"] = "evidence/transfer/x.json"
         self.assertEqual(fluent_tools.build_row(cfg, proto, [rec])["status"], "complete")
         cases = {
+            "coordinate": ({"identity": dict(rec["identity"], scope="someone", name="else")},
+                           "other package: the latest journey ran someone/else; the inventory names open-tx3/transfer"),
             "operation": ({"identity": dict(rec["identity"], operation="create_cdp")},
                           "other operation: the latest journey ran create_cdp; the inventory names transfer"),
             "network": ({"identity": dict(rec["identity"], network="mainnet")},
@@ -204,6 +237,10 @@ class Inventory(unittest.TestCase):
             with self.subTest(name):
                 row = fluent_tools.build_row(cfg, proto, [dict(rec, **change)])
                 self.assertEqual((row["status"], row["missing"]), ("outstanding", [gap]))
+        renamed = dict(proto, coordinate="open-tx3/transfer-v2")
+        self.assertEqual(fluent_tools.build_row(cfg, renamed, [rec])["missing"],
+                         ["other package: the latest journey ran open-tx3/transfer; "
+                          "the inventory names open-tx3/transfer-v2"])
         tool_less = dict(rec, tool_name=None)
         self.assertIn("other tool: the latest journey called None, not transfer_preprod_transfer",
                       fluent_tools.build_row(cfg, proto, [tool_less])["missing"])
@@ -217,7 +254,11 @@ class Inventory(unittest.TestCase):
                 self.assertIsInstance(inventory.load(example / "inputs.json"), dict)
                 expect = inventory.load(example / "expect.json")
                 self.assertEqual(expect["network"], proto["network"])
-                self.assertTrue(inventory.compare(empty, expect))
+                stated = [c for c in inventory.compare(satisfying(expect), expect) if c["effect"] != "network"]
+                self.assertTrue(stated)
+                self.assertEqual([c for c in stated if not c["passed"]], [])
+                missed = inventory.compare(empty, expect)[1:]
+                self.assertEqual([c for c in missed if c["passed"]], [])
         examples = sorted(fluent_tools.INVENTORY.glob("expect/*/*/*.json"))
         self.assertEqual({p.name for p in examples}, {"inputs.json", "expect.json"})
         for path in examples:

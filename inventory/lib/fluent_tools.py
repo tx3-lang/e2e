@@ -359,6 +359,10 @@ def build_row(cfg: dict, proto: dict, stored: list) -> dict:
         if ident.get("version") != proto["version"]:
             row["missing"].append(f"stale version: the latest journey ran {ident.get('version')}; "
                                   f"rerun it for {proto['version']}")
+        ran = f"{ident.get('scope')}/{ident.get('name')}"
+        if ran != proto.get("coordinate"):
+            row["missing"].append(f"other package: the latest journey ran {ran}; "
+                                  f"the inventory names {proto.get('coordinate')}")
         for key in ("operation", "network"):
             if ident.get(key) != proto[key]:
                 row["missing"].append(f"other {key}: the latest journey ran {ident.get(key)}; "

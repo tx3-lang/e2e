@@ -56,7 +56,7 @@ FLUENT_TOOLS_PROTOCOL=transfer FLUENT_TOOLS_OUT=/path/to/evidence \
 python3 inventory/lib/fluent_tools.py ingest /path/to/evidence
 ```
 
-A row of the inventory is complete when its latest record passed for the version, operation,
+A row of the inventory is complete when its latest record passed for the package, version, operation,
 network and tool (`{slug}_{network}_{operation}`) listed, from a
 dispatched run (the record carries the run URL), with the manifest, TII and skill layer digests,
 the image digest, the registration path and the self-hosting guide at that ref. Two runs for
