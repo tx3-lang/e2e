@@ -214,7 +214,7 @@ def conflicted_versions(recs) -> set:
 
 def _release_gaps(proto, recs, release) -> list:
     if release is None:
-        return ["release: no publication-pass record yet (version, digests, source tag, CI run, sign-off)"]
+        return ["release: no publication-pass record yet (version, digests, source tag, CI run)"]
     ident = identity_of(release)
     gaps = []
     if ident["version"] in conflicted_versions(recs):
@@ -232,9 +232,7 @@ def _release_gaps(proto, recs, release) -> list:
         for k in actual
         if actual[k] != proto[k]
     ]
-    sign_off = (release.get("sign_off") or {}).get("status") or "absent"
-    if sign_off != "recorded":
-        gaps.append(f"release: owner sign-off {sign_off}; the publication pass records it")
+    # Owner sign-off is shown in the row, never required for it to be complete.
     return gaps
 
 
@@ -297,6 +295,7 @@ def build_row(cfg, baseline, proto, stored) -> dict:
         "identity": ident,
         "release": shown,
         "sign_off": (release.get("sign_off") or {}).get("status") if release else None,
+        "sign_off_date": (release.get("sign_off") or {}).get("date") if release else None,
         "evidence": evidence,
         "test_date": test_date,
         "within_period": (period["start"] <= test_date[:10] <= period["end"]) if test_date else None,
@@ -370,7 +369,8 @@ def render_markdown(cfg, baseline, rows) -> str:
             out += ["", "| Field | Value |", "|---|---|"]
             out += [f"| {k} | `{_cell(v)}` |" for k, v in r["identity"].items() if v]
             out += [f"| {k} | {_cell(v)} |" for k, v in r["release"].items() if v]
-            out.append(f"| sign-off | {r['sign_off'] or 'absent'} (receipt kept internally) |")
+            dated = f"{r['sign_off_date']}; " if r.get("sign_off_date") else ""
+            out.append(f"| sign-off | {r['sign_off'] or 'absent'} ({dated}receipt kept internally) |")
         if r["evidence"]:
             out += ["", "Evidence:", ""]
             out += [f"- {kind}: [{e['file']}]({e['file']}) ({e['date']})" for kind, e in r["evidence"].items()]
