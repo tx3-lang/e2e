@@ -1,15 +1,39 @@
 {
   "coordinate": "open-tx3/bodega-market",
-  "history": [],
+  "diagnostic": null,
+  "fluent_image": "ghcr.io/tx3-lang/tx3-fluent:v0.2.0",
+  "fluent_image_digest": "ghcr.io/tx3-lang/tx3-fluent@sha256:49fad0ce59c42b0ade1cbc6e413a95f2079820f3718f0b9c5f5b1eb381193dfa",
+  "fluent_ref": "v0.2.0",
+  "history": [
+    {
+      "date": "2026-12-12T19:39:24Z",
+      "file": "evidence/bodega-market/20261212T193924Z-tools.json",
+      "reason": "operation prepared (expected prepared_unsigned, got tool error resolver_unavailable: the resolver for network mainnet is unavailable)",
+      "result": "outstanding",
+      "version": "0.1.1"
+    }
+  ],
   "hosted_endpoint": "https://fluent.tx3.land/mcp",
   "id": "bodega-market",
+  "journey": {
+    "date": "2026-12-12T19:39:24Z",
+    "file": "evidence/bodega-market/20261212T193924Z-tools.json",
+    "run_url": "https://github.com/tx3-lang/e2e/actions/runs/49017376764"
+  },
+  "manifest_digest": "sha256:8d31580ea0891c771cea898a21ee759a1eb9b407f6e9b5d88ef5d7e02dfe82ef",
   "missing": [
-    "no journey record yet"
+    "operation prepared (expected prepared_unsigned, got tool error resolver_unavailable: the resolver for network mainnet is unavailable)"
   ],
   "network": "mainnet",
   "operation": "buy_position_yes",
   "protocol": "Bodega Market",
+  "registration_url": "https://github.com/tx3-lang/tx3-fluent/tree/8b9c91eba3fc9f4498837a86e6671d0a49f77388/deploy/hosted/registrations/bodega_market",
   "registry_url": "https://tx3.land/protocol/open-tx3/bodega-market",
+  "self_hosting_url": "https://github.com/tx3-lang/tx3-fluent/blob/8b9c91eba3fc9f4498837a86e6671d0a49f77388/docs/self-hosting.md",
+  "skill_digest": "sha256:a8c563af1a1c97de886bc6d122f680d4b327444b763a1c21205137030bbcd0a8",
   "status": "outstanding",
+  "tii_digest": "sha256:db73d2d9dee891136d65f986120ea78287a9742451a6bb8a3696b7d38925d2e7",
+  "tool": "bodega_market_mainnet_buy_position_yes",
+  "tx_hash": null,
   "version": "0.1.1"
 }

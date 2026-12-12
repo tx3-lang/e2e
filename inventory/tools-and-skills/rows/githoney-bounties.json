@@ -1,15 +1,39 @@
 {
   "coordinate": "open-tx3/githoney-bounties",
-  "history": [],
+  "diagnostic": null,
+  "fluent_image": "ghcr.io/tx3-lang/tx3-fluent:v0.2.0",
+  "fluent_image_digest": "ghcr.io/tx3-lang/tx3-fluent@sha256:49fad0ce59c42b0ade1cbc6e413a95f2079820f3718f0b9c5f5b1eb381193dfa",
+  "fluent_ref": "v0.2.0",
+  "history": [
+    {
+      "date": "2026-12-12T19:39:13Z",
+      "file": "evidence/githoney-bounties/20261212T193913Z-tools.json",
+      "reason": "operation prepared (expected prepared_unsigned, got tool error invalid_arguments: invalid arguments: \"admin\" is a required property (3 more))",
+      "result": "outstanding",
+      "version": "0.1.1"
+    }
+  ],
   "hosted_endpoint": "https://fluent.tx3.land/mcp",
   "id": "githoney-bounties",
+  "journey": {
+    "date": "2026-12-12T19:39:13Z",
+    "file": "evidence/githoney-bounties/20261212T193913Z-tools.json",
+    "run_url": "https://github.com/tx3-lang/e2e/actions/runs/49017376764"
+  },
+  "manifest_digest": "sha256:7961c0f6da2cbd119d8a9b80c2e44d710ffaa1cdc39efcf8c0b267f9ff3362a9",
   "missing": [
-    "no journey record yet"
+    "operation prepared (expected prepared_unsigned, got tool error invalid_arguments: invalid arguments: \"admin\" is a required property (3 more))"
   ],
   "network": "preprod",
   "operation": "assign_bounty",
   "protocol": "GitHoney Bounties",
+  "registration_url": "https://github.com/tx3-lang/tx3-fluent/tree/8b9c91eba3fc9f4498837a86e6671d0a49f77388/deploy/hosted/registrations/githoney_bounties",
   "registry_url": "https://tx3.land/protocol/open-tx3/githoney-bounties",
+  "self_hosting_url": "https://github.com/tx3-lang/tx3-fluent/blob/8b9c91eba3fc9f4498837a86e6671d0a49f77388/docs/self-hosting.md",
+  "skill_digest": "sha256:7736ebb90f36686ff16ccd63a1a7a45da79354f0e077c90029fd1e32922434f1",
   "status": "outstanding",
+  "tii_digest": "sha256:0b450fee94be903ad4c864fb32a9846d50a8906a32828fe41bea38e71c8b203a",
+  "tool": "githoney_bounties_preprod_assign_bounty",
+  "tx_hash": null,
   "version": "0.1.1"
 }

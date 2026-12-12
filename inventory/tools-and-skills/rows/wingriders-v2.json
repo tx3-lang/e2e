@@ -1,15 +1,37 @@
 {
   "coordinate": "open-tx3/wingriders-v2",
-  "history": [],
+  "diagnostic": null,
+  "fluent_image": "ghcr.io/tx3-lang/tx3-fluent:v0.2.0",
+  "fluent_image_digest": "ghcr.io/tx3-lang/tx3-fluent@sha256:49fad0ce59c42b0ade1cbc6e413a95f2079820f3718f0b9c5f5b1eb381193dfa",
+  "fluent_ref": "v0.2.0",
+  "history": [
+    {
+      "date": "2026-12-12T19:39:18Z",
+      "file": "evidence/wingriders-v2/20261212T193918Z-tools.json",
+      "reason": null,
+      "result": "pass",
+      "version": "0.1.1"
+    }
+  ],
   "hosted_endpoint": "https://fluent.tx3.land/mcp",
   "id": "wingriders-v2",
-  "missing": [
-    "no journey record yet"
-  ],
+  "journey": {
+    "date": "2026-12-12T19:39:18Z",
+    "file": "evidence/wingriders-v2/20261212T193918Z-tools.json",
+    "run_url": "https://github.com/tx3-lang/e2e/actions/runs/49017376764"
+  },
+  "manifest_digest": "sha256:81e7cfbdad9e61df477b71d2825e27d9089c1bf11a78a3fa0551a87dbccfeb5e",
+  "missing": [],
   "network": "mainnet",
   "operation": "place_swap_request",
   "protocol": "WingRiders V2",
+  "registration_url": "https://github.com/tx3-lang/tx3-fluent/tree/8b9c91eba3fc9f4498837a86e6671d0a49f77388/deploy/hosted/registrations/wingriders_v2",
   "registry_url": "https://tx3.land/protocol/open-tx3/wingriders-v2",
-  "status": "outstanding",
+  "self_hosting_url": "https://github.com/tx3-lang/tx3-fluent/blob/8b9c91eba3fc9f4498837a86e6671d0a49f77388/docs/self-hosting.md",
+  "skill_digest": "sha256:0d469850540e1ac0fecadf9b22975858e51460b1f656a55296fb1bedb789b9f6",
+  "status": "complete",
+  "tii_digest": "sha256:b69e249d79556ddd30feba75c5d0cf3cf8c034eb08ecd79fd6414266f85d3b1f",
+  "tool": "wingriders_v2_mainnet_place_swap_request",
+  "tx_hash": "aad7b2c3b304b022d5d5880a6df33e6d6cf9ec451db2d49a59e0a747c6ce9343",
   "version": "0.1.1"
 }
