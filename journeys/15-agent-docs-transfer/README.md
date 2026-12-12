@@ -1,0 +1,100 @@
+# 15-agent-docs-transfer
+
+A fresh AI agent, given only the public agent guide
+(<https://docs.txpipe.io/tx3/consuming/agents>), sets up Tx3 Fluent and prepares one unsigned
+preprod Transfer. The run is recorded so that an auditor can check what the agent did against the
+decoded transaction.
+
+1. **The guide.** `verify.py guide` fetches the guide and every page below it that its raw
+   source links, keeps their raw Markdown, and reads the docs revisions through the public GitHub
+   API: the `tx3-lang/docs` commit of the raw source, the head of `txpipe/docs` `main` (which the
+   site deploys) and that commit's pin of `submodules/tx3`.
+2. **Setup session.** A headless Claude Code session (`claude-opus-5-5`) gets the guide URL and
+   [`prompts/setup.md`](prompts/setup.md): set up Fluent over stdio for preprod Transfer as the
+   page says, with the Fluent directory and `mcp.json` in its working directory. It may fetch
+   pages from the docs site and GitHub, write files in its working directory, and run only the
+   guide's commands: `mkdir -p`, `cd`, `curl -fsSLO` of tx3-fluent files, and `docker pull` and
+   `fluent registrations check` of the tx3-fluent image. The preprod TRP key is named, never
+   given.
+3. **Sources.** `verify.py sources` fails the run if `mcp.json` or `fluent/fluent.toml` names a
+   URL or image that the guide's raw text does not contain, or if a file the guide downloads with
+   `curl -fsSLO` differs from what that URL serves now. `verify.py probe` then starts the server
+   as `mcp.json` says, once, and checks that it offers the registration's Transfer tool.
+4. **Use session.** A second fresh session runs with `--strict-mcp-config`, that `mcp.json` and no
+   built-in tools. The user asks it to send 2 ADA on preprod from `TEST_PARTY_A_ADDRESS` to a
+   friend, without the friend's address ([`prompts/request.md`](prompts/request.md)). In a
+   resumed turn the harness gives `TEST_PARTY_B_ADDRESS` as the receiver
+   ([`prompts/answer.md`](prompts/answer.md)), says once more to go ahead if no transaction was
+   prepared ([`prompts/confirm.md`](prompts/confirm.md)), and then asks for an explanation before
+   signing ([`prompts/explain.md`](prompts/explain.md)).
+5. **Verifier.** `verify.py verify` reads the stream-JSON transcript and checks that the agent
+   loaded the Skill (`fluent_get_skill`) before the transaction tool; called the registration's
+   Transfer tool (`transfer_preprod_transfer`) and Fluent reports preprod; prepared nothing
+   before it had the receiver, asked for it, and used no address the user did not give; and sent
+   `quantity` 2000000. It decodes the returned CBOR with the inventory's independent decoder
+   (`inventory/lib/cardano_tx.py`) and checks the hash, the payment of exactly 2 ADA to the
+   receiver, that every other output returns to the sender, that nothing is minted, and that the
+   fee and outputs match Fluent's summary. The explanation must name preprod, the amount and the
+   fee, say that nothing is signed, and state no amount or address that the transaction does not
+   hold.
+
+The guide documents `open-tx3/transfer:0.1.1`, whose Transfer takes `sender`, `receiver` and
+`quantity`, so the input the request leaves out is the receiver.
+
+## Record
+
+Each run writes `records/<UTC date>/` (or `AGENT_DOCS_OUT`):
+
+- `record.json`: the date, the guide pages with their raw sources, the docs revisions, the
+  Claude Code version and model, the Fluent server version, image and digest, the registration
+  (registry, reference, manifest and TII digests), the prompts, every tool call with its inputs,
+  the transaction hash, the SHA-256 of the unsigned CBOR, its decoded effects, the explanation,
+  every check and the verdict (`pass` or `outstanding` with the reason).
+- `transcript.jsonl`: both sessions' stream-JSON.
+- `README.md`: the verdict and how to rerun it.
+
+Every environment value the harness holds (both addresses, the TRP key and the model
+credential) is replaced by `<NAME>`. An address's bytes are replaced too, wherever the CBOR in the
+transcript carries them. If any value survives, the run fails and keeps nothing.
+
+A guide or registry fetch that fails, a configuration that names a source the guide does not
+give, a server that does not offer the tool, a session that fails, or any check that does not hold
+writes an `outstanding` record with the reason and fails the journey.
+
+## Running it
+
+It runs on a developer machine, never in CI: it spends model tokens and needs a funded address.
+Without `AGENT_DOCS_JOURNEY=1`, or without the `claude` CLI, it skips green, so `run.sh` and CI
+are unaffected. It needs Docker and `python3`, and these values, which the harness takes from the
+environment by name:
+
+| Variable | What it is |
+| --- | --- |
+| `TEST_PARTY_A_ADDRESS` | A preprod address holding more than 2 ADA plus the fee. Nothing is signed or submitted. |
+| `TEST_PARTY_B_ADDRESS` | A preprod address to receive the 2 ADA. |
+| `CLAUDE_CODE_OAUTH_TOKEN` or `ANTHROPIC_API_KEY` | The model credential. The agent runs under a throwaway `HOME`, which holds no Claude Code login; `claude setup-token` prints a token. |
+| `TRP_API_KEY_PREPROD` | Optional. The preprod TRP key, passed to Fluent as `TRP_PREPROD_API_KEY`, the variable the guide names. Without it, the public preprod key that `trix` ships. |
+
+`AGENT_DOCS_GUIDE_URL` points at another guide URL, `AGENT_DOCS_OUT` at another record folder and
+`AGENT_DOCS_BUDGET_USD` caps each session's estimated spend (default 5).
+
+From the repository root (any `trix` satisfies `run.sh`; this journey does not use it):
+
+```sh
+AGENT_DOCS_JOURNEY=1 TEST_PARTY_A_ADDRESS=<funded preprod sender> TEST_PARTY_B_ADDRESS=<preprod receiver> \
+CLAUDE_CODE_OAUTH_TOKEN=<token> ./run.sh --journey 15-agent-docs-transfer --verbose
+```
+
+Commit the new `records/<UTC date>/` folder.
+
+## Offline tests
+
+`tests/test_verify.py` runs the verifier against fixture transcripts built around a real preprod
+Transfer that Fluent prepared: a passing run, the Skill not loaded, the wrong network, an invented
+receiver, a transaction prepared before the agent had the receiver, no question asked, an
+explanation that contradicts the decoded outputs, a registry fetch error, the redaction, and the
+source check. `.github/workflows/agent-docs-journey.yml` runs them:
+
+```sh
+python3 -m unittest discover -s journeys/15-agent-docs-transfer/tests -v
+```

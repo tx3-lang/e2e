@@ -1,0 +1,39 @@
+name: Agent docs journey
+
+# Offline checks of journey 15: its verifier against fixture transcripts, and
+# that the journey skips green unless a developer opts in. The journey itself
+# runs only on a developer machine (journeys/15-agent-docs-transfer/README.md).
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'journeys/15-agent-docs-transfer/**'
+      - 'inventory/lib/**'
+      - 'lib/**'
+      - '.github/workflows/agent-docs-journey.yml'
+  pull_request:
+    paths:
+      - 'journeys/15-agent-docs-transfer/**'
+      - 'inventory/lib/**'
+      - 'lib/**'
+      - '.github/workflows/agent-docs-journey.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verifier:
+    name: verifier (offline)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verifier tests
+        run: python3 -m unittest discover -s journeys/15-agent-docs-transfer/tests -v
+      - name: The journey parses and skips green without AGENT_DOCS_JOURNEY
+        run: |
+          bash -n journeys/15-agent-docs-transfer/journey.sh
+          out="$(E2E_LIB="${PWD}/lib/common.sh" bash journeys/15-agent-docs-transfer/journey.sh)"
+          echo "${out}"
+          grep -q 'AGENT_DOCS_JOURNEY is not 1' <<< "${out}"

@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "tx3-fluent": {
+      "command": "docker",
+      "args": ["run", "-i", "--rm", "-e", "TRP_PREPROD_API_KEY", "-v", "/work/fluent:/data",
+               "ghcr.io/tx3-lang/tx3-fluent:v0.1.0", "fluent", "serve", "--stdio", "--config", "/data/fluent.toml"],
+      "env": {"TRP_PREPROD_API_KEY": "${TRP_PREPROD_API_KEY}"}
+    }
+  }
+}
