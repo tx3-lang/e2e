@@ -1,15 +1,39 @@
 {
   "coordinate": "open-tx3/partner-chain-gov",
-  "history": [],
+  "diagnostic": null,
+  "fluent_image": "ghcr.io/tx3-lang/tx3-fluent:v0.2.0",
+  "fluent_image_digest": "ghcr.io/tx3-lang/tx3-fluent@sha256:49fad0ce59c42b0ade1cbc6e413a95f2079820f3718f0b9c5f5b1eb381193dfa",
+  "fluent_ref": "v0.2.0",
+  "history": [
+    {
+      "date": "2026-12-12T19:39:17Z",
+      "file": "evidence/partner-chain-gov/20261212T193917Z-tools.json",
+      "reason": "operation prepared (expected prepared_unsigned, got tool error invalid_arguments: invalid arguments: \"d_parameter_validator_address\" is a required property (57 more))",
+      "result": "outstanding",
+      "version": "0.1.1"
+    }
+  ],
   "hosted_endpoint": "https://fluent.tx3.land/mcp",
   "id": "partner-chain-gov",
+  "journey": {
+    "date": "2026-12-12T19:39:17Z",
+    "file": "evidence/partner-chain-gov/20261212T193917Z-tools.json",
+    "run_url": "https://github.com/tx3-lang/e2e/actions/runs/49017376764"
+  },
+  "manifest_digest": "sha256:c5e5c8972ed39e7716ccf1e60237946cde1fefc5714c794779d1fa3630f96a10",
   "missing": [
-    "no journey record yet"
+    "operation prepared (expected prepared_unsigned, got tool error invalid_arguments: invalid arguments: \"d_parameter_validator_address\" is a required property (57 more))"
   ],
   "network": "preprod",
   "operation": "register_candidate",
   "protocol": "Partner Chain Governance",
+  "registration_url": "https://github.com/tx3-lang/tx3-fluent/tree/8b9c91eba3fc9f4498837a86e6671d0a49f77388/deploy/hosted/registrations/partner_chain_gov",
   "registry_url": "https://tx3.land/protocol/open-tx3/partner-chain-gov",
+  "self_hosting_url": "https://github.com/tx3-lang/tx3-fluent/blob/8b9c91eba3fc9f4498837a86e6671d0a49f77388/docs/self-hosting.md",
+  "skill_digest": "sha256:ec8d7c1f760fa97955bf9f6acec921423d62d5ef556fcb07b6ea6b9078e8ac7e",
   "status": "outstanding",
+  "tii_digest": "sha256:dc52831cd0e717b0ed471bb8d4792cbb6ace4554d838a64ba2cc6931c1d95d02",
+  "tool": "partner_chain_gov_preprod_register_candidate",
+  "tx_hash": null,
   "version": "0.1.1"
 }

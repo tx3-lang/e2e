@@ -1,15 +1,37 @@
 {
   "coordinate": "open-tx3/vyfi",
-  "history": [],
+  "diagnostic": null,
+  "fluent_image": "ghcr.io/tx3-lang/tx3-fluent:v0.2.0",
+  "fluent_image_digest": "ghcr.io/tx3-lang/tx3-fluent@sha256:49fad0ce59c42b0ade1cbc6e413a95f2079820f3718f0b9c5f5b1eb381193dfa",
+  "fluent_ref": "v0.2.0",
+  "history": [
+    {
+      "date": "2026-12-12T19:39:13Z",
+      "file": "evidence/vyfi/20261212T193913Z-tools.json",
+      "reason": null,
+      "result": "pass",
+      "version": "0.1.1"
+    }
+  ],
   "hosted_endpoint": "https://fluent.tx3.land/mcp",
   "id": "vyfi",
-  "missing": [
-    "no journey record yet"
-  ],
+  "journey": {
+    "date": "2026-12-12T19:39:13Z",
+    "file": "evidence/vyfi/20261212T193913Z-tools.json",
+    "run_url": "https://github.com/tx3-lang/e2e/actions/runs/49017376764"
+  },
+  "manifest_digest": "sha256:7e25e87d74de100d6f668c99c4a208548cb2dd6c1a35e092d0df0a7aa752c053",
+  "missing": [],
   "network": "mainnet",
   "operation": "swap_a_to_b",
   "protocol": "VyFi",
+  "registration_url": "https://github.com/tx3-lang/tx3-fluent/tree/8b9c91eba3fc9f4498837a86e6671d0a49f77388/deploy/hosted/registrations/vyfi",
   "registry_url": "https://tx3.land/protocol/open-tx3/vyfi",
-  "status": "outstanding",
+  "self_hosting_url": "https://github.com/tx3-lang/tx3-fluent/blob/8b9c91eba3fc9f4498837a86e6671d0a49f77388/docs/self-hosting.md",
+  "skill_digest": "sha256:eed710ac761f6964f643383a1c4d6ce3fe521ccc596f37c0f7a48873da50da92",
+  "status": "complete",
+  "tii_digest": "sha256:e629dbfd5bd608672c09eaa490de424bf2345bc88c61e95123ceb8fb23a3d1b3",
+  "tool": "vyfi_mainnet_swap_a_to_b",
+  "tx_hash": "ae732fbfd6a41d44eb5f8d462d2bb86913f60c72129f9ba1558d2e612afb9171",
   "version": "0.1.1"
 }

@@ -1,15 +1,39 @@
 {
   "coordinate": "open-tx3/githoney-badges",
-  "history": [],
+  "diagnostic": null,
+  "fluent_image": "ghcr.io/tx3-lang/tx3-fluent:v0.2.0",
+  "fluent_image_digest": "ghcr.io/tx3-lang/tx3-fluent@sha256:49fad0ce59c42b0ade1cbc6e413a95f2079820f3718f0b9c5f5b1eb381193dfa",
+  "fluent_ref": "v0.2.0",
+  "history": [
+    {
+      "date": "2026-12-12T19:39:13Z",
+      "file": "evidence/githoney-badges/20261212T193913Z-tools.json",
+      "reason": "operation prepared (expected prepared_unsigned, got tool error invalid_arguments: invalid arguments: \"recipient\" is a required property)",
+      "result": "outstanding",
+      "version": "0.1.1"
+    }
+  ],
   "hosted_endpoint": "https://fluent.tx3.land/mcp",
   "id": "githoney-badges",
+  "journey": {
+    "date": "2026-12-12T19:39:13Z",
+    "file": "evidence/githoney-badges/20261212T193913Z-tools.json",
+    "run_url": "https://github.com/tx3-lang/e2e/actions/runs/49017376764"
+  },
+  "manifest_digest": "sha256:ba0513cb529bd5c34d50287f0cef85f233ba3073f7e834705e2252c455027fdd",
   "missing": [
-    "no journey record yet"
+    "operation prepared (expected prepared_unsigned, got tool error invalid_arguments: invalid arguments: \"recipient\" is a required property)"
   ],
   "network": "preprod",
   "operation": "mint_badge",
   "protocol": "GitHoney Badges",
+  "registration_url": "https://github.com/tx3-lang/tx3-fluent/tree/8b9c91eba3fc9f4498837a86e6671d0a49f77388/deploy/hosted/registrations/githoney_badges",
   "registry_url": "https://tx3.land/protocol/open-tx3/githoney-badges",
+  "self_hosting_url": "https://github.com/tx3-lang/tx3-fluent/blob/8b9c91eba3fc9f4498837a86e6671d0a49f77388/docs/self-hosting.md",
+  "skill_digest": "sha256:2c68fbb740a1921a669e3c2504c12b4bd430953636fa7fd5dbf2e1becced4807",
   "status": "outstanding",
+  "tii_digest": "sha256:a0e34bd1a4652a75544e31a88403ed49afc2e832a409391705327cecb1fab631",
+  "tool": "githoney_badges_preprod_mint_badge",
+  "tx_hash": null,
   "version": "0.1.1"
 }

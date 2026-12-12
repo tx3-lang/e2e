@@ -1,0 +1,83 @@
+{
+  "checks": [
+    {
+      "actual": "tx3-fluent",
+      "effect": "server",
+      "expected": "tx3-fluent",
+      "passed": true
+    },
+    {
+      "actual": "githoney_badges_preprod_mint_badge",
+      "effect": "tool listed",
+      "expected": "githoney_badges_preprod_mint_badge",
+      "passed": true
+    },
+    {
+      "actual": "open-tx3/githoney-badges:0.1.1",
+      "effect": "skill protocol",
+      "expected": "open-tx3/githoney-badges:0.1.1",
+      "passed": true
+    },
+    {
+      "actual": "sha256:2c68fbb740a1921a669e3c2504c12b4bd430953636fa7fd5dbf2e1becced4807",
+      "effect": "skill is the artifact's skill layer",
+      "expected": "sha256:2c68fbb740a1921a669e3c2504c12b4bd430953636fa7fd5dbf2e1becced4807",
+      "passed": true
+    },
+    {
+      "actual": "tool error invalid_arguments: invalid arguments: \"recipient\" is a required property",
+      "effect": "operation prepared",
+      "expected": "prepared_unsigned",
+      "passed": false
+    }
+  ],
+  "date": "2026-12-12T19:39:13Z",
+  "fluent": {
+    "commit": "8b9c91eba3fc9f4498837a86e6671d0a49f77388",
+    "image": "ghcr.io/tx3-lang/tx3-fluent:v0.2.0",
+    "image_digest": "ghcr.io/tx3-lang/tx3-fluent@sha256:49fad0ce59c42b0ade1cbc6e413a95f2079820f3718f0b9c5f5b1eb381193dfa",
+    "ref": "v0.2.0",
+    "run_url": "https://github.com/tx3-lang/e2e/actions/runs/49017376764",
+    "server_version": "0.2.0"
+  },
+  "identity": {
+    "git_sha": null,
+    "manifest_digest": "sha256:ba0513cb529bd5c34d50287f0cef85f233ba3073f7e834705e2252c455027fdd",
+    "name": "githoney-badges",
+    "network": "preprod",
+    "operation": "mint_badge",
+    "scope": "open-tx3",
+    "tii_digest": "sha256:a0e34bd1a4652a75544e31a88403ed49afc2e832a409391705327cecb1fab631",
+    "version": "0.1.1"
+  },
+  "inputs": {
+    "description": "6465736372697074696f6e",
+    "description_value": "4561726e656420666f7220636f6d706c6574696e67206120626f756e74792077697468696e20323420686f757273206f6620636c61696d696e672069742e",
+    "distributor": "addr_test1qp60dyzqsne33p894skelx8jszacj93842kypqdnnejtfrwknmt4p06vzvvs35jh0sgja5uepf72twx6tpryw4sxxsasuv0s62",
+    "ft_badge_amount": 5,
+    "ft_badge_name": "0014df104578707265737320506f6c6c696e61746f72",
+    "githoney": "addr_test1qqzq2j55hh2ml3h08skfgg04lhh7n7epv2ycn90ntr6ys7zrxalmeg3lyamyahkfwdv6fylkyxj0stj8xpplusva7w7s40czuq",
+    "logo": "6c6f676f",
+    "logo_value": "68747470733a2f2f676974686f6e65792e696f2f6173736574732f6261646765732f736d616c6c2f657870726573732d706f6c6c696e61746f725f3430302e77656270",
+    "m_version": 1,
+    "name": "6e616d65",
+    "name_value": "4578707265737320506f6c6c696e61746f72",
+    "ref_nft_asset_name": "000643b04578707265737320506f6c6c696e61746f72",
+    "registry": "addr_test1wrepgtjmw5wdhq6w6ad9y905wavaphwr0ymmqxjvh9ch3sgh9pnm3",
+    "utxo_ref": "993cb82c59196ee31be2c84128bb810c88659e37caacb99b39ce57ee618ba3b8#0"
+  },
+  "kind": "tools",
+  "protocol": "githoney-badges",
+  "reason": "operation prepared (expected prepared_unsigned, got tool error invalid_arguments: invalid arguments: \"recipient\" is a required property)",
+  "registration": {
+    "path": "deploy/hosted/registrations/githoney_badges",
+    "ref": "open-tx3/githoney-badges:0.1.1",
+    "slug": "githoney_badges",
+    "url": "https://oci.tx3.land",
+    "version": "0.1.1"
+  },
+  "result": "outstanding",
+  "skill_digest": "sha256:2c68fbb740a1921a669e3c2504c12b4bd430953636fa7fd5dbf2e1becced4807",
+  "tool_name": "githoney_badges_preprod_mint_badge",
+  "verification_url": "https://github.com/tx3-lang/e2e/actions/runs/49017376764"
+}

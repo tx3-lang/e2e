@@ -1,0 +1,87 @@
+{
+  "checks": [
+    {
+      "actual": "tx3-fluent",
+      "effect": "server",
+      "expected": "tx3-fluent",
+      "passed": true
+    },
+    {
+      "actual": "partner_chain_gov_preprod_register_candidate",
+      "effect": "tool listed",
+      "expected": "partner_chain_gov_preprod_register_candidate",
+      "passed": true
+    },
+    {
+      "actual": "open-tx3/partner-chain-gov:0.1.1",
+      "effect": "skill protocol",
+      "expected": "open-tx3/partner-chain-gov:0.1.1",
+      "passed": true
+    },
+    {
+      "actual": "sha256:ec8d7c1f760fa97955bf9f6acec921423d62d5ef556fcb07b6ea6b9078e8ac7e",
+      "effect": "skill is the artifact's skill layer",
+      "expected": "sha256:ec8d7c1f760fa97955bf9f6acec921423d62d5ef556fcb07b6ea6b9078e8ac7e",
+      "passed": true
+    },
+    {
+      "actual": "tool error invalid_arguments: invalid arguments: \"d_parameter_validator_address\" is a required property (57 more)",
+      "effect": "operation prepared",
+      "expected": "prepared_unsigned",
+      "passed": false
+    }
+  ],
+  "date": "2026-12-12T19:39:17Z",
+  "fluent": {
+    "commit": "8b9c91eba3fc9f4498837a86e6671d0a49f77388",
+    "image": "ghcr.io/tx3-lang/tx3-fluent:v0.2.0",
+    "image_digest": "ghcr.io/tx3-lang/tx3-fluent@sha256:49fad0ce59c42b0ade1cbc6e413a95f2079820f3718f0b9c5f5b1eb381193dfa",
+    "ref": "v0.2.0",
+    "run_url": "https://github.com/tx3-lang/e2e/actions/runs/49017376764",
+    "server_version": "0.2.0"
+  },
+  "identity": {
+    "git_sha": null,
+    "manifest_digest": "sha256:c5e5c8972ed39e7716ccf1e60237946cde1fefc5714c794779d1fa3630f96a10",
+    "name": "partner-chain-gov",
+    "network": "preprod",
+    "operation": "register_candidate",
+    "scope": "open-tx3",
+    "tii_digest": "sha256:dc52831cd0e717b0ed471bb8d4792cbb6ace4554d838a64ba2cc6931c1d95d02",
+    "version": "0.1.1"
+  },
+  "inputs": {
+    "aura_key": "0375200abef9ed1806a220df9b34c283616d92e743c622085a9547cb0dec6ed3",
+    "candidate_address": "addr_test1qqlvrc0rmasuq0hmhacd2snxp9mx7w2j0gzgjnley7tj8ne7c8s78hmpcql0h0ms64pxvztkduu4y7sy398ljfuhy08s335tt7",
+    "candidate_key": "3ec1e1e3df61c03efbbf70d5426609766f39527a04894ff9279723cf",
+    "candidate_keys": [
+      "0375200abef9ed1806a220df9b34c283616d92e743c622085a9547cb0dec6ed3",
+      "493a42208cbf41aac0f5ef761875a73f2adb099ca5a23fea100551b32578c8f3"
+    ],
+    "committee_candidate_validator_address": "addr_test1wr4zpkfvylru9y3zahezf6vvfz7hlhf2pa4h9vxq70xwqzszre3qk",
+    "existing_registration_utxos": [],
+    "grandpa_key": "493a42208cbf41aac0f5ef761875a73f2adb099ca5a23fea100551b32578c8f3",
+    "own_pkh": "3ec1e1e3df61c03efbbf70d5426609766f39527a04894ff9279723cf",
+    "partner_chain_pub_key": "022ac78d7c2efd1842a41d803d19d956157648abb1cb2dc7628e4002fabaa167b2",
+    "partner_chain_signature": "09161d7cd3f688bf8678bf525dda4f3abd610ead7d22b2f86e36c54ceb892ae5d40065b278de80dec308afdd38bef6c97ff4fd834ae72a0448e94a87aac4ee66",
+    "reg_hash": "24fdc9e60b8fcefc14d1a6026fca2fff67024494f2f0fc84367be1660c2dff29",
+    "reg_index": 1,
+    "registration_utxo": "24fdc9e60b8fcefc14d1a6026fca2fff67024494f2f0fc84367be1660c2dff29#1",
+    "stake_ownership_pub_key": "a7aa53cdc93f52d8e634512b96eb7bd1bfb1e8a597ad1ba08f1dcfdb70ca0fe9",
+    "stake_ownership_signature": "56b437448619b1da1e7b1273580002adad22af1fdb4d0e09be1a94db8888d755fc0c2cd2268b0732e050f3aecd2a49fe038d2689a0156a97045fb186f1c65aa0"
+  },
+  "kind": "tools",
+  "protocol": "partner-chain-gov",
+  "reason": "operation prepared (expected prepared_unsigned, got tool error invalid_arguments: invalid arguments: \"d_parameter_validator_address\" is a required property (57 more))",
+  "registration": {
+    "path": "deploy/hosted/registrations/partner_chain_gov",
+    "ref": "open-tx3/partner-chain-gov:0.1.1",
+    "slug": "partner_chain_gov",
+    "url": "https://oci.tx3.land",
+    "version": "0.1.1"
+  },
+  "result": "outstanding",
+  "skill_digest": "sha256:ec8d7c1f760fa97955bf9f6acec921423d62d5ef556fcb07b6ea6b9078e8ac7e",
+  "tool_name": "partner_chain_gov_preprod_register_candidate",
+  "verification_url": "https://github.com/tx3-lang/e2e/actions/runs/49017376764"
+}
