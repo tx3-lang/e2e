@@ -4,7 +4,7 @@
 # Run via e2e/run.sh, which provides $TRIX and an isolated working directory.
 # The six-language release runs live in .github/workflows/client-checks.yml.
 #
-#@ min-tx3c: 0.25.0
+#@ min-tx3c: 0.25.1
 
 source "${E2E_LIB:?E2E_LIB not set — run this journey via e2e/run.sh}"
 
@@ -108,13 +108,11 @@ python3 -c 'import json,sys; a=json.load(open(sys.argv[1])); a["quantity"]="lots
 negative bad-build.json --lang typescript --args "${PWD}/wrong-type.json"
 record_is bad-build.json fail "host build"
 
-# The generated TypeScript client sends camelCase keys and raw byte arrays
-# (tracked upstream in tx3c's ts-client template); the request check must catch it.
-if bash "${FIXTURE}" --lang typescript --operation place_order --out "${PWD}/ts-order.json" --workdir "${PWD}/ts-order" >ts-order.log 2>&1; then
-  warn "XPASS: typescript place_order now passes — drop this expected failure"
-else
-  record_is ts-order.json fail "argument 'datum_tag' was sent as"
-fi
+# The generated TypeScript client keeps multi-word parameter names as their
+# schema keys (tx3c 0.25.1); the request check confirms what it sends.
+run_cmd "typescript place_order — bytes and multi-word names" \
+  bash "${FIXTURE}" --lang typescript --operation place_order --out "${PWD}/ts-order.json" --workdir "${PWD}/ts-order"
+record_is ts-order.json pass
 
 # 3. Request check: a recording for another operation or other arguments fails.
 cp "${JOURNEY_HOME}/fixture/trix.toml" "${JOURNEY_HOME}/fixture/main.tx3" .
