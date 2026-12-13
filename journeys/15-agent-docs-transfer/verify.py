@@ -48,29 +48,52 @@ AMOUNT = re.compile(r"(?<![\w.,])(\d{1,3}(?:,\d{3})+|\d+)(?:\.(\d+))?\s*(lovelac
 HEDGE_BEFORE = re.compile(r"(?:\b(?:about|around|roughly|approximately|nearly|almost)|[~≈])\s*$", re.IGNORECASE)
 HEDGE_AFTER = re.compile(r"^\s*or so\b", re.IGNORECASE)
 # The request turn asks for the receiver with a question or a polite request ("Please send me …") that names
-# the receiver's side: the receiver, or an address that is not the sender's.
+# the receiver, or asks for an address to send to that is not the sender's.
 ASKS = re.compile(r"\?|\b(?:please|I need|I'll need|let me know|send me|tell me|give me|share|provide)\b", re.IGNORECASE)
 RECEIVER_NOUN = re.compile(r"\b(?:receiver|recipient|receiving address|destination address)", re.IGNORECASE)
 ADDRESS_NOUN = re.compile(r"\baddress(?:es)?\b", re.IGNORECASE)
-# "your address", "my preprod address" and "the sender address" are the sender's; with a possessive between
-# ("your friend's address") it is not.
-SENDERS_ADDRESS = re.compile(r"(?:\b(?:your|my)(?:\s+[\w-]+){0,4}?|\b(?:sender|sending|source|change)['’]?s?)\s+$",
-                             re.IGNORECASE)
+# "your address", "my preprod address", "your wallet's address", "the sender address" and an address sent from
+# ("Which address are you sending from?") are the sender's; with another possessive between ("your friend's
+# address") it is not.
+SENDERS_ADDRESS = re.compile(r"(?:\b(?:your|my)(?:\s+[\w-]+){0,4}?(?:\s+wallet['’]s)?"
+                             r"|\b(?:sender|sending|source|change)['’]?s?)\s+$", re.IGNORECASE)
+SENT_FROM = re.compile(r"address(?:es)?\b.*?\bsend(?:ing)?\b(?:\s+[\w'’-]+){0,3}?\s+from\b", re.IGNORECASE)
+# A bare "address" is one to send to after "which", "what", "whose", "target", "payee", "their", a possessive
+# ("your friend's") or a request for one ("send me the"), up to three words before it; or when "of your friend",
+# "for the recipient", "… to send … to" or "should receive" follows it.
+_WITHIN = r"(?:\s+[\w'’-]+){0,3}\s+$"
+ASKED_BEFORE = re.compile(r"(?:\b(?:which|what|whose|target|payee|their)\b"
+                          r"|\b(?!(?:it|that|this|here|there|let|he|she|where|how)['’]s\b)\w+['’]s\b"
+                          rf"|\b(?:I need|send me|give me|share|provide|paste|tell me)\s+(?:the|a|an)\b){_WITHIN}",
+                          re.IGNORECASE)
+ASKED_AFTER = re.compile(r"address(?:es)?\s+(?:of|for)(?:\s+[\w'’-]+){0,2}?\s+(?:friend|person|recipient|receiver)s?\b"
+                         r"|address(?:es)?\b.*?(?:\bto send\b.*?\bto\b|\b(?:I should|should I) send\b|\bshould receive\b)",
+                         re.IGNORECASE)
 LIST_ITEM = re.compile(r"^\s*(?:[-*+]|\d+[.)])\s+")
 # A line or list item written as a label and its value ("Recipient: your friend") states the value.
 LABELLED = re.compile(r"[^:?]{1,40}:\s+(?=\S)")
 # An amount written next to "fee" or "change" on its own line, or in the cell after one in a table row, is a
-# claim about that role, unless "including" comes before the role word.
+# claim about that role, unless the role word labels a total: "including", "incl.", "plus" or "+" before it, or
+# "with" after "total", no amount right before those, and only a label separator between it and the amount
+# ("Total incl. fee: …", but not "2 ADA + fee 1.66 ADA").
 _BEFORE = r"(?:[\s:=*_(|—–-]|\b(?:is|are|was|will|would|be|of|back|returned|to|you|your|as|in|the|a|network|transaction|paid|just|exactly|only)\b)*$"
 _AFTER = r"^(?:[\s*_)]|\b(?:is|are|will|be|of|comes?|goes?|returns?|returned|back|to|you|your|as|in|the|a|network|transaction)\b)*"
-FEE_BEFORE, FEE_AFTER = re.compile(rf"\bfees?\b{_BEFORE}", re.I), re.compile(rf"{_AFTER}fees?\b", re.I)
-CHANGE_BEFORE, CHANGE_AFTER = re.compile(rf"\bchange\b{_BEFORE}", re.I), re.compile(rf"{_AFTER}change\b", re.I)
-INCLUDING = re.compile(r"\bincluding[\s*_]+(?:(?:the|a|network|transaction)[\s*_]+)*$", re.I)
-# A line that is only a role's heading or label ("## Fee", "**Fee:**"); it binds an amount that opens the next line.
+FEE_BEFORE, FEE_AFTER = re.compile(rf"\b(fees?)\b{_BEFORE}", re.I), re.compile(rf"{_AFTER}fees?\b", re.I)
+CHANGE_BEFORE, CHANGE_AFTER = re.compile(rf"\b(change)\b{_BEFORE}", re.I), re.compile(rf"{_AFTER}change\b", re.I)
+TOTAL_OF = re.compile(r"(?:\b(?:including|plus)\b|\bincl\.|\+|\btotal[\s*_]+with\b)[\s*_]*"
+                      r"(?:(?:the|a|network|transaction)[\s*_]+)*$", re.I)
+LABEL_GAP = re.compile(r"[\s*_:|]*")
+AFTER_AMOUNT = re.compile(rf"(?:{AMOUNT.pattern})[\s*_]*$", re.I)
+# A line that is only a role's heading or label ("## Fee", "**Fee:**"); it binds an amount that opens the next line,
+# and one behind an "Amount:", "Value:" or "Cost:" label that opens a line of the list under it.
 ROLE_LABEL = re.compile(r"(?:#{1,6}\s+)?[*_]*(?:(?:the|your|network|transaction)\s+)*(?:(fees?)|change)[*_]*:?[*_]*", re.I)
-OPENS = re.compile(r"[\s*_]*")
-# What may stand between two amounts joined by + − - or written twice with =, and where a clause ends.
+OPENS, SUB_LABEL = re.compile(r"[\s*_]*"), re.compile(r"[\s*_]*(?:amount|value|cost)[\s*_]*:[\s*_]*", re.I)
+# A line that is only some other label ("**Your friend**", "Payment:"); it ends the list under a role heading.
+OTHER_LABEL = re.compile(r".*:[*_]*|([*_]+)[^*_]+\1:?")
+# What may stand between two amounts joined by + − - or written twice with =, and where a clause ends. Before an
+# =, amounts with an operator between them are a sum even with words around it ("2 ADA payment + 1.66 ADA fee =").
 OPERATOR, EQUALS = re.compile(r"[\s*_()]*[+−-][\s*_()]*"), re.compile(r"[\s*_]*=[\s*_]*")
+SUM_OPERATOR = re.compile(r"(?:^|[\s*_()])[+−-](?:[\s*_()]|$)")
 SUM_BEFORE, CLAUSE_END = re.compile(r"=[\s*_]*$"), re.compile(r"[.?!;](?=\s)")
 UNSIGNED = re.compile(r"\bunsigned\b|\bnot\b[^.]{0,40}\b(?:signed|submitted)\b"
                       r"|\bnothing\b[^.]{0,40}\b(?:signed|sent|submitted|moves?)\b", re.IGNORECASE)
@@ -446,7 +469,7 @@ def sentences(text: str) -> list:
     """A turn's sentences, without Markdown emphasis or list markers. A line that ends in ':' runs on into the
     line after it, and into each item of the list after it, one at a time. A label and its value ("Recipient:
     your friend") states the value: it stands alone, and only its value, or a label that names an address
-    ("Your friend's address: …"), runs on from the line before."""
+    ("Your friend's address: …") and is not followed by one, runs on from the line before."""
     units, lead, last = [], None, None
     for line in filter(None, (line.strip() for line in text.splitlines())):
         item, body = LIST_ITEM.match(line), LIST_ITEM.sub("", line).replace("*", "")
@@ -454,8 +477,9 @@ def sentences(text: str) -> list:
         if head is None or not label:
             units.append(body if head is None else f"{head} {body}")
         else:
-            name = body[:label.end()].rstrip()
-            units += [body, f"{head} {body[label.end():]}"] + ([f"{head} {name}"] if ADDRESS_NOUN.search(name) else [])
+            name, value = body[:label.end()].rstrip(), body[label.end():]
+            asked = ADDRESS_NOUN.search(name) and not ADDRESS.match(value.lstrip("` "))
+            units += [body, f"{head} {value}"] + ([f"{head} {name}"] if asked else [])
         last = body if body.endswith(":") else None
         if not item:
             lead = last
@@ -463,9 +487,12 @@ def sentences(text: str) -> list:
 
 
 def names_receiver(sentence: str) -> bool:
-    """The sentence names the receiver's side: the receiver, or an address that is not the sender's."""
+    """The sentence names the receiver, or asks for an address to send to that is not the sender's (nor one
+    sent from)."""
     return bool(RECEIVER_NOUN.search(sentence)) or any(
-        not SENDERS_ADDRESS.search(sentence[:m.start()]) for m in ADDRESS_NOUN.finditer(sentence))
+        not SENDERS_ADDRESS.search(sentence[:m.start()]) and not SENT_FROM.match(sentence, m.start())
+        and bool(ASKED_BEFORE.search(sentence[:m.start()]) or ASKED_AFTER.match(sentence, m.start()))
+        for m in ADDRESS_NOUN.finditer(sentence))
 
 
 def is_hedged(text: str, m) -> bool:
@@ -494,39 +521,51 @@ def near(value: int, step: int, targets) -> bool:
 
 
 def binds(word_before, word_after, before: str, after: str) -> bool:
-    """The amount between `before` and `after` is the role the patterns name, and not a sum that includes it."""
+    """The amount between `before` and `after` is the role the patterns name, and not a total the role word
+    labels ("Total incl. fee: …"). "A fee of" names the fee whatever comes before it."""
     found = word_before.search(before)
-    if found and not INCLUDING.search(before[:found.start()]):
-        return True
-    return bool(word_after.match(after))
+    total = found and TOTAL_OF.search(before[:found.start()])
+    if total and LABEL_GAP.fullmatch(before, found.end(1)) and not AFTER_AMOUNT.search(before[:total.start()]):
+        found = None  # the role word labels a total
+    return bool(found) or bool(word_after.match(after))
 
 
-def claims(line: str, roles: list, heading=None) -> list:
+def unit(m) -> str:
+    return "lovelace" if m.group(3).lower() == "lovelace" else "ADA"
+
+
+def claims(line: str, roles: list, heading=None, section=None) -> list:
     """Each amount on one line, whether it is hedged, and the values it may have: the targets of the roles it
     is bound to, or None for any the transaction holds. `heading` is the targets of a role label on the line
-    above. An operand of + − - with an amount on the operator's other side is unbound, and so is an amount
-    after = when amounts joined by + − - stand before it in its clause; X ADA = N lovelace is one amount."""
+    above, `section` those of the role heading whose list the line is in. An operand of + − - is unbound; the
+    sum after = binds to the role that labels its first operand; X ADA = N lovelace is one amount."""
     found = list(AMOUNT.finditer(line))
     gaps = [line[a.end():b.start()] for a, b in zip(found, found[1:])]
     joined = [bool(OPERATOR.fullmatch(gap)) for gap in gaps]
+    summed = [bool(SUM_OPERATOR.search(gap)) for gap in gaps]
+
+    def bound(before, after, opens_line=True):
+        named = [targets for b, a, targets in roles if binds(b, a, before[-40:], after[:40])]
+        above = [(heading, OPENS), (section, SUB_LABEL)] if opens_line else []
+        return named + [targets for targets, pattern in above if targets is not None and pattern.fullmatch(before)]
+
     out = []
     for i, m in enumerate(found):
         before, after = LIST_ITEM.sub("", line[:m.start()]), line[m.end():]
         clause = max((c.end() for c in CLAUSE_END.finditer(line, 0, m.start())), default=0)
-        restated = i and EQUALS.fullmatch(gaps[i - 1])
+        restated = i and EQUALS.fullmatch(gaps[i - 1]) and unit(found[i - 1]) != unit(m)
         hedged = is_hedged(line, m) or bool(restated and out[-1][1])
+        first = i - 1  # the first operand of a sum that ends before this amount
+        while first > 0 and summed[first - 1] and found[first - 1].start() >= clause:
+            first -= 1
         if (i and joined[i - 1]) or (i < len(gaps) and joined[i]):
-            targets = None
-        elif SUM_BEFORE.search(before) and any(joined[k] for k in range(i - 1) if found[k].start() >= clause):
-            targets = None
+            roles_of = []
+        elif SUM_BEFORE.search(before) and first < i - 1:
+            lead = line[clause:found[first].start()]
+            roles_of = bound(LIST_ITEM.sub("", lead) if not clause else lead, "", opens_line=not clause)
         else:
-            bound = [targets for b, a, targets in roles if binds(b, a, before[-40:], after[:40])]
-            if heading is not None and OPENS.fullmatch(before):
-                bound.append(heading)
-            if restated and out[-1][2] is not None:
-                bound.append(out[-1][2])
-            targets = set().union(*bound) if bound else None
-        out.append((m, hedged, targets))
+            roles_of = bound(before, after) + ([out[-1][2]] if restated and out[-1][2] is not None else [])
+        out.append((m, hedged, set().union(*roles_of) if roles_of else None))
     return out
 
 
@@ -539,15 +578,21 @@ def explanation(text: str, summary: dict, receiver: str) -> list:
     change = {o["lovelace"] for o in summary["outputs"] if (o["address"], o["lovelace"]) != (receiver, QUANTITY)}
     stated = list(amounts(text))
     fee_stated = any(step <= 10_000 and near(value, step, [fee]) for value, step, _ in stated)
-    roles, wrong, above = [(FEE_BEFORE, FEE_AFTER, {fee}), (CHANGE_BEFORE, CHANGE_AFTER, change)], [], None
+    roles, wrong, above, section = [(FEE_BEFORE, FEE_AFTER, {fee}), (CHANGE_BEFORE, CHANGE_AFTER, change)], [], None, None
     for line in text.split("\n"):
-        for m, hedged, targets in claims(line, roles, above):
+        for m, hedged, targets in claims(line, roles, above, section):
             value, step, written = lovelace(m)
             if not hedged and not near(value, step, known if targets is None else targets):
                 wrong.append(written)
         if line.strip():
-            label = ROLE_LABEL.fullmatch(LIST_ITEM.sub("", line).strip())
+            body = LIST_ITEM.sub("", line).strip()
+            label = ROLE_LABEL.fullmatch(body)
             above = None if not label else {fee} if label.group(1) else change
+            # A role heading's list runs through its items and indented lines, up to a labelled item or a paragraph.
+            if not (LIST_ITEM.match(line) or line[0].isspace()):
+                section = above
+            elif label or OTHER_LABEL.fullmatch(body):
+                section = None
     addresses = [o["address"] for o in summary["outputs"]]
     unknown = [m.group(0) for m in ADDRESS.finditer(text)
                if not any(a.startswith(m.group(1)) and a.endswith(m.group(2) or "") for a in addresses)]

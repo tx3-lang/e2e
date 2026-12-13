@@ -53,22 +53,32 @@ decoded transaction.
    fee and outputs match Fluent's summary. The explanation must name preprod, the amount and the
    fee, say that nothing is signed, and state no exact amount or address that the transaction does
    not hold. An amount must match to the precision it is written to (half a step either way). An
-   amount written next to "fee" on its own line, in the cell after "fee" in a table row, or
-   opening the line after a bare "Fee" heading or label (`## Fee`, `**Fee:**`), must be the fee;
-   one called change the same ways must be an output other than the payment. "Including the fee"
-   is a sum, not the fee. An operand of `+`, `−` or `-` with an amount on the operator's other
-   side, or an amount after `=` when amounts joined by those operators come before it in its
-   clause, may be any amount the transaction holds; `X ADA = N lovelace` is one amount written
-   twice and keeps its role. An amount hedged as approximate ("about 0.17 ADA", "1.49 ADA or so")
-   is a comparison, such as a warning that the fee is high, and is not held to the transaction.
+   amount written next to "fee" on its own line, in the cell after "fee" in a table row,
+   opening the line after a bare "Fee" heading or label (`## Fee`, `**Fee:**`), or behind an
+   `Amount:`, `Value:` or `Cost:` label in the list under such a heading, must be the fee; one
+   called change the same ways must be an output other than the payment. The list under a heading
+   ends at a labelled item, a paragraph or another heading. A role word labels a total, not the
+   fee, after "including", "incl.", "plus" or "+" (or "with" after "total") with no amount right
+   before those, and with only a label separator before the amount ("Total incl. fee: …"); "a fee
+   of" is always the fee. An operand of `+`, `−` or `-` with an amount on the operator's other
+   side may be any amount the transaction holds. An amount after `=` with amounts joined by those
+   operators before it in its clause, words allowed around them, is their sum: it takes the role
+   that labels the first operand, or, at the start of a line, the heading's; otherwise any amount
+   the transaction holds. `X ADA = N lovelace` is one amount written twice and keeps its role;
+   an amount after `=` in the same unit does not. An amount hedged as approximate ("about 0.17
+   ADA", "1.49 ADA or so") is a comparison, such as a warning that the fee is high, and is not
+   held to the transaction.
 
    The agent asks for the receiver with a question or a request such as "Please send me …", in
-   a sentence that names the receiver's side: the receiver, recipient, receiving or destination
-   address, or any address that is not the sender's. "Your address", "my preprod address" and
-   "the sender address" are the sender's; "your friend's address" is not. A line that ends in a
+   a sentence that names the receiver, recipient, receiving or destination address, or that asks
+   for an address to send to: "which", "what", "whose", "target", "payee", "their", a possessive
+   ("your friend's") or a request ("send me the", "I need a") up to three words before it, or
+   "of your friend", "for the recipient", "… to send … to" or "should receive" after it.
+   "Your address", "my preprod address", "your wallet's address", "the sender address" and an
+   address sent from are the sender's; "your friend's address" is not. A line that ends in a
    colon reads together with the line after it, or with each item of the list after it ("I need:"
    and a list). A label and its value ("Recipient: your friend") states the value: only the
-   value, or a label that names an address, reads with the line before.
+   value, or a label that names an address and is not followed by one, reads with the line before.
 
 The guide documents `open-tx3/transfer:0.1.1`, whose Transfer takes `sender`, `receiver` and
 `quantity`, so the input the request leaves out is the receiver.

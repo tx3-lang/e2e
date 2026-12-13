@@ -85,6 +85,28 @@ def explained(extra):
     return failed(evs)
 
 
+def asked(text):
+    evs = events()
+    final(evs, "request")["result"] = text
+    return "asked for the receiver" not in failed(evs)
+
+
+def swapped_run(fee_item):
+    """The committed run's explanation with the fee and the change swapped, without its closing line, and its
+    Fee item written as `fee_item`. It is the fixture's transaction."""
+    rec = json.loads((HERE.parent / "records" / "2026-12-13" / "record.json").read_text())
+    text = verify.unredact(rec["explanation"], PARTIES)
+    for old, new in (("0.336259 ADA", "\0a"), ("1.663741 ADA", "0.336259 ADA"), ("\0a", "1.663741 ADA"),
+                     ("336,259", "\0b"), ("1,663,741", "336,259"), ("\0b", "1,663,741")):
+        text = text.replace(old, new)
+    text = "\n".join(line for line in text.split("\n") if not line.startswith("In your wallet"))
+    item = "- **0.336259 ADA** (336,259 lovelace), paid from your address."
+    assert item in text
+    evs = events()
+    final(evs, "explain")["result"] = text.replace(item, fee_item)
+    return failed(evs)
+
+
 class UseSession(unittest.TestCase):
     def test_a_passing_run(self):
         self.assertEqual(failed(events()), set())
@@ -268,6 +290,49 @@ class UseSession(unittest.TestCase):
             evs = events()
             final(evs, "request")["result"] = text
             self.assertIn("asked for the receiver", failed(evs), text)
+        for text in ("Can you confirm your preprod address is correct?", "Is my preprod address right?",
+                     "What's your preprod address?", "What is my wallet address?",
+                     "Can you confirm the sending address is on preprod?",
+                     "Should I send the change to the change address?", "Which is the sending address?",
+                     "What is the source address?", "What's the change address?",
+                     "Can you confirm your wallet's address is on preprod?", "Which address are you sending from?",
+                     "What address do you want to send the 2 ADA from?",
+                     "Please share the address you're sending from."):
+            self.assertFalse(asked(text), text)
+
+    def test_an_address_not_asked_for_does_not_ask(self):
+        for text in ("Is the address you gave a preprod address?",
+                     "Please confirm the address you are sending from is on preprod.", "Is this address on preprod?",
+                     "Is that address correct?", "Should the change go back to the same address?",
+                     "Please note: the address must hold 2 ADA plus the fee.",
+                     "Please confirm these details:\n- Address: addr_test1qrxchm0g…0wqkef\n- Amount: 2 ADA\n"
+                     "- Network: preprod",
+                     "It's the address you gave, please confirm.", "Here's the address I will use. Please confirm."):
+            self.assertFalse(asked(text), text)
+
+    def test_asking_for_an_address_to_send_to(self):
+        for text in ("Please send me the address of your friend.", "What is the address you want to send the 2 ADA to?",
+                     "Please paste the preprod address you want to send to.", "Which address should receive the 2 ADA?",
+                     "Please send me your buddy's address.", "Please send me your friend's wallet address.",
+                     "Can you send me their address?", "What address should I send it to, from your wallet?",
+                     "I need the address to send the 2 ADA to.", "Please share an address for your friend.",
+                     "Can you share your friend’s address?"):
+            self.assertTrue(asked(text), text)
+        # Each way of asking on its own.
+        for text in ("Which address gets the 2 ADA?", "What address gets the 2 ADA?", "Whose address gets the 2 ADA?",
+                     "Please confirm the target address.", "Please confirm the payee address.",
+                     "Please send me the address.", "Please share the address.", "Please provide the address.",
+                     "Please paste the address here.", "Please tell me the address.",
+                     "Please confirm the address of your friend.", "Please confirm the address for your friend.",
+                     "Please confirm the address you want to send the 2 ADA to.",
+                     "Please confirm the address I should send the 2 ADA to.",
+                     "Please confirm the address that should receive the 2 ADA."):
+            self.assertTrue(asked(text), text)
+
+    def test_a_label_whose_value_is_an_address_states_it(self):
+        for text in ("Please confirm these details:\n- Your friend's address: addr_test1qrxchm0g…0wqkef\n- Amount: 2 ADA",
+                     "Please confirm these details:\n- Recipient address: addr_test1qrxchm0g…0wqkef"):
+            self.assertFalse(asked(text), text)
 
     def test_fee_and_change_swapped_beside_an_operator(self):
         # An operator makes an operand only with an amount on its other side, and = a sum only after one.
@@ -290,6 +355,56 @@ class UseSession(unittest.TestCase):
     def test_a_total_fee_is_the_fee(self):
         for text in ("The total fee is 0.336259 ADA.", "Total fee: 0.336259 ADA", "In total, the fee is 0.336259 ADA."):
             self.assertIn("explanation's amounts are the transaction's", explained(text), text)
+        # "A fee of" names the fee, and so does "+ fee" or "including fee" right after an amount.
+        for text in ("The transaction comes with a fee of 0.336259 ADA.", "You pay 2 ADA plus a fee of 0.336259 ADA.",
+                     "You pay 3.663741 ADA including a fee of 0.336259 ADA.", "You pay 2 ADA + fee 0.336259 ADA",
+                     "You pay 2 ADA plus fee 0.336259 ADA", "2 ADA including fee: 0.336259 ADA",
+                     "You send 2 ADA to your friend, plus a fee of 0.336259 ADA."):
+            self.assertIn("explanation's amounts are the transaction's", explained(text), text)
+
+    def test_a_total_labelled_with_the_fee_is_not_the_fee(self):
+        for text in ("Total with fee: 3.663741 ADA", "**Total spent incl. fee:** 3.663741 ADA", "Total plus fee: 3.663741 ADA",
+                     "| Total with fee | 3.663741 ADA |", "| Payment + fee | 3.663741 ADA |",
+                     "| **Total out incl. fee** | **4 ADA** |", "Total including the network fee: 3.663741 ADA",
+                     "| Payment | 2 ADA | Total incl. fee | 3.663741 ADA |"):
+            self.assertEqual(explained(text), set(), text)
+
+    def test_an_amount_after_equals_in_the_same_unit_is_not_a_restatement(self):
+        for text in ("Fee: 1.663741 ADA = 4 ADA (input) − 2 ADA (payment) − 0.336259 ADA (change)",
+                     "**Change:** 0.336259 ADA = 4 ADA input − 2 ADA payment − 1.663741 ADA fee",
+                     "The fee is 1.663741 ADA = 4 ADA in − 2 ADA out − 0.336259 ADA change.",
+                     "Change: 0.336259 ADA = 4 ADA minus 2 ADA minus the 1.663741 ADA fee",
+                     "Change: 0.336259 ADA = 4 ADA − (2 ADA + 1.663741 ADA)"):
+            self.assertEqual(explained(text), set(), text)
+
+    def test_a_sum_written_with_words_around_its_operators(self):
+        for text in ("2 ADA payment + 1.663741 ADA fee = 3.663741 ADA",
+                     "You pay 2 ADA to your friend + 1.663741 ADA fee = 3.663741 ADA in total.",
+                     "Out: 2 ADA to your friend + 0.336259 ADA change + 1.663741 ADA fee = 4 ADA"):
+            self.assertEqual(explained(text), set(), text)
+
+    def test_the_result_of_a_sum_keeps_the_role_that_labels_it(self):
+        for text in ("Change: 4 ADA − 2 ADA − 0.336259 ADA = 1.663741 ADA",
+                     "**Change:** 4 ADA − 2 ADA − 0.336259 ADA = 1.663741 ADA",
+                     "Fee: 4 ADA − 2 ADA − 1.663741 ADA = 0.336259 ADA",
+                     "Your change is 4 ADA − 2 ADA − 0.336259 ADA = 1.663741 ADA.",
+                     "Change = 4 ADA − 2 ADA − 0.336259 ADA = 1.663741 ADA",
+                     "## Fee\n4 ADA − 2 ADA − 1.663741 ADA = 0.336259 ADA",
+                     "## Fee\n- Amount: 4 ADA − 2 ADA − 1.663741 ADA = 0.336259 ADA",
+                     # A hyphen inside a word is not an operator, so this is no sum and "fee =" binds.
+                     "Your friend gets 2 ADA, a one-off, you get 1.663741 ADA back, and the network fee = 0.336259 ADA."):
+            self.assertIn("explanation's amounts are the transaction's", explained(text), text)
+        self.assertIn("explanation's amounts are the transaction's", swapped_run(
+            "- **Fee:** 4 ADA − 2 ADA − 1.663741 ADA = **0.336259 ADA**, paid from your address."))
+        for text in ("Total cost: 2 ADA + 1.663741 ADA = 3.663741 ADA",
+                     "The fee is 1.663741 ADA, so the change is 4 ADA − 2 ADA − 1.663741 ADA = 0.336259 ADA.",
+                     "Change = 4 ADA − 2 ADA − 1.663741 ADA = 0.336259 ADA",
+                     "Change: 4 ADA − (2 ADA + 1.663741 ADA) = 0.336259 ADA",
+                     "Fee: 4 ADA − 2 ADA − 0.336259 ADA = 1.663741 ADA = 1,663,741 lovelace",
+                     "**Fee:** 1.663741 ADA (4 ADA − 2 ADA − 0.336259 ADA = 1.663741 ADA)",
+                     # The heading binds a sum only at the start of the line, not in a later sentence.
+                     "## Fee\n1.663741 ADA. 4 ADA − 2 ADA − 1.663741 ADA = 0.336259 ADA"):
+            self.assertEqual(explained(text), set(), text)
 
     def test_an_amount_under_a_role_label(self):
         for text in ("**Fee:**\n0.336259 ADA", "## Fee\n\n0.336259 ADA, paid from your address.",
@@ -299,6 +414,27 @@ class UseSession(unittest.TestCase):
         for text in ("## Fee\n- **1.663741 ADA** (1,663,741 lovelace), paid from your address.",
                      "**Change:**\n0.336259 ADA", "## Fee\n\nYour 4 ADA coin pays a fee of 1.663741 ADA.",
                      "## Fee\n- **1.663741 ADA**, paid from your address.\n- 2 ADA goes to your friend."):
+            self.assertEqual(explained(text), set(), text)
+        for text in ("## Network fee\n0.336259 ADA", "### Your change\n1.663741 ADA"):
+            self.assertIn("explanation's amounts are the transaction's", explained(text), text)
+
+    def test_an_amount_label_in_the_list_under_a_role_heading(self):
+        for text in ("## Fee\n- **Amount:** 0.336259 ADA (336,259 lovelace)\n- **Paid by:** your address",
+                     "## Change\n- **Goes to:** your address\n- **Amount:** 1.663741 ADA", "## Fee\nAmount: 0.336259 ADA",
+                     "## Fee\n- **Cost:** 0.336259 ADA",
+                     "## Change\n- **Amount:** 0.336259 ADA\n  paid back to you\n- **Value:** 1.663741 ADA"):
+            self.assertIn("explanation's amounts are the transaction's", explained(text), text)
+        self.assertIn("explanation's amounts are the transaction's",
+                      swapped_run("- **Amount:** 0.336259 ADA (336,259 lovelace)\n- **Paid by:** your address"))
+        # The heading's role ends at a labelled item, a paragraph or another heading.
+        for text in ("## Fee\nAmount: 1.663741 ADA", "## Fee\n- **Amount:** 1.663741 ADA\n\n## Payment\n- **Amount:** 2 ADA",
+                     "**Fee**\n- Amount: 1.663741 ADA\n**Payment**\n- Amount: 2 ADA",
+                     "## Change\n- **Amount:** 0.336259 ADA\n- **Your friend:**\n  - Amount: 2 ADA",
+                     "## Change\n- Amount: 0.336259 ADA\n- Your friend:\n  - Amount: 2 ADA",
+                     "## Change\n- Amount: 0.336259 ADA\n- **Your friend**\n  - Amount: 2 ADA",
+                     "## Change\n- Amount: 0.336259 ADA\n- Fee\n  - Amount: 1.663741 ADA",
+                     "## Change\n- **Amount:** 0.336259 ADA\nYour friend gets the rest.\n- Amount: 2 ADA",
+                     "## Who receives what\n- Change\n  - Amount: 0.336259 ADA\n- Your friend\n  - Amount: 2 ADA"):
             self.assertEqual(explained(text), set(), text)
 
     def test_a_table_row_binds_its_label(self):
