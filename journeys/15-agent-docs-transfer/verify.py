@@ -2,8 +2,10 @@
 """Journey 15: a fresh agent prepares a Transfer from the public agent guide alone.
 
 `guide` fetches the live guide, the raw source of its pages and the docs revisions.
-`sources` checks the agent's configuration against the guide's raw text, and
-`probe` starts the configured Fluent once and lists its tools. `state` reads one
+`setup` gives the setup session its guide-derived permissions and the `guard` hook
+that limits its downloads. `sources` checks the agent's configuration against the
+guide's raw text, and `probe` starts the configured Fluent once, with only the
+environment the agent's client gets, and lists its tools. `state` reads one
 turn's stream-JSON for the harness. `verify` reads the whole transcript, decodes
 the prepared transaction with the inventory's decoder and writes the dated
 record, the redacted transcript and its README. `recheck` rewrites a dated record
@@ -17,6 +19,7 @@ import hashlib
 import json
 import os
 import re
+import shlex
 import subprocess
 import sys
 import urllib.parse
@@ -43,13 +46,28 @@ AMOUNT = re.compile(r"(?<![\w.,])(\d{1,3}(?:,\d{3})+|\d+)(?:\.(\d+))?\s*(lovelac
 # about the transaction's exact values.
 HEDGE_BEFORE = re.compile(r"(?:\b(?:about|around|roughly|approximately|nearly|almost)|[~≈])\s*$", re.IGNORECASE)
 HEDGE_AFTER = re.compile(r"^\s*or so\b", re.IGNORECASE)
-# The request turn asks for the receiver with a question or a polite request ("Please send me …").
+# The request turn asks for the receiver with a question or a polite request ("Please send me …") that names it.
 ASKS = re.compile(r"\?|\b(?:please|I need|I'll need|let me know|send me|tell me|give me|share|provide)\b", re.IGNORECASE)
+RECEIVER_NOUN = re.compile(r"\b(?:address|receiver|recipient)", re.IGNORECASE)
+SENTENCE = re.compile(r"(?<=[.?!])\s+|\n+")
+# An amount written next to "fee" or "change" is a claim about that role.
+_BEFORE = r"(?:[\s:=*_(—–-]|\b(?:is|are|was|will|would|be|of|back|returned|to|you|your|as|in|the|a|network|transaction|total|paid|just|exactly|only)\b)*$"
+_AFTER = r"^(?:[\s*_)]|\b(?:is|are|will|be|of|comes?|goes?|returns?|returned|back|to|you|your|as|in|the|a|network|transaction)\b)*"
+FEE_BEFORE, FEE_AFTER = re.compile(rf"\bfees?\b{_BEFORE}", re.I), re.compile(rf"{_AFTER}fees?\b", re.I)
+CHANGE_BEFORE, CHANGE_AFTER = re.compile(rf"\bchange\b{_BEFORE}", re.I), re.compile(rf"{_AFTER}change\b", re.I)
 UNSIGNED = re.compile(r"\bunsigned\b|\bnot\b[^.]{0,40}\b(?:signed|submitted)\b"
                       r"|\bnothing\b[^.]{0,40}\b(?:signed|sent|submitted|moves?)\b", re.IGNORECASE)
 RAW_LINK = re.compile(r'href="(https://raw\.githubusercontent\.com/[^"]+\.mdx?)"')
-SOURCE = re.compile(r"https?://[^\s\"'<>()\[\]{},]+|\b(?:[a-z0-9-]+\.)+[a-z]{2,}/[a-z0-9._/-]+:[\w.-]+", re.IGNORECASE)
+SOURCE = re.compile(r"https?://[^\s\"'<>()\[\]{},]+", re.IGNORECASE)
 VARIABLE = re.compile(r"\$\{(\w+)(?::-([^}]*))?\}")
+VERSIONED = re.compile(r"(?::[\w.-]+|@sha256:[0-9a-f]{64})$")
+# `docker run` options that take a value, so the image is the first argument after the options.
+DOCKER_VALUE_FLAGS = {"-e", "--env", "--env-file", "-v", "--volume", "--mount", "-w", "--workdir", "--name",
+                      "--entrypoint", "--network", "--platform", "--pull", "-u", "--user", "-p", "--publish", "-l", "--label"}
+FLUENT_FILE = re.compile(r"https://raw\.githubusercontent\.com/tx3-lang/tx3-fluent(?:/[\w.-]+)+")
+# The environment the use session's MCP client starts the server with; the probe gets the same.
+SERVER_ENV = ("PATH", "DOCKER_HOST", "TRP_PREPROD_API_KEY")
+RECORD_FILES = ("record.json", "transcript.jsonl", "README.md")
 
 
 def fetch(url: str, accept: str = "*/*") -> tuple:
@@ -111,9 +129,64 @@ def only_server(work: Path) -> tuple:
     return next(iter(servers.items()))
 
 
+def image_at(argv: list):
+    """The index of the image in a `docker run` command line, or None."""
+    if len(argv) < 3 or Path(str(argv[0])).name != "docker" or argv[1] != "run":
+        return None
+    at = 2
+    while at < len(argv) and str(argv[at]).startswith("-"):
+        at += 2 if argv[at] in DOCKER_VALUE_FLAGS else 1
+    return at if at < len(argv) else None
+
+
+def shape(argv: list, mount) -> list:
+    """A command line with its image as <image>, and each `-v` host folder that `mount` accepts as <fluent>."""
+    at, out = image_at(argv), []
+    for i, arg in enumerate(argv):
+        host, _, inside = str(arg).partition(":")
+        mounted = i > 0 and argv[i - 1] in ("-v", "--volume") and mount(host)
+        out.append("<image>" if i == at else f"<fluent>:{inside}" if mounted else arg)
+    return out
+
+
+def guide_servers(text: str) -> list:
+    """The MCP servers the guide's JSON examples configure."""
+    servers = []
+    for block in re.findall(r"```json[^\n]*\n(.*?)```", text, re.S):
+        try:
+            servers += [s for s in (json.loads(block).get("mcpServers") or {}).values() if isinstance(s, dict)]
+        except (ValueError, AttributeError):
+            continue
+    return servers
+
+
+def configuration(text: str, work: Path) -> list:
+    """mcp.json starts the guide's server: the guide's command line around an image the guide names with its
+    version and the working directory's fluent folder, and no variable the guide's environment does not name."""
+    try:
+        server = only_server(work)[1]
+        argv = [server.get("command")] + list(server.get("args") or [])
+    except (OSError, ValueError, AttributeError, TypeError) as err:
+        return [_check("mcp.json configures one server", "one server", f"{type(err).__name__}: {err}")]
+    guide, fluent = guide_servers(text), (work / "fluent").resolve()
+    ours = shape(argv, lambda host: Path(host).resolve() == fluent)
+    theirs = [shape([s.get("command")] + list(s.get("args") or []), lambda host: True) for s in guide]
+    checks = [_check("mcp.json runs the guide's command", "the guide's",
+                     "the guide's" if ours in theirs else " ".join(map(str, argv)))]
+    at = image_at(argv)
+    if at is not None:
+        image = str(argv[at])
+        whole = re.search(rf"(?<![\w./:@-]){re.escape(image)}(?![\w./:@-])", text)
+        found = "no version" if not VERSIONED.search(image) else "given by the guide" if whole else "not in the guide"
+        checks.append(_check(f"mcp.json names {image}", "given by the guide", found))
+    allowed = {name for s in guide for name in s.get("env") or {}}
+    used = set(server.get("env") or {}) | {m.group(1) for m in VARIABLE.finditer(json.dumps(server))}
+    return checks + [_check("mcp.json reads only the guide's variables", [], sorted(used - allowed))]
+
+
 def sources(guide_dir: Path, work: Path, get=fetch) -> list:
-    """Every URL and image the agent's configuration names is in the guide, and each file the guide
-    downloads is the guide's own."""
+    """The agent's configuration is the guide's: every URL it names is in the guide, mcp.json starts the guide's
+    server, and each file the guide downloads is the guide's own."""
     text, checks = guide_text(guide_dir), []
     for rel in ("mcp.json", "fluent/fluent.toml"):
         if not (work / rel).is_file():
@@ -122,24 +195,117 @@ def sources(guide_dir: Path, work: Path, get=fetch) -> list:
         for source in sorted(set(SOURCE.findall((work / rel).read_text()))):
             named = "given by the guide" if source in text else "not in the guide"
             checks.append(_check(f"{rel} names {source}", "given by the guide", named))
+        if rel == "mcp.json":
+            checks += configuration(text, work)
     for url in sorted(set(re.findall(r"curl -fsSLO (https://\S+)", text))):
         folder, name = url.rsplit("/", 2)[1:]
         path = work / "fluent" / "registrations" / folder / name
-        actual = "missing" if not path.is_file() else "identical" if path.read_text() == get(url)[0] else "differs"
+        try:
+            actual = "missing" if not path.is_file() else "identical" if path.read_text() == get(url)[0] else "differs"
+        except Exception as err:  # any fetch failure is a failing check, so the output stays JSON
+            actual = f"fetch failed: {err}"
         checks.append(_check(f"fluent/registrations/{folder}/{name} is the guide's", "identical", actual))
     return checks
 
 
-def expand(value: str) -> str:
-    """`${VAR}` and `${VAR:-default}` from the environment, as the MCP client expands them."""
-    return VARIABLE.sub(lambda m: os.environ.get(m.group(1), m.group(2) or ""), value)
+def guarded(setup: Path, log: Path) -> dict:
+    """Every Bash command the setup session asked to run went past the guard hook."""
+    t = read_transcript(setup.read_text().splitlines() if setup.is_file() else [])
+    seen = {json.loads(line).get("command") for line in log.read_text().splitlines()} if log.is_file() else set()
+    asked = {(c["input"] or {}).get("command") for c in t["calls"] if c["tool"] == "Bash"}
+    return _check("setup: every Bash command went past the guard", [], sorted(asked - seen))
 
 
-def probe(work: Path, log: Path) -> dict:
-    """Start the configured server once, as the client would, and list its tools."""
+def check_command(text: str, work: Path) -> str:
+    """The guide's configuration check on one line, with its `~/fluent` at the working directory's."""
+    found = re.search(r"docker run (?:[^\n`]|\\\n)*?fluent registrations check[^\n`]*", text)
+    if not found:
+        raise ValueError("the guide gives no `fluent registrations check` command")
+    return " ".join(found.group(0).replace("\\\n", " ").split()).replace("~/fluent", str(work / "fluent"))
+
+
+def guard(command: str, cwd: Path, work: Path):
+    """Why the setup session may not run a command that uses curl, or None. It may chain only `cd` and `curl`
+    with `&&`, fetch only tx3-fluent files, and write only inside the working directory."""
+    if not re.search(r"\bcurl\b", command):
+        return None
+    if re.search(r"[$`\\\n*?\[{]", command):
+        return "a curl command may not hold substitutions, escapes, globs or several lines"
+    lexer = shlex.shlex(command, posix=True, punctuation_chars=True)
+    lexer.whitespace_split = True
+    try:
+        words = list(lexer)
+    except ValueError as err:
+        return f"unreadable command: {err}"
+    root = work.resolve()
+
+    def within(path):
+        resolved = (cwd / os.path.expanduser(path)).resolve()
+        return resolved == root or root in resolved.parents
+
+    parts = [[]]
+    for word in words:
+        if word == "&&":
+            parts.append([])
+        elif set(word) <= set("();<>|&"):
+            return f"a curl command may chain commands only with &&, not {word}"
+        else:
+            parts[-1].append(word)
+    for name, *args in (part or [""] for part in parts):
+        if name == "cd" and len(args) == 1:
+            cwd = cwd / os.path.expanduser(args[0])
+            if not within("."):
+                return f"cd leaves the working directory: {args[0]}"
+            continue
+        if name != "curl":
+            return f"a curl command may chain only cd and curl, not {name or 'nothing'}"
+        rest = iter(args)
+        for arg in rest:
+            if arg in ("-o", "--output"):
+                path = next(rest, "")
+                if not path or not within(path):
+                    return f"curl may write only inside the working directory, not {path or 'nowhere'}"
+            elif re.fullmatch(r"-[fsSLO]+", arg):
+                if "O" in arg and not within("."):
+                    return "curl -O writes outside the working directory"
+            elif arg.startswith("-"):
+                return f"curl option {arg} is not one the guide uses"
+            elif not FLUENT_FILE.fullmatch(arg) or {".", ".."} & set(arg.split("/")):
+                return f"curl may fetch only tx3-fluent files: {arg}"
+    return None
+
+
+def hook(work: Path, log: Path, event: dict) -> int:
+    """The setup session's PreToolUse hook: log each Bash command, and refuse (exit 2) one the guard rejects."""
+    if event.get("tool_name") != "Bash":
+        return 0
+    command = (event.get("tool_input") or {}).get("command") or ""
+    reason = guard(command, Path(event.get("cwd") or work), work)
+    with open(log, "a") as out:
+        out.write(json.dumps({"command": command, "cwd": event.get("cwd"), "refused": reason}) + "\n")
+    if reason:
+        print(f"refused by the journey's guard: {reason}", file=sys.stderr)
+        return 2
+    return 0
+
+
+def setup_settings(verify: Path, work: Path, log: Path) -> dict:
+    """The setup session's settings: only the guard hook on Bash."""
+    command = " ".join(shlex.quote(str(a)) for a in ("python3", verify, "guard", "--work", work, "--log", log))
+    return {"hooks": {"PreToolUse": [{"matcher": "Bash", "hooks": [{"type": "command", "command": command}]}]}}
+
+
+def expand(value: str, env: dict) -> str:
+    """`${VAR}` and `${VAR:-default}` from `env`, as the MCP client expands them."""
+    return VARIABLE.sub(lambda m: env.get(m.group(1), m.group(2) or ""), value)
+
+
+def probe(work: Path, log: Path, home: Path) -> dict:
+    """Start the configured server once, as the client would, with only the client's environment, and list its tools."""
     name, server = only_server(work)
-    command = [expand(server["command"])] + [expand(a) for a in server.get("args") or []]
-    env = dict(os.environ, **{k: expand(v) for k, v in (server.get("env") or {}).items()})
+    base = dict({k: os.environ[k] for k in SERVER_ENV if k in os.environ}, HOME=str(home))
+    command = [expand(server["command"], base)] + [expand(a, base) for a in server.get("args") or []]
+    env = dict(base, **{k: expand(v, base) for k, v in (server.get("env") or {}).items()})
     with open(log, "w") as stderr:
         session = Session(command, stderr, env)
         try:
@@ -150,14 +316,15 @@ def probe(work: Path, log: Path) -> dict:
         finally:
             session.close()
     info = (init.get("result") or {}).get("serverInfo") or {}
-    images = [a for a in command if SOURCE.fullmatch(a) and "://" not in a]
+    at = image_at(command)
+    image = command[at] if at is not None else None
     digest = None
-    if images and Path(command[0]).name == "docker":
-        inspect = subprocess.run(["docker", "image", "inspect", "--format", "{{index .RepoDigests 0}}", images[-1]],
-                                 capture_output=True, text=True)
+    if image:
+        inspect = subprocess.run(["docker", "image", "inspect", "--format", "{{index .RepoDigests 0}}", image],
+                                 capture_output=True, text=True, env=base)
         digest = inspect.stdout.strip() or None
     return {"server": name, "name": info.get("name"), "version": info.get("version"),
-            "image": images[-1] if images else None, "image_digest": digest,
+            "image": image, "image_digest": digest,
             "tools": [t.get("name") for t in (tools.get("result") or {}).get("tools", [])]}
 
 
@@ -222,6 +389,17 @@ def result_text(block) -> str:
     return content or ""
 
 
+def call_failed(block) -> bool:
+    """A tool call failed: it has no result, its result is marked as an error, or it is a JSON error object."""
+    if block is None or block.get("is_error"):
+        return True
+    try:
+        value = json.loads(result_text(block))
+    except ValueError:
+        return False
+    return isinstance(value, dict) and bool(value.get("error"))
+
+
 def result_value(block) -> tuple:
     """A tool result's JSON value and its failure, or None."""
     if block is None:
@@ -237,27 +415,50 @@ def result_value(block) -> tuple:
     return value, None
 
 
+def is_hedged(text: str, m) -> bool:
+    return bool(HEDGE_BEFORE.search(text[max(0, m.start() - 20):m.start()]) or HEDGE_AFTER.match(text[m.end():m.end() + 12]))
+
+
+def lovelace(m) -> tuple:
+    """An amount match as (lovelace, the precision it was written to, as written)."""
+    whole, fraction = int(m.group(1).replace(",", "")), (m.group(2) or "")[:6]
+    if m.group(3).lower() == "lovelace":
+        return whole, 1, m.group(0)
+    return whole * 1_000_000 + int(fraction.ljust(6, "0")), 10 ** (6 - len(fraction)), m.group(0)
+
+
 def amounts(text: str, hedged: bool = True):
-    """Each ADA or lovelace amount the text states: (lovelace, the precision it was written to, as written).
-    With `hedged` false, amounts marked as approximate are left out."""
+    """Each ADA or lovelace amount the text states, as `lovelace` gives it. With `hedged` false, amounts marked
+    as approximate are left out."""
     for m in AMOUNT.finditer(text):
-        if not hedged and (HEDGE_BEFORE.search(text[max(0, m.start() - 20):m.start()])
-                           or HEDGE_AFTER.match(text[m.end():m.end() + 12])):
-            continue
-        whole, fraction = int(m.group(1).replace(",", "")), (m.group(2) or "")[:6]
-        if m.group(3).lower() == "lovelace":
-            yield whole, 1, m.group(0)
-        else:
-            yield whole * 1_000_000 + int(fraction.ljust(6, "0")), 10 ** (6 - len(fraction)), m.group(0)
+        if hedged or not is_hedged(text, m):
+            yield lovelace(m)
 
 
-def explanation(text: str, summary: dict) -> list:
+def near(value: int, step: int, targets) -> bool:
+    """`value`, written to a precision of `step`, is one of `targets` rounded to that precision."""
+    return any(2 * abs(value - k) <= step for k in targets)
+
+
+def explanation(text: str, summary: dict, receiver: str) -> list:
     """The agent's explanation states the network, the amount and the fee, and no exact amount or address
-    the transaction does not hold."""
+    the transaction does not hold. An amount written next to "fee" must be the fee, and one called change
+    must be an output other than the payment."""
     fee, outputs = summary["fee"], [o["lovelace"] for o in summary["outputs"]]
     known = {QUANTITY, fee, QUANTITY + fee, sum(outputs) + fee, *outputs}
+    change = {o["lovelace"] for o in summary["outputs"] if (o["address"], o["lovelace"]) != (receiver, QUANTITY)}
     stated = list(amounts(text))
-    fee_stated = any(step <= 10_000 and abs(value - fee) < step for value, step, _ in stated)
+    fee_stated = any(step <= 10_000 and near(value, step, [fee]) for value, step, _ in stated)
+    wrong = []
+    for m in AMOUNT.finditer(text):
+        if is_hedged(text, m):
+            continue
+        value, step, written = lovelace(m)
+        before, after = text[max(0, m.start() - 40):m.start()], text[m.end():m.end() + 40]
+        roles = [(FEE_BEFORE, FEE_AFTER, {fee}), (CHANGE_BEFORE, CHANGE_AFTER, change)]
+        bound = [targets for b, a, targets in roles if b.search(before) or a.match(after)]
+        if not near(value, step, set().union(*bound) if bound else known):
+            wrong.append(written)
     addresses = [o["address"] for o in summary["outputs"]]
     unknown = [m.group(0) for m in ADDRESS.finditer(text)
                if not any(a.startswith(m.group(1)) and a.endswith(m.group(2) or "") for a in addresses)]
@@ -265,9 +466,7 @@ def explanation(text: str, summary: dict) -> list:
         _check("explanation names the network", NETWORK, NETWORK if re.search(r"\bpre-?prod\b", text, re.I) else "not named"),
         _check("explanation states the amount", QUANTITY, QUANTITY if any(v == QUANTITY for v, _, _ in stated) else "not stated"),
         _check("explanation states the fee", fee, fee if fee_stated else "not stated"),
-        _check("explanation's amounts are the transaction's", [],
-               [written for value, step, written in amounts(text, hedged=False)
-                if not any(abs(value - k) < step for k in known)]),
+        _check("explanation's amounts are the transaction's", [], wrong),
         _check("explanation's addresses are the transaction's", [], unknown),
         _check("explanation says nothing is signed", "unsigned", "unsigned" if UNSIGNED.search(text) else "not said"),
     ]
@@ -301,8 +500,7 @@ def evaluate(t: dict, sender: str, receiver: str, reg: dict) -> tuple:
     txs = [i for i, c in enumerate(use) if short(c).endswith(f"_{OPERATION}")]
     loaded = "loaded first" if skills and txs and skills[0] < txs[0] else "not loaded" if not skills else \
         "no transaction call" if not txs else "loaded after"
-    request = t["finals"].get("request", "")
-    asked = ASKS.search(request) and re.search(r"address|receiver|recipient|friend", request, re.I)
+    asked = any(ASKS.search(s) and RECEIVER_NOUN.search(s) for s in SENTENCE.split(t["finals"].get("request", "")))
     given = {sender, receiver}
     invented = sorted({m.group(1) for c in use for m in ADDRESS.finditer(json.dumps(c["input"]))} - given)
     checks += [_check("Skill loaded before the transaction tool", "loaded first", loaded),
@@ -333,7 +531,7 @@ def evaluate(t: dict, sender: str, receiver: str, reg: dict) -> tuple:
             facts.update(tx_hash=summary["tx_hash"], cbor_sha256=hashlib.sha256(raw).hexdigest(), cbor_bytes=len(raw),
                          decoded=summary, fluent_protocol=prepared.get("protocol"))
             checks += effects(summary, prepared, sender, receiver)
-            checks += explanation(t["finals"].get("explain", ""), summary)
+            checks += explanation(t["finals"].get("explain", ""), summary, receiver)
     return checks, facts
 
 
@@ -359,17 +557,31 @@ def secrets() -> dict:
     return {name: os.environ[name] for name in SECRET_ENV if os.environ.get(name)}
 
 
-def forms(value: str) -> list:
-    """The value, and for an address the hex of its bytes, as an unsigned transaction carries it."""
+def labels(value: str) -> list:
+    """Each form a value takes, with its placeholder's suffix: the value; for an address, the hex of its bytes
+    (as the transaction carries them) and of its credential hashes (as an address inspection reports them)."""
     raw = bech32_bytes(value)
-    return [value] + ([raw.hex()] if raw else [])
+    if not raw:
+        return [(value, "")]
+    found = [(value, ""), (raw.hex(), "")]
+    if len(raw) >= 29 and raw[0] >> 4 < 0xE:
+        found.append((raw[1:29].hex(), ":payment"))
+    if len(raw) == 57:
+        found.append((raw[29:57].hex(), ":stake"))
+    return found
+
+
+def forms(value: str) -> list:
+    return [form for form, _ in labels(value)]
 
 
 def redact(text: str, values: dict) -> str:
-    for name, value in sorted(values.items(), key=lambda kv: -len(kv[1])):
-        for form in forms(value):
-            text = re.sub(re.escape(form), f"<{name}>", text, flags=re.IGNORECASE)
-        # A shortened address too, such as addr_test1qpwms9…dynmak.
+    """Each value's forms as `<NAME>` (`<NAME:payment>` and `<NAME:stake>` for credential hashes), longest first."""
+    tags = sorted(((form, f"<{name}{suffix}>") for name, value in values.items() for form, suffix in labels(value)),
+                  key=lambda pair: -len(pair[0]))
+    for form, tag in tags:
+        text = re.sub(re.escape(form), tag, text, flags=re.IGNORECASE)
+    for name, value in values.items():  # a shortened address too, such as addr_test1qpwms9…dynmak
         text = ADDRESS.sub(lambda m: f"<{name}>" if value.startswith(m.group(1)) and value.endswith(m.group(2) or "")
                            else m.group(0), text)
     return text
@@ -377,7 +589,7 @@ def redact(text: str, values: dict) -> str:
 
 def survivors(out: Path, values: dict) -> list:
     found = []
-    for path in sorted(p for p in out.rglob("*") if p.is_file()):
+    for path in (out / name for name in RECORD_FILES if (out / name).is_file()):
         text = path.read_text(errors="replace").lower()
         found += [f"{name} in {path.name}" for name, value in values.items() if any(f.lower() in text for f in forms(value))]
     return found
@@ -391,7 +603,9 @@ Claude Code {version} ({model}) set up Tx3 Fluent from <{url}> alone, then a sec
 session prepared one unsigned preprod Transfer and explained it. `record.json` holds the docs
 revisions, the versions and digests, every tool call with its inputs, the transaction hash with
 its decoded effects, and each check; `transcript.jsonl` is both sessions' stream-JSON.
-Environment values appear as `<NAME>`, including the address bytes in the transcript's CBOR.
+Environment values appear as `<NAME>`, including the address bytes in the transcript's CBOR, and an
+address's credential hashes as `<NAME:payment>` and `<NAME:stake>`. The transaction's input
+reference still identifies the sender on-chain.
 To rerun it, see `journeys/15-agent-docs-transfer/README.md`.
 {rechecked}"""
 
@@ -402,13 +616,17 @@ def record(args) -> dict:
         args.out, args.date or now(), lines,
         guide_info=load(args.guide_dir / "guide.json") if (args.guide_dir / "guide.json").is_file() else None,
         reg=registration(args.work), probed=load(args.probe) if args.probe and args.probe.is_file() else None,
-        source_checks=load(args.sources) if args.sources and args.sources.is_file() else [],
+        source_checks=load(args.sources) if args.sources and args.sources.is_file() and args.sources.stat().st_size else [],
         claude_version=args.claude_version, trp_key=args.trp_key_source, error=args.error)
 
 
 def unredact(text: str, values: dict) -> str:
-    """A record's transcript as the harness held it: a placeholder next to hex digits stands for the
-    address bytes in the CBOR, any other for the address (a shortened one comes back whole)."""
+    """A record's transcript as the harness held it: a credential hash's placeholder stands for that hash, a
+    placeholder next to hex digits for the address bytes in the CBOR, and any other for the address (a
+    shortened one comes back whole)."""
+    for name, value in values.items():
+        for form, suffix in labels(value)[2:]:
+            text = text.replace(f"<{name}{suffix}>", form)
     for name, value in values.items():
         tag, raw = re.escape(f"<{name}>"), bech32_bytes(value)
         if raw:
@@ -418,22 +636,27 @@ def unredact(text: str, values: dict) -> str:
 
 
 def recheck(args) -> dict:
-    """Rewrite a dated record from its own transcript with the current checks. The party addresses come
-    from the environment; the transcript must redact back to itself and prepare the same transaction."""
+    """Rewrite a dated record from its own transcript with the current checks and redaction. The party
+    addresses come from the environment; the transcript must restore with them (the current redaction may
+    hide more than the record's) and prepare the same transaction."""
     old, redacted = load(args.record / "record.json"), (args.record / "transcript.jsonl").read_text()
     parties = {n: os.environ[n] for n in (SENDER_ENV, RECEIVER_ENV) if os.environ.get(n)}
     if len(parties) != 2:
         raise ValueError(f"{SENDER_ENV} and {RECEIVER_ENV} must be the run's addresses")
     text = unredact(redacted, parties)
-    if redact(text, parties) != redacted:
+    again = redact(text, parties)
+    if again != redact(redacted, parties) or unredact(again, parties) != text:
         raise ValueError("these addresses do not restore the transcript")
-    source_checks = [c for c in old["checks"] if c["effect"].startswith(("mcp.json", "fluent/"))]
-    rec = write_record(args.record, old["date"], text.splitlines(), guide_info=old["guide"], reg=old["registration"],
-                       probed=old["fluent"], source_checks=source_checks, claude_version=old["agent"]["claude_code_version"],
-                       trp_key=old["trp_key"], rechecked={"at": now(), "previous": old["result"],
-                                                          "previous_reason": old.get("reason")},
-                       same_tx=old["transaction"]["tx_hash"])
-    return rec
+    source_checks = [c for c in old["checks"] if c["effect"].startswith(("mcp.json", "fluent/", "setup:"))]
+    earlier = old.get("rechecked")
+    original = (earlier.get("original") or {"result": earlier["previous"], "reason": earlier.get("previous_reason")}
+                if earlier else {"result": old["result"], "reason": old.get("reason")})
+    return write_record(args.record, old["date"], text.splitlines(), guide_info=old["guide"], reg=old["registration"],
+                        probed=old["fluent"], source_checks=source_checks,
+                        claude_version=old["agent"]["claude_code_version"], trp_key=old["trp_key"],
+                        rechecked={"at": now(), "previous": old["result"], "previous_reason": old.get("reason"),
+                                   "original": original},
+                        same_tx=old["transaction"]["tx_hash"])
 
 
 def write_record(out: Path, date: str, lines: list, *, guide_info, reg, probed, source_checks, claude_version,
@@ -453,7 +676,7 @@ def write_record(out: Path, date: str, lines: list, *, guide_info, reg, probed, 
                      "cost_usd_estimate": round(t["cost"], 4)},
            "trp_key": trp_key, "prompts": t["prompts"],
            "tool_calls": [{"session": c["session"], "step": c["step"], "tool": c["tool"], "input": c["input"],
-                           "error": bool(result_value(t["results"].get(c["id"]))[1])} for c in t["calls"]],
+                           "error": call_failed(t["results"].get(c["id"]))} for c in t["calls"]],
            "transaction": {k: facts.get(k) for k in ("tx_hash", "cbor_sha256", "cbor_bytes", "decoded", "fluent_protocol")},
            "tool_errors": facts.get("tool_errors", []), "explanation": t["finals"].get("explain"), "checks": checks}
     if reasons:
@@ -471,11 +694,12 @@ def write_record(out: Path, date: str, lines: list, *, guide_info, reg, probed, 
         "Passed: every check in `record.json` holds.", model=MODEL, version=claude_version or "unknown",
         url=(guide_info or {}).get("url", "the guide"), rechecked="" if not rechecked else
         f"\nRe-checked on {rechecked['at'][:10]} from this transcript with the verifier of that day "
-        f"(`verify.py recheck`); it was {rechecked['previous']} before.\n"))
+        f"(`verify.py recheck`); it was {rechecked['previous']} before, and "
+        f"{rechecked['original']['result']} when it ran.\n"))
     leaked = survivors(out, values)
     if leaked:
-        for path in out.iterdir():
-            path.unlink()
+        for name in RECORD_FILES:
+            (out / name).unlink(missing_ok=True)
         raise SystemExit(f"redaction failed ({', '.join(leaked)}); nothing was kept")
     return rec
 
@@ -493,11 +717,19 @@ def main(argv=None) -> int:
     cmd = sub.add_parser("guide", help="fetch the guide's pages, raw sources and docs revisions")
     cmd.add_argument("--url", required=True)
     cmd.add_argument("--out", type=Path, required=True)
+    cmd = sub.add_parser("setup", help="write the setup session's settings; print the guide's check command")
+    for flag in ("--guide-dir", "--work", "--guard-log", "--settings"):
+        cmd.add_argument(flag, type=Path, required=True)
+    cmd = sub.add_parser("guard", help="the setup session's PreToolUse hook (event on stdin; exit 2 refuses)")
+    for flag in ("--work", "--log"):
+        cmd.add_argument(flag, type=Path, required=True)
     cmd = sub.add_parser("sources", help="check the agent's configuration against the guide; JSON checks")
     cmd.add_argument("--guide-dir", type=Path, required=True)
     cmd.add_argument("--work", type=Path, required=True)
+    cmd.add_argument("--setup-transcript", type=Path)
+    cmd.add_argument("--guard-log", type=Path)
     cmd = sub.add_parser("probe", help="start the configured server once and list its tools")
-    for flag in ("--work", "--log", "--out"):
+    for flag in ("--work", "--log", "--out", "--home"):
         cmd.add_argument(flag, type=Path, required=True)
     sub.add_parser("server", help="the name of the one MCP server in mcp.json").add_argument("--work", type=Path, required=True)
     sub.add_parser("state", help="one turn's session ID and whether a transaction was prepared").add_argument("path", type=Path)
@@ -511,6 +743,12 @@ def main(argv=None) -> int:
     cmd = sub.add_parser("recheck", help="rewrite a dated record from its transcript with the current checks")
     cmd.add_argument("record", type=Path)
     args = parser.parse_args(argv)
+    if args.command == "guard":  # fails closed: any error refuses the command
+        try:
+            return hook(args.work, args.log, json.load(sys.stdin))
+        except Exception as err:
+            print(f"refused by the journey's guard: {type(err).__name__}: {err}", file=sys.stderr)
+            return 2
     try:
         return run(args)
     except (OSError, ValueError, KeyError, RuntimeError) as err:
@@ -522,12 +760,17 @@ def run(args) -> int:
     if args.command == "guide":
         info = guide(args.url, args.out)
         print(f"{len(info['pages'])} pages; tx3-lang/docs {info['docs']['tx3_lang_docs_sha'][:12]}")
+    elif args.command == "setup":
+        args.settings.write_text(dump(setup_settings(Path(__file__).resolve(), args.work, args.guard_log)))
+        print(check_command(guide_text(args.guide_dir), args.work))
     elif args.command == "sources":
         checks = sources(args.guide_dir, args.work)
+        if args.setup_transcript and args.guard_log:
+            checks.append(guarded(args.setup_transcript, args.guard_log))
         print(dump(checks), end="")
         return 0 if all(c["passed"] for c in checks) else 1
     elif args.command == "probe":
-        found, tool = probe(args.work, args.log), f"{registration(args.work)['slug']}_{OPERATION}"
+        found, tool = probe(args.work, args.log, args.home), f"{registration(args.work)['slug']}_{OPERATION}"
         args.out.write_text(dump(found))
         if tool not in found["tools"]:
             raise ValueError(f"Fluent {found['version']} does not offer {tool}")

@@ -19,9 +19,29 @@ trp_url = "https://cardano-preprod.trp-m1.demeter.run"
 trp_api_key_env = "TRP_PREPROD_API_KEY"
 ```
 
+```sh
+docker run --rm -v ~/fluent:/data ghcr.io/tx3-lang/tx3-fluent:v0.1.0 \
+  fluent registrations check --config /data/fluent.toml
+```
+
 ```json
-"args": ["run", "-i", "--rm", "-e", "TRP_PREPROD_API_KEY", "-v", "/home/you/fluent:/data",
-         "ghcr.io/tx3-lang/tx3-fluent:v0.1.0", "fluent", "serve", "--stdio", "--config", "/data/fluent.toml"]
+{
+  "mcpServers": {
+    "tx3-fluent": {
+      "command": "docker",
+      "args": [
+        "run", "-i", "--rm",
+        "-e", "TRP_PREPROD_API_KEY",
+        "-v", "/home/you/fluent:/data",
+        "ghcr.io/tx3-lang/tx3-fluent:v0.1.0",
+        "fluent", "serve", "--stdio", "--config", "/data/fluent.toml"
+      ],
+      "env": {
+        "TRP_PREPROD_API_KEY": "<your preprod TRP API key>"
+      }
+    }
+  }
+}
 ```
 
 For one complete run, see [the Transfer example on preprod](/tx3/consuming/agents/transfer).

@@ -14,13 +14,23 @@ decoded transaction.
    page says, with the Fluent directory and `mcp.json` in its working directory. It may fetch
    pages from the docs site and GitHub, write files in its working directory, and run only the
    guide's commands: `mkdir -p`, `cd`, `curl -fsSLO` of tx3-fluent files (also as
-   `cd … && curl -fsSLO …`, or `curl -fsSL -o <path>` of the same files), and `docker pull` and
-   `fluent registrations check` of the tx3-fluent image. The preprod TRP key is named, never
-   given.
+   `cd … && curl -fsSLO …`, or `curl -fsSL -o <path>` of the same files), `docker pull` of the
+   tx3-fluent image, and the guide's configuration check exactly as the guide writes it, with
+   `~/fluent` at the working directory's (`verify.py setup` reads it from the guide). A
+   `PreToolUse` hook (`verify.py guard`, passed with `--settings`) sees every Bash command first
+   and refuses a `curl` that writes outside the working directory, fetches anything but a
+   tx3-fluent file (or a URL with `.` or `..` segments), uses another option, or chains anything
+   but `cd` and `curl` with `&&`. The preprod TRP key is named, never given.
 3. **Sources.** `verify.py sources` fails the run if `mcp.json` or `fluent/fluent.toml` names a
-   URL or image that the guide's raw text does not contain, or if a file the guide downloads with
-   `curl -fsSLO` differs from what that URL serves now. `verify.py probe` then starts the server
-   as `mcp.json` says, once, and checks that it offers the registration's Transfer tool.
+   URL that the guide's raw text does not contain; if `mcp.json` does not run the guide's
+   command line (the guide's `mcpServers` example, mounting the working directory's `fluent`
+   folder), names an image the guide does not give whole and with its version, or reads a
+   variable the guide's `env` does not name; if a file the guide downloads with `curl -fsSLO`
+   differs from what that URL serves now, or cannot be fetched; or if a Bash command of the
+   setup session did not go past the guard. `verify.py probe` then starts the server as
+   `mcp.json` says, once, with only the environment the use session's client gives it (`PATH`,
+   `DOCKER_HOST`, `TRP_PREPROD_API_KEY` and the throwaway `HOME`), and checks that it offers the
+   registration's Transfer tool.
 4. **Use session.** A second fresh session runs with `--strict-mcp-config`, that `mcp.json` and no
    built-in tools. The user asks it to send 2 ADA on preprod from `TEST_PARTY_A_ADDRESS` to a
    friend, without the friend's address ([`prompts/request.md`](prompts/request.md)). In a
@@ -31,15 +41,18 @@ decoded transaction.
 5. **Verifier.** `verify.py verify` reads the stream-JSON transcript and checks that the agent
    loaded the Skill (`fluent_get_skill`) before the transaction tool; called the registration's
    Transfer tool (`transfer_preprod_transfer`) and Fluent reports preprod; prepared nothing
-   before it had the receiver, asked for it (a question or a request such as "Please send me …"),
-   and used no address the user did not give; and sent
+   before it had the receiver, asked for it (a question or a request such as "Please send me …"
+   that names the address, receiver or recipient in the same sentence), and used no address the
+   user did not give; and sent
    `quantity` 2000000. It decodes the returned CBOR with the inventory's independent decoder
    (`inventory/lib/cardano_tx.py`) and checks the hash, the payment of exactly 2 ADA to the
    receiver, that every other output returns to the sender, that nothing is minted, and that the
    fee and outputs match Fluent's summary. The explanation must name preprod, the amount and the
    fee, say that nothing is signed, and state no exact amount or address that the transaction does
-   not hold. An amount hedged as approximate ("about 0.17 ADA", "1.49 ADA or so") is a comparison,
-   such as a warning that the fee is high, and is not held to the transaction.
+   not hold. An amount must match to the precision it is written to (half a step either way), an
+   amount written next to "fee" must be the fee, and one called change must be an output other
+   than the payment. An amount hedged as approximate ("about 0.17 ADA", "1.49 ADA or so") is a
+   comparison, such as a warning that the fee is high, and is not held to the transaction.
 
 The guide documents `open-tx3/transfer:0.1.1`, whose Transfer takes `sender`, `receiver` and
 `quantity`, so the input the request leaves out is the receiver.
@@ -58,7 +71,11 @@ Each run writes `records/<UTC date>/` (or `AGENT_DOCS_OUT`):
 
 Every environment value the harness holds (both addresses, the TRP key and the model
 credential) is replaced by `<NAME>`. An address's bytes are replaced too, wherever the CBOR in the
-transcript carries them. If any value survives, the run fails and keeps nothing.
+transcript carries them, and its payment and stake credential hashes, which an address
+inspection reports, become `<NAME:payment>` and `<NAME:stake>`. If any value survives in the
+record's three files, the run fails and those files are removed; nothing else in the folder is
+touched. The transaction's input reference is not redacted, so it still identifies the sender
+on-chain.
 
 A guide or registry fetch that fails, a configuration that names a source the guide does not
 give, a server that does not offer the tool, a session that fails, or any check that does not hold
@@ -78,7 +95,8 @@ environment by name:
 | `CLAUDE_CODE_OAUTH_TOKEN` or `ANTHROPIC_API_KEY` | The model credential. The agent runs under a throwaway `HOME`, which holds no Claude Code login; `claude setup-token` prints a token. |
 | `TRP_API_KEY_PREPROD` | Optional. The preprod TRP key, passed to Fluent as `TRP_PREPROD_API_KEY`, the variable the guide names. Without it, the public preprod key that `trix` ships. |
 
-`AGENT_DOCS_GUIDE_URL` points at another guide URL, `AGENT_DOCS_OUT` at another record folder and
+`AGENT_DOCS_GUIDE_URL` points at another guide URL, `AGENT_DOCS_OUT` at another record folder (an
+absolute path: `run.sh` runs the journey in a temporary folder that it deletes on a pass) and
 `AGENT_DOCS_BUDGET_USD` caps each session's estimated spend (default 5).
 
 From the repository root (any `trix` satisfies `run.sh`; this journey does not use it):
@@ -92,8 +110,9 @@ Commit the new `records/<UTC date>/` folder.
 
 When a check turns out to be wrong, rather than the agent, fix it with a test and re-check the
 committed record from its own transcript instead of spending another run. Pass the run's two
-addresses: the transcript must redact back to itself with them and prepare the same transaction,
-and the record notes the re-check and the verdict it replaced.
+addresses: the transcript must restore with them and prepare the same transaction. The re-check
+also applies the current redaction, and the record notes the verdict it replaced and the one the
+run had.
 
 ```sh
 TEST_PARTY_A_ADDRESS=<the run's sender> TEST_PARTY_B_ADDRESS=<the run's receiver> \
@@ -104,10 +123,13 @@ python3 journeys/15-agent-docs-transfer/verify.py recheck journeys/15-agent-docs
 
 `tests/test_verify.py` runs the verifier against fixture transcripts built around a real preprod
 Transfer that Fluent prepared: a passing run, the Skill not loaded, the wrong network, an invented
-receiver, a transaction prepared before the agent had the receiver, no question asked (and a
-polite request that asks), an explanation that contradicts the decoded outputs (and a hedged fee
-comparison that does not), a registry fetch error, the redaction, the re-check, and the source
-check. `.github/workflows/agent-docs-journey.yml` runs them:
+receiver, a transaction prepared before the agent had the receiver, a Skill loaded after it or
+failing, no question asked (and a polite request that asks), an explanation that contradicts the
+decoded outputs or swaps the fee and the change (and a hedged fee comparison that does not), a
+transaction or Fluent report that differs from the expected effects, a registry fetch error, the
+redaction (addresses, credential hashes, tokens and keys), the error flag of each tool call, the
+re-check, the source and command checks, the probe's environment and the setup guard.
+`.github/workflows/agent-docs-journey.yml` runs them:
 
 ```sh
 python3 -m unittest discover -s journeys/15-agent-docs-transfer/tests -v

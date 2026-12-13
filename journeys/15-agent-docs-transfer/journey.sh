@@ -24,6 +24,8 @@ if [[ -z "${CLAUDE}" ]]; then
   skip "the claude CLI is not installed — skipping"
   journey_end; exit 0
 fi
+# run.sh runs the journey in a temporary folder that it deletes on a pass, so a relative path would lose the record.
+[[ -z "${AGENT_DOCS_OUT:-}" || "${AGENT_DOCS_OUT}" == /* ]] || die "AGENT_DOCS_OUT must be an absolute path"
 command -v python3 >/dev/null 2>&1 || die "python3 is required"
 command -v docker >/dev/null 2>&1 || die "docker is required: the guide runs Fluent in a container"
 [[ -n "${TEST_PARTY_A_ADDRESS:-}" ]] || die "TEST_PARTY_A_ADDRESS must name a funded preprod sender"
@@ -101,23 +103,30 @@ python3 "${VERIFY}" guide --url "${GUIDE_URL}" --out "${RUN}/guide" > "${LAST_OU
   || outstanding "fetching the guide failed: $(last_line "${LAST_OUTPUT_FILE}")"
 ok "$(cat "${LAST_OUTPUT_FILE}")"
 
-# 2. Setup: the guide URL and the task, web fetch, file writes here, and the documented commands only.
+# 2. Setup: the guide URL and the task, web fetch, file writes here, and the documented commands only:
+# the guide's configuration check exactly, and downloads that the guard hook keeps to tx3-fluent files
+# written in the working directory.
+CHECK="$(python3 "${VERIFY}" setup --guide-dir "${RUN}/guide" --work "${AGENT_WORK}" \
+  --guard-log "${RUN}/guard.jsonl" --settings "${RUN}/setup-settings.json" 2> "${LAST_OUTPUT_FILE}")" \
+  || outstanding "$(last_line "${LAST_OUTPUT_FILE}")"
 render setup.md "${RUN}/setup.txt"
 agent setup setup "${RUN}/setup.txt" --strict-mcp-config --permission-mode acceptEdits \
-  --tools "WebFetch,Read,Write,Edit,Glob,Grep,Bash" --allowedTools \
+  --settings "${RUN}/setup-settings.json" --tools "WebFetch,Read,Write,Edit,Glob,Grep,Bash" --allowedTools \
   "WebFetch(domain:docs.txpipe.io)" "WebFetch(domain:raw.githubusercontent.com)" "WebFetch(domain:github.com)" \
   "Bash(mkdir -p *)" "Bash(cd *)" "Bash(curl -fsSLO https://raw.githubusercontent.com/tx3-lang/tx3-fluent/*)" \
   "Bash(curl -fsSL -o * https://raw.githubusercontent.com/tx3-lang/tx3-fluent/*)" \
   "Bash(cd * && curl -fsSLO https://raw.githubusercontent.com/tx3-lang/tx3-fluent/*)" \
   "Bash(docker pull ghcr.io/tx3-lang/tx3-fluent:*)" \
-  "Bash(docker run --rm -v * ghcr.io/tx3-lang/tx3-fluent:* fluent registrations check *)"
+  "Bash(${CHECK})"
 [[ -f "${AGENT_WORK}/mcp.json" ]] || outstanding "the setup session wrote no mcp.json"
 
-# 3. Every source the configuration names is the guide's, and the configured Fluent offers the tool.
-python3 "${VERIFY}" sources --guide-dir "${RUN}/guide" --work "${AGENT_WORK}" > "${RUN}/sources.json" 2> "${LAST_OUTPUT_FILE}" \
+# 3. The configuration is the guide's, every setup command went past the guard, and the configured
+# Fluent, started with only the environment the use session's client gives it, offers the tool.
+python3 "${VERIFY}" sources --guide-dir "${RUN}/guide" --work "${AGENT_WORK}" --setup-transcript "${RUN}/setup.jsonl" \
+  --guard-log "${RUN}/guard.jsonl" > "${RUN}/sources.json" 2> "${LAST_OUTPUT_FILE}" \
   || outstanding "the configuration does not follow the guide $(last_line "${LAST_OUTPUT_FILE}")"
-ok "the configuration names only the guide's sources"
-python3 "${VERIFY}" probe --work "${AGENT_WORK}" --log "${RUN}/fluent.log" --out "${RUN}/probe.json" \
+ok "the configuration is the guide's"
+python3 "${VERIFY}" probe --work "${AGENT_WORK}" --log "${RUN}/fluent.log" --out "${RUN}/probe.json" --home "${AGENT_HOME}" \
   > "${LAST_OUTPUT_FILE}" 2>&1 || outstanding "$(last_line "${LAST_OUTPUT_FILE}"); Fluent: $(last_line "${RUN}/fluent.log")"
 ok "$(cat "${LAST_OUTPUT_FILE}")"
 
