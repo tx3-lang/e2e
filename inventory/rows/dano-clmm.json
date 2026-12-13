@@ -1,6 +1,15 @@
 {
   "coordinate": "open-tx3/dano-clmm",
-  "evidence": {},
+  "evidence": {
+    "registry": {
+      "date": "2026-12-13T15:37:13Z",
+      "file": "evidence/dano-clmm/20261213T153713Z-registry.json"
+    },
+    "resolution": {
+      "date": "2026-12-13T15:37:12Z",
+      "file": "evidence/dano-clmm/20261213T153712Z-resolution.json"
+    }
+  },
   "history": [
     {
       "date": "2026-12-10T14:32:00Z",
@@ -17,6 +26,22 @@
       "reason": null,
       "result": "new",
       "version": null
+    },
+    {
+      "date": "2026-12-13T15:37:12Z",
+      "file": "evidence/dano-clmm/20261213T153712Z-resolution.json",
+      "kind": "resolution",
+      "reason": null,
+      "result": "pass",
+      "version": "0.1.1"
+    },
+    {
+      "date": "2026-12-13T15:37:13Z",
+      "file": "evidence/dano-clmm/20261213T153713Z-registry.json",
+      "kind": "registry",
+      "reason": "README lacks docs link; README lacks example link; README lacks tools link; README lacks skill link",
+      "result": "outstanding",
+      "version": "0.1.1"
     }
   ],
   "id": "dano-clmm",
@@ -31,11 +56,13 @@
     "version": "0.1.1"
   },
   "missing": [
-    "resolution: no evidence for 0.1.1 yet",
     "clients: no evidence for 0.1.1 yet",
     "docs: no evidence for 0.1.1 yet",
     "tools: no evidence for 0.1.1 yet",
-    "registry: no evidence for 0.1.1 yet"
+    "registry: README lacks docs link",
+    "registry: README lacks example link",
+    "registry: README lacks tools link",
+    "registry: README lacks skill link"
   ],
   "network": "preprod",
   "operation": "swap_single_pool",
@@ -64,6 +91,6 @@
   "sign_off_date": "2026-12-10",
   "status": "outstanding",
   "team": "Dano Finance (Danogo)",
-  "test_date": null,
-  "within_period": null
+  "test_date": "2026-12-13T15:37:12Z",
+  "within_period": false
 }
