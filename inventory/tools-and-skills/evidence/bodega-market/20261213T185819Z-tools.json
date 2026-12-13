@@ -1,0 +1,79 @@
+{
+  "checks": [
+    {
+      "actual": "tx3-fluent",
+      "effect": "server",
+      "expected": "tx3-fluent",
+      "passed": true
+    },
+    {
+      "actual": "bodega_market_mainnet_buy_position_yes",
+      "effect": "tool listed",
+      "expected": "bodega_market_mainnet_buy_position_yes",
+      "passed": true
+    },
+    {
+      "actual": "open-tx3/bodega-market:0.1.1",
+      "effect": "skill protocol",
+      "expected": "open-tx3/bodega-market:0.1.1",
+      "passed": true
+    },
+    {
+      "actual": "sha256:a8c563af1a1c97de886bc6d122f680d4b327444b763a1c21205137030bbcd0a8",
+      "effect": "skill is the artifact's skill layer",
+      "expected": "sha256:a8c563af1a1c97de886bc6d122f680d4b327444b763a1c21205137030bbcd0a8",
+      "passed": true
+    },
+    {
+      "actual": "tool error input_not_resolved: the resolver found no UTxOs for a transaction input",
+      "effect": "operation prepared",
+      "expected": "prepared_unsigned",
+      "passed": false
+    }
+  ],
+  "date": "2026-12-13T18:58:19Z",
+  "fluent": {
+    "commit": "0a3771382a3b4a51c85898ef286d454dd01c669d",
+    "image": "ghcr.io/tx3-lang/tx3-fluent:v0.2.1",
+    "image_digest": "ghcr.io/tx3-lang/tx3-fluent@sha256:d453c788112cdfb3e0dcfbb091ce205d269c95be8dc2fa145d709bfb1219ab8d",
+    "ref": "v0.2.1",
+    "run_url": "https://github.com/tx3-lang/e2e/actions/runs/49150098122",
+    "server_version": "0.2.1"
+  },
+  "identity": {
+    "git_sha": null,
+    "manifest_digest": "sha256:8d31580ea0891c771cea898a21ee759a1eb9b407f6e9b5d88ef5d7e02dfe82ef",
+    "name": "bodega-market",
+    "network": "mainnet",
+    "operation": "buy_position_yes",
+    "scope": "open-tx3",
+    "tii_digest": "sha256:db73d2d9dee891136d65f986120ea78287a9742451a6bb8a3696b7d38925d2e7",
+    "version": "0.1.1"
+  },
+  "inputs": {
+    "admin_fee_percent": 200,
+    "batcher_fee_amount": 700000,
+    "buy_amount": 10,
+    "positionscript": "addr1w9jw5wpd06f5v53sltrvxpkymraugehamf86r5z3vyl9jygxlhyt4",
+    "project_info_ref": "fc914f41696c345b1a782e53ef6117c90aee1d7561d4442574a1380d40df71c3#0",
+    "total_lovelace": 8265560,
+    "unit_price": 536556,
+    "user": "addr1qxedpq6fw09r7f4wu8cp9sd57q7vphxedf0zn8rzh6uxydluy3ncf0haddh9k75y4s07kz4f7t2c0jr8fg8new2s7p3ssvju2w",
+    "user_pkh": "b2d0834973ca3f26aee1f012c1b4f03cc0dcd96a5e299c62beb86237",
+    "user_stake_key": "fc246784befd6b6e5b7a84ac1feb0aa9f2d587c8674a0f3cb950f063"
+  },
+  "kind": "tools",
+  "protocol": "bodega-market",
+  "reason": "operation prepared (expected prepared_unsigned, got tool error input_not_resolved: the resolver found no UTxOs for a transaction input)",
+  "registration": {
+    "path": "deploy/hosted/registrations/bodega_market",
+    "ref": "open-tx3/bodega-market:0.1.1",
+    "slug": "bodega_market",
+    "url": "https://oci.tx3.land",
+    "version": "0.1.1"
+  },
+  "result": "outstanding",
+  "skill_digest": "sha256:a8c563af1a1c97de886bc6d122f680d4b327444b763a1c21205137030bbcd0a8",
+  "tool_name": "bodega_market_mainnet_buy_position_yes",
+  "verification_url": "https://github.com/tx3-lang/e2e/actions/runs/49150098122"
+}

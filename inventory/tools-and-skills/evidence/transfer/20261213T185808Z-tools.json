@@ -1,0 +1,160 @@
+{
+  "cbor": "cbor/1cd1d3c3ac14deec43bf67b582929fd249d2130a2d95647bb7e175a8b575a6c5.hex",
+  "checks": [
+    {
+      "actual": "tx3-fluent",
+      "effect": "server",
+      "expected": "tx3-fluent",
+      "passed": true
+    },
+    {
+      "actual": "transfer_preprod_transfer",
+      "effect": "tool listed",
+      "expected": "transfer_preprod_transfer",
+      "passed": true
+    },
+    {
+      "actual": "open-tx3/transfer:0.1.1",
+      "effect": "skill protocol",
+      "expected": "open-tx3/transfer:0.1.1",
+      "passed": true
+    },
+    {
+      "actual": "sha256:e78bc29f21a67dac8bdcc251213b8f6972a358cc7b5389ae9e7b760817963a46",
+      "effect": "skill is the artifact's skill layer",
+      "expected": "sha256:e78bc29f21a67dac8bdcc251213b8f6972a358cc7b5389ae9e7b760817963a46",
+      "passed": true
+    },
+    {
+      "actual": "preprod",
+      "effect": "network Fluent resolved on",
+      "expected": "preprod",
+      "passed": true
+    },
+    {
+      "actual": "1cd1d3c3ac14deec43bf67b582929fd249d2130a2d95647bb7e175a8b575a6c5",
+      "effect": "hash Fluent returned",
+      "expected": "1cd1d3c3ac14deec43bf67b582929fd249d2130a2d95647bb7e175a8b575a6c5",
+      "passed": true
+    },
+    {
+      "actual": "preprod",
+      "effect": "network",
+      "expected": "preprod",
+      "passed": true
+    },
+    {
+      "actual": 0,
+      "effect": "body network id",
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "actual": "addr_test1qpwms9gqr76nar77cja9yq6dl44zdn3wflmd96h4wp3ae9yzg29hdhjxjuf3jpgqq2df60v0aq63dn96ey9mh6njcatsdynmak",
+      "effect": "payment to the receiver: address",
+      "expected": "addr_test1qpwms9gqr76nar77cja9yq6dl44zdn3wflmd96h4wp3ae9yzg29hdhjxjuf3jpgqq2df60v0aq63dn96ey9mh6njcatsdynmak",
+      "passed": true
+    },
+    {
+      "actual": 2000000,
+      "effect": "payment to the receiver: lovelace",
+      "expected": 2000000,
+      "passed": true
+    },
+    {
+      "actual": {},
+      "effect": "payment to the receiver: assets",
+      "expected": {},
+      "passed": true
+    },
+    {
+      "actual": "actionable",
+      "effect": "insufficient funds named with the shortfall and what to do",
+      "expected": "actionable",
+      "passed": true
+    }
+  ],
+  "date": "2026-12-13T18:58:08Z",
+  "diagnostic": {
+    "actionable": true,
+    "code": "insufficient_funds",
+    "details": {
+      "input": "source",
+      "query": {
+        "has_address": true,
+        "refs": 0
+      },
+      "search_space": {
+        "matched": 0
+      }
+    },
+    "inputs": {
+      "quantity": 2000000,
+      "receiver": "addr_test1qpwms9gqr76nar77cja9yq6dl44zdn3wflmd96h4wp3ae9yzg29hdhjxjuf3jpgqq2df60v0aq63dn96ey9mh6njcatsdynmak",
+      "sender": "addr_test1vqhhz5yu4gwls7fn7hgqw7704evrd7ch86nuh06f7r0xe7sck59qg"
+    },
+    "message": "insufficient funds: input `source` needs at least 2000000 lovelace (2 ADA) plus fees; fund the address or lower the amount"
+  },
+  "fluent": {
+    "commit": "0a3771382a3b4a51c85898ef286d454dd01c669d",
+    "image": "ghcr.io/tx3-lang/tx3-fluent:v0.2.1",
+    "image_digest": "ghcr.io/tx3-lang/tx3-fluent@sha256:d453c788112cdfb3e0dcfbb091ce205d269c95be8dc2fa145d709bfb1219ab8d",
+    "ref": "v0.2.1",
+    "run_url": "https://github.com/tx3-lang/e2e/actions/runs/49150098122",
+    "server_version": "0.2.1"
+  },
+  "identity": {
+    "git_sha": null,
+    "manifest_digest": "sha256:8d0f5230c24c8d2c88b7dc7d37ccd643dc60e6c589d7a2d495ed84b3b04cf46a",
+    "name": "transfer",
+    "network": "preprod",
+    "operation": "transfer",
+    "scope": "open-tx3",
+    "tii_digest": "sha256:fc399e6e1f42a0f742c690be9adeaf942f5ad954636775f131ee3ff6bdeef793",
+    "version": "0.1.1"
+  },
+  "inputs": {
+    "quantity": 2000000,
+    "receiver": "addr_test1qpwms9gqr76nar77cja9yq6dl44zdn3wflmd96h4wp3ae9yzg29hdhjxjuf3jpgqq2df60v0aq63dn96ey9mh6njcatsdynmak",
+    "sender": "addr_test1qrxchm0g4la6hqfd9wq6vuuldx7l20az52t7lvgpgujr8pvwmpzru5kuf4mpmvtaf0hlsjtz7t4r2h7tj9v3c02dhljq0wqkef"
+  },
+  "kind": "tools",
+  "protocol": "transfer",
+  "registration": {
+    "path": "deploy/hosted/registrations/transfer",
+    "ref": "open-tx3/transfer:0.1.1",
+    "slug": "transfer",
+    "url": "https://oci.tx3.land",
+    "version": "0.1.1"
+  },
+  "result": "pass",
+  "skill_digest": "sha256:e78bc29f21a67dac8bdcc251213b8f6972a358cc7b5389ae9e7b760817963a46",
+  "summary": {
+    "fee": 1663741,
+    "inputs": [
+      "0f6a44b99ae622809d0908319d604f58be56a4c5dafa1d2c83534483ce7986d4#0"
+    ],
+    "mint": {},
+    "network_id": 0,
+    "outputs": [
+      {
+        "address": "addr_test1qpwms9gqr76nar77cja9yq6dl44zdn3wflmd96h4wp3ae9yzg29hdhjxjuf3jpgqq2df60v0aq63dn96ey9mh6njcatsdynmak",
+        "assets": {},
+        "lovelace": 2000000
+      },
+      {
+        "address": "addr_test1qrxchm0g4la6hqfd9wq6vuuldx7l20az52t7lvgpgujr8pvwmpzru5kuf4mpmvtaf0hlsjtz7t4r2h7tj9v3c02dhljq0wqkef",
+        "assets": {},
+        "lovelace": 336259
+      }
+    ],
+    "reference_inputs": [],
+    "required_signers": [],
+    "ttl": null,
+    "tx_hash": "1cd1d3c3ac14deec43bf67b582929fd249d2130a2d95647bb7e175a8b575a6c5",
+    "validity_start": null
+  },
+  "tool_name": "transfer_preprod_transfer",
+  "tx_hash": "1cd1d3c3ac14deec43bf67b582929fd249d2130a2d95647bb7e175a8b575a6c5",
+  "verification_url": "https://github.com/tx3-lang/e2e/actions/runs/49150098122"
+}

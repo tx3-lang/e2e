@@ -1,13 +1,20 @@
 {
   "coordinate": "open-tx3/indigo",
   "diagnostic": null,
-  "fluent_image": "ghcr.io/tx3-lang/tx3-fluent:v0.2.0",
-  "fluent_image_digest": "ghcr.io/tx3-lang/tx3-fluent@sha256:49fad0ce59c42b0ade1cbc6e413a95f2079820f3718f0b9c5f5b1eb381193dfa",
-  "fluent_ref": "v0.2.0",
+  "fluent_image": "ghcr.io/tx3-lang/tx3-fluent:v0.2.1",
+  "fluent_image_digest": "ghcr.io/tx3-lang/tx3-fluent@sha256:d453c788112cdfb3e0dcfbb091ce205d269c95be8dc2fa145d709bfb1219ab8d",
+  "fluent_ref": "v0.2.1",
   "history": [
     {
       "date": "2026-12-12T19:39:16Z",
       "file": "evidence/indigo/20261212T193916Z-tools.json",
+      "reason": "operation prepared (expected prepared_unsigned, got tool error invalid_arguments: invalid arguments: \"cdpuseraddr\" is a required property (1 more))",
+      "result": "outstanding",
+      "version": "3.0.1"
+    },
+    {
+      "date": "2026-12-13T18:58:12Z",
+      "file": "evidence/indigo/20261213T185812Z-tools.json",
       "reason": "operation prepared (expected prepared_unsigned, got tool error invalid_arguments: invalid arguments: \"cdpuseraddr\" is a required property (1 more))",
       "result": "outstanding",
       "version": "3.0.1"
@@ -16,9 +23,9 @@
   "hosted_endpoint": "https://fluent.tx3.land/mcp",
   "id": "indigo",
   "journey": {
-    "date": "2026-12-12T19:39:16Z",
-    "file": "evidence/indigo/20261212T193916Z-tools.json",
-    "run_url": "https://github.com/tx3-lang/e2e/actions/runs/49017376764"
+    "date": "2026-12-13T18:58:12Z",
+    "file": "evidence/indigo/20261213T185812Z-tools.json",
+    "run_url": "https://github.com/tx3-lang/e2e/actions/runs/49150098122"
   },
   "manifest_digest": "sha256:a2a5902d9b2904eb032ea3301b8a589663b76f130c3c93f423ca6adc28287fe8",
   "missing": [
@@ -27,9 +34,9 @@
   "network": "mainnet",
   "operation": "create_staking",
   "protocol": "Indigo",
-  "registration_url": "https://github.com/tx3-lang/tx3-fluent/tree/8b9c91eba3fc9f4498837a86e6671d0a49f77388/deploy/hosted/registrations/indigo",
+  "registration_url": "https://github.com/tx3-lang/tx3-fluent/tree/0a3771382a3b4a51c85898ef286d454dd01c669d/deploy/hosted/registrations/indigo",
   "registry_url": "https://tx3.land/protocol/open-tx3/indigo",
-  "self_hosting_url": "https://github.com/tx3-lang/tx3-fluent/blob/8b9c91eba3fc9f4498837a86e6671d0a49f77388/docs/self-hosting.md",
+  "self_hosting_url": "https://github.com/tx3-lang/tx3-fluent/blob/0a3771382a3b4a51c85898ef286d454dd01c669d/docs/self-hosting.md",
   "skill_digest": "sha256:a21da5dc29d21b6592c87b0489961bb72ab58c3e8358f09a2b76e7a67e1eaa05",
   "status": "outstanding",
   "tii_digest": "sha256:5044f07b477e12e153f68509acb9c516aebb958df69eaf6b17d2c156ed742e65",

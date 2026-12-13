@@ -1,0 +1,76 @@
+{
+  "checks": [
+    {
+      "actual": "tx3-fluent",
+      "effect": "server",
+      "expected": "tx3-fluent",
+      "passed": true
+    },
+    {
+      "actual": "asteria_mainnet_create_ship",
+      "effect": "tool listed",
+      "expected": "asteria_mainnet_create_ship",
+      "passed": true
+    },
+    {
+      "actual": "open-tx3/asteria:0.1.1",
+      "effect": "skill protocol",
+      "expected": "open-tx3/asteria:0.1.1",
+      "passed": true
+    },
+    {
+      "actual": "sha256:e0a1d4db82cd2a3123479f606253be8865c336a78a00bd074199b2b3f71a3bb4",
+      "effect": "skill is the artifact's skill layer",
+      "expected": "sha256:e0a1d4db82cd2a3123479f606253be8865c336a78a00bd074199b2b3f71a3bb4",
+      "passed": true
+    },
+    {
+      "actual": "tool error invalid_arguments: invalid arguments: \"admin\" is a required property",
+      "effect": "operation prepared",
+      "expected": "prepared_unsigned",
+      "passed": false
+    }
+  ],
+  "date": "2026-12-13T18:58:10Z",
+  "fluent": {
+    "commit": "0a3771382a3b4a51c85898ef286d454dd01c669d",
+    "image": "ghcr.io/tx3-lang/tx3-fluent:v0.2.1",
+    "image_digest": "ghcr.io/tx3-lang/tx3-fluent@sha256:d453c788112cdfb3e0dcfbb091ce205d269c95be8dc2fa145d709bfb1219ab8d",
+    "ref": "v0.2.1",
+    "run_url": "https://github.com/tx3-lang/e2e/actions/runs/49150098122",
+    "server_version": "0.2.1"
+  },
+  "identity": {
+    "git_sha": null,
+    "manifest_digest": "sha256:3d2f723077ffdb64051971f98c97c5a58d09cc2351e3a248ea5a0e5aeec50cd7",
+    "name": "asteria",
+    "network": "mainnet",
+    "operation": "create_ship",
+    "scope": "open-tx3",
+    "tii_digest": "sha256:a06cf8f1615cf7f43fa335400bd3495494c31bc0198ec71fbe47d7a40515134d",
+    "version": "0.1.1"
+  },
+  "inputs": {
+    "last_move_timestamp": 1796315807000,
+    "p_pos_x": 25,
+    "p_pos_y": 25,
+    "pilot_name": "50494c4f543636",
+    "player": "addr1q8mpaycqdadu8rzsh5s79p0f0vpdep089cgej0dye3phyghlcs86luykvl7egvgw9hvmmr5kel7rznd0sj0da4t6efkqk62732",
+    "ship_name": "534849503636",
+    "tip_slot": 204749516
+  },
+  "kind": "tools",
+  "protocol": "asteria",
+  "reason": "operation prepared (expected prepared_unsigned, got tool error invalid_arguments: invalid arguments: \"admin\" is a required property)",
+  "registration": {
+    "path": "deploy/hosted/registrations/asteria",
+    "ref": "open-tx3/asteria:0.1.1",
+    "slug": "asteria",
+    "url": "https://oci.tx3.land",
+    "version": "0.1.1"
+  },
+  "result": "outstanding",
+  "skill_digest": "sha256:e0a1d4db82cd2a3123479f606253be8865c336a78a00bd074199b2b3f71a3bb4",
+  "tool_name": "asteria_mainnet_create_ship",
+  "verification_url": "https://github.com/tx3-lang/e2e/actions/runs/49150098122"
+}

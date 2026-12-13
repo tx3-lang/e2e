@@ -1,13 +1,20 @@
 {
   "coordinate": "open-tx3/fluid-aquarium",
   "diagnostic": null,
-  "fluent_image": "ghcr.io/tx3-lang/tx3-fluent:v0.2.0",
-  "fluent_image_digest": "ghcr.io/tx3-lang/tx3-fluent@sha256:49fad0ce59c42b0ade1cbc6e413a95f2079820f3718f0b9c5f5b1eb381193dfa",
-  "fluent_ref": "v0.2.0",
+  "fluent_image": "ghcr.io/tx3-lang/tx3-fluent:v0.2.1",
+  "fluent_image_digest": "ghcr.io/tx3-lang/tx3-fluent@sha256:d453c788112cdfb3e0dcfbb091ce205d269c95be8dc2fa145d709bfb1219ab8d",
+  "fluent_ref": "v0.2.1",
   "history": [
     {
       "date": "2026-12-12T19:39:16Z",
       "file": "evidence/fluid-aquarium/20261212T193916Z-tools.json",
+      "reason": null,
+      "result": "pass",
+      "version": "0.1.1"
+    },
+    {
+      "date": "2026-12-13T18:58:07Z",
+      "file": "evidence/fluid-aquarium/20261213T185807Z-tools.json",
       "reason": null,
       "result": "pass",
       "version": "0.1.1"
@@ -16,18 +23,18 @@
   "hosted_endpoint": "https://fluent.tx3.land/mcp",
   "id": "fluid-aquarium",
   "journey": {
-    "date": "2026-12-12T19:39:16Z",
-    "file": "evidence/fluid-aquarium/20261212T193916Z-tools.json",
-    "run_url": "https://github.com/tx3-lang/e2e/actions/runs/49017376764"
+    "date": "2026-12-13T18:58:07Z",
+    "file": "evidence/fluid-aquarium/20261213T185807Z-tools.json",
+    "run_url": "https://github.com/tx3-lang/e2e/actions/runs/49150098122"
   },
   "manifest_digest": "sha256:3c10010f7c8ef76367ed0691f01c413272bdc163a1f92bc24800aeb9677bc8ad",
   "missing": [],
   "network": "mainnet",
   "operation": "create_babel_tank",
   "protocol": "Fluid Aquarium",
-  "registration_url": "https://github.com/tx3-lang/tx3-fluent/tree/8b9c91eba3fc9f4498837a86e6671d0a49f77388/deploy/hosted/registrations/fluid_aquarium",
+  "registration_url": "https://github.com/tx3-lang/tx3-fluent/tree/0a3771382a3b4a51c85898ef286d454dd01c669d/deploy/hosted/registrations/fluid_aquarium",
   "registry_url": "https://tx3.land/protocol/open-tx3/fluid-aquarium",
-  "self_hosting_url": "https://github.com/tx3-lang/tx3-fluent/blob/8b9c91eba3fc9f4498837a86e6671d0a49f77388/docs/self-hosting.md",
+  "self_hosting_url": "https://github.com/tx3-lang/tx3-fluent/blob/0a3771382a3b4a51c85898ef286d454dd01c669d/docs/self-hosting.md",
   "skill_digest": "sha256:828c8108625fbf3865ee41af6c72269f8f04a7e50d794aa92e5bfbd7ab146270",
   "status": "complete",
   "tii_digest": "sha256:8802fcf6bb68338d21af1802543b42e43e873f8a349739d30134f888afc7083a",
