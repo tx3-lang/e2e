@@ -1,0 +1,358 @@
+{
+  "cbor": "cbor/b7efe253908168a138fa61c45b3c1fb2a312d72238a40fe4ba89a843a96197b5.hex",
+  "checks": [
+    {
+      "actual": "tx3-fluent",
+      "effect": "server",
+      "expected": "tx3-fluent",
+      "passed": true
+    },
+    {
+      "actual": "minswap_v2_preprod_place_exact_in_order",
+      "effect": "tool listed",
+      "expected": "minswap_v2_preprod_place_exact_in_order",
+      "passed": true
+    },
+    {
+      "actual": "open-tx3/minswap-v2:0.1.1",
+      "effect": "skill protocol",
+      "expected": "open-tx3/minswap-v2:0.1.1",
+      "passed": true
+    },
+    {
+      "actual": "sha256:626dc1d1edb15a985c6bf144e885931d7d4eb3a2b2be193f0d9fe1c714e097a7",
+      "effect": "skill is the artifact's skill layer",
+      "expected": "sha256:626dc1d1edb15a985c6bf144e885931d7d4eb3a2b2be193f0d9fe1c714e097a7",
+      "passed": true
+    },
+    {
+      "actual": "preprod",
+      "effect": "network Fluent resolved on",
+      "expected": "preprod",
+      "passed": true
+    },
+    {
+      "actual": "b7efe253908168a138fa61c45b3c1fb2a312d72238a40fe4ba89a843a96197b5",
+      "effect": "hash Fluent returned",
+      "expected": "b7efe253908168a138fa61c45b3c1fb2a312d72238a40fe4ba89a843a96197b5",
+      "passed": true
+    },
+    {
+      "actual": "preprod",
+      "effect": "network",
+      "expected": "preprod",
+      "passed": true
+    },
+    {
+      "actual": 0,
+      "effect": "body network id",
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "actual": "addr_test1zrdf2f2x8pq3wwk3yv936ksmt59rz94mm66yzge8zj9pk7nzkt5t2r5rth0z0unjeyxyd8y0tapapa7c8s3u7ckuj2uqwqj3ap",
+      "effect": "order output: address",
+      "expected": "addr_test1zrdf2f2x8pq3wwk3yv936ksmt59rz94mm66yzge8zj9pk7nzkt5t2r5rth0z0unjeyxyd8y0tapapa7c8s3u7ckuj2uqwqj3ap",
+      "passed": true
+    },
+    {
+      "actual": 14000000,
+      "effect": "order output: lovelace = offered + batcher fee + deposit",
+      "expected": 14000000,
+      "passed": true
+    },
+    {
+      "actual": {},
+      "effect": "order output: assets",
+      "expected": {},
+      "passed": true
+    },
+    {
+      "actual": "f5ea30947bef0507095d12ea2a4ee6994174c69cb80efad3419bef41",
+      "effect": "order output: canceller signs (OAMSignature)",
+      "expected": "f5ea30947bef0507095d12ea2a4ee6994174c69cb80efad3419bef41",
+      "passed": true
+    },
+    {
+      "actual": "f5ea30947bef0507095d12ea2a4ee6994174c69cb80efad3419bef41",
+      "effect": "order output: refund receiver payment key",
+      "expected": "f5ea30947bef0507095d12ea2a4ee6994174c69cb80efad3419bef41",
+      "passed": true
+    },
+    {
+      "actual": "62b2e8b50e835dde27f272c90c469c8f5f43d0f7d83c23cf62dc92b8",
+      "effect": "order output: refund receiver stake key",
+      "expected": "62b2e8b50e835dde27f272c90c469c8f5f43d0f7d83c23cf62dc92b8",
+      "passed": true
+    },
+    {
+      "actual": "f5ea30947bef0507095d12ea2a4ee6994174c69cb80efad3419bef41",
+      "effect": "order output: success receiver payment key",
+      "expected": "f5ea30947bef0507095d12ea2a4ee6994174c69cb80efad3419bef41",
+      "passed": true
+    },
+    {
+      "actual": "62b2e8b50e835dde27f272c90c469c8f5f43d0f7d83c23cf62dc92b8",
+      "effect": "order output: success receiver stake key",
+      "expected": "62b2e8b50e835dde27f272c90c469c8f5f43d0f7d83c23cf62dc92b8",
+      "passed": true
+    },
+    {
+      "actual": 0,
+      "effect": "order output: refund receiver datum: none",
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "actual": 0,
+      "effect": "order output: success receiver datum: none",
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "actual": "d6aae2059baee188f74917493cf7637e679cd219bdfbbf4dcbeb1d0b",
+      "effect": "order output: LP policy (pool authentication)",
+      "expected": "d6aae2059baee188f74917493cf7637e679cd219bdfbbf4dcbeb1d0b",
+      "passed": true
+    },
+    {
+      "actual": "6c3ea488e6ff940bb6fb1b18fd605b5931d9fefde6440117015ba484cf321200",
+      "effect": "order output: ADA/MIN pool LP asset name",
+      "expected": "6c3ea488e6ff940bb6fb1b18fd605b5931d9fefde6440117015ba484cf321200",
+      "passed": true
+    },
+    {
+      "actual": 0,
+      "effect": "order output: step: SwapExactIn",
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "actual": 1,
+      "effect": "order output: direction A to B (ADA to MIN)",
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "actual": 10000000,
+      "effect": "order output: swap amount (SAOSpecificAmount)",
+      "expected": 10000000,
+      "passed": true
+    },
+    {
+      "actual": 892879821,
+      "effect": "order output: minimum MIN received",
+      "expected": 892879821,
+      "passed": true
+    },
+    {
+      "actual": 0,
+      "effect": "order output: not killable",
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "actual": 2000000,
+      "effect": "order output: max batcher fee",
+      "expected": 2000000,
+      "passed": true
+    },
+    {
+      "actual": 1,
+      "effect": "order output: no expiry",
+      "expected": 1,
+      "passed": true
+    }
+  ],
+  "date": "2026-12-13T18:58:11Z",
+  "fluent": {
+    "commit": "0a3771382a3b4a51c85898ef286d454dd01c669d",
+    "image": "ghcr.io/tx3-lang/tx3-fluent:v0.2.1",
+    "image_digest": "ghcr.io/tx3-lang/tx3-fluent@sha256:d453c788112cdfb3e0dcfbb091ce205d269c95be8dc2fa145d709bfb1219ab8d",
+    "ref": "v0.2.1",
+    "run_url": "https://github.com/tx3-lang/e2e/actions/runs/49150098122",
+    "server_version": "0.2.1"
+  },
+  "identity": {
+    "git_sha": null,
+    "manifest_digest": "sha256:15ad601c4b434643453067af8df5bd0183ee091a65d51cd7d71b326b1e82cc0c",
+    "name": "minswap-v2",
+    "network": "preprod",
+    "operation": "place_exact_in_order",
+    "scope": "open-tx3",
+    "tii_digest": "sha256:e7c1d647f5c24c329131bda319668c2e698977298e7f996d5d15521e41e0149d",
+    "version": "0.1.1"
+  },
+  "inputs": {
+    "minimum_receive": 892879821,
+    "orderscript": "addr_test1zrdf2f2x8pq3wwk3yv936ksmt59rz94mm66yzge8zj9pk7nzkt5t2r5rth0z0unjeyxyd8y0tapapa7c8s3u7ckuj2uqwqj3ap",
+    "swap_amount": 10000000,
+    "trader": "addr_test1qr675vy500hs2pcft5fw52jwu6v5zaxxnjuqa7kngxd77stzkt5t2r5rth0z0unjeyxyd8y0tapapa7c8s3u7ckuj2uq2sg6vg",
+    "trader_pkh": "f5ea30947bef0507095d12ea2a4ee6994174c69cb80efad3419bef41",
+    "trader_stake_key": "62b2e8b50e835dde27f272c90c469c8f5f43d0f7d83c23cf62dc92b8"
+  },
+  "kind": "tools",
+  "protocol": "minswap-v2",
+  "registration": {
+    "path": "deploy/hosted/registrations/minswap_v2",
+    "ref": "open-tx3/minswap-v2:0.1.1",
+    "slug": "minswap_v2",
+    "url": "https://oci.tx3.land",
+    "version": "0.1.1"
+  },
+  "result": "pass",
+  "skill_digest": "sha256:626dc1d1edb15a985c6bf144e885931d7d4eb3a2b2be193f0d9fe1c714e097a7",
+  "summary": {
+    "fee": 1676985,
+    "inputs": [
+      "ea360baeb3a2458304e09ecd641d21061a22b70b8e6c1748422f8db02a6d2a3c#1"
+    ],
+    "mint": {},
+    "network_id": 0,
+    "outputs": [
+      {
+        "address": "addr_test1zrdf2f2x8pq3wwk3yv936ksmt59rz94mm66yzge8zj9pk7nzkt5t2r5rth0z0unjeyxyd8y0tapapa7c8s3u7ckuj2uqwqj3ap",
+        "assets": {},
+        "datum": {
+          "constructor": 0,
+          "fields": [
+            {
+              "constructor": 0,
+              "fields": [
+                {
+                  "bytes": "f5ea30947bef0507095d12ea2a4ee6994174c69cb80efad3419bef41"
+                }
+              ]
+            },
+            {
+              "constructor": 0,
+              "fields": [
+                {
+                  "constructor": 0,
+                  "fields": [
+                    {
+                      "bytes": "f5ea30947bef0507095d12ea2a4ee6994174c69cb80efad3419bef41"
+                    }
+                  ]
+                },
+                {
+                  "constructor": 0,
+                  "fields": [
+                    {
+                      "constructor": 0,
+                      "fields": [
+                        {
+                          "constructor": 0,
+                          "fields": [
+                            {
+                              "bytes": "62b2e8b50e835dde27f272c90c469c8f5f43d0f7d83c23cf62dc92b8"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "constructor": 0,
+              "fields": []
+            },
+            {
+              "constructor": 0,
+              "fields": [
+                {
+                  "constructor": 0,
+                  "fields": [
+                    {
+                      "bytes": "f5ea30947bef0507095d12ea2a4ee6994174c69cb80efad3419bef41"
+                    }
+                  ]
+                },
+                {
+                  "constructor": 0,
+                  "fields": [
+                    {
+                      "constructor": 0,
+                      "fields": [
+                        {
+                          "constructor": 0,
+                          "fields": [
+                            {
+                              "bytes": "62b2e8b50e835dde27f272c90c469c8f5f43d0f7d83c23cf62dc92b8"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "constructor": 0,
+              "fields": []
+            },
+            {
+              "constructor": 0,
+              "fields": [
+                {
+                  "bytes": "d6aae2059baee188f74917493cf7637e679cd219bdfbbf4dcbeb1d0b"
+                },
+                {
+                  "bytes": "6c3ea488e6ff940bb6fb1b18fd605b5931d9fefde6440117015ba484cf321200"
+                }
+              ]
+            },
+            {
+              "constructor": 0,
+              "fields": [
+                {
+                  "constructor": 1,
+                  "fields": []
+                },
+                {
+                  "constructor": 0,
+                  "fields": [
+                    {
+                      "int": 10000000
+                    }
+                  ]
+                },
+                {
+                  "int": 892879821
+                },
+                {
+                  "constructor": 0,
+                  "fields": []
+                }
+              ]
+            },
+            {
+              "int": 2000000
+            },
+            {
+              "constructor": 1,
+              "fields": []
+            }
+          ]
+        },
+        "lovelace": 14000000
+      },
+      {
+        "address": "addr_test1qr675vy500hs2pcft5fw52jwu6v5zaxxnjuqa7kngxd77stzkt5t2r5rth0z0unjeyxyd8y0tapapa7c8s3u7ckuj2uq2sg6vg",
+        "assets": {},
+        "lovelace": 9831361838
+      }
+    ],
+    "reference_inputs": [],
+    "required_signers": [],
+    "ttl": null,
+    "tx_hash": "b7efe253908168a138fa61c45b3c1fb2a312d72238a40fe4ba89a843a96197b5",
+    "validity_start": null
+  },
+  "tool_name": "minswap_v2_preprod_place_exact_in_order",
+  "tx_hash": "b7efe253908168a138fa61c45b3c1fb2a312d72238a40fe4ba89a843a96197b5",
+  "verification_url": "https://github.com/tx3-lang/e2e/actions/runs/49150098122"
+}

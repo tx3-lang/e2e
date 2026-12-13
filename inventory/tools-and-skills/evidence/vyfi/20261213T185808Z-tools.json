@@ -1,0 +1,170 @@
+{
+  "cbor": "cbor/00c4e51a648399d1736856edcc891b0c104a32654c7e365b75a7343f02595476.hex",
+  "checks": [
+    {
+      "actual": "tx3-fluent",
+      "effect": "server",
+      "expected": "tx3-fluent",
+      "passed": true
+    },
+    {
+      "actual": "vyfi_mainnet_swap_a_to_b",
+      "effect": "tool listed",
+      "expected": "vyfi_mainnet_swap_a_to_b",
+      "passed": true
+    },
+    {
+      "actual": "open-tx3/vyfi:0.1.1",
+      "effect": "skill protocol",
+      "expected": "open-tx3/vyfi:0.1.1",
+      "passed": true
+    },
+    {
+      "actual": "sha256:eed710ac761f6964f643383a1c4d6ce3fe521ccc596f37c0f7a48873da50da92",
+      "effect": "skill is the artifact's skill layer",
+      "expected": "sha256:eed710ac761f6964f643383a1c4d6ce3fe521ccc596f37c0f7a48873da50da92",
+      "passed": true
+    },
+    {
+      "actual": "mainnet",
+      "effect": "network Fluent resolved on",
+      "expected": "mainnet",
+      "passed": true
+    },
+    {
+      "actual": "00c4e51a648399d1736856edcc891b0c104a32654c7e365b75a7343f02595476",
+      "effect": "hash Fluent returned",
+      "expected": "00c4e51a648399d1736856edcc891b0c104a32654c7e365b75a7343f02595476",
+      "passed": true
+    },
+    {
+      "actual": "mainnet",
+      "effect": "network",
+      "expected": "mainnet",
+      "passed": true
+    },
+    {
+      "actual": 1,
+      "effect": "body network id",
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "actual": "addr1wykq7svdj3ys97tyyn9uv55r5x9azmef8p4yjy4a50v0r7qmspxts",
+      "effect": "swap order: address",
+      "expected": "addr1wykq7svdj3ys97tyyn9uv55r5x9azmef8p4yjy4a50v0r7qmspxts",
+      "passed": true
+    },
+    {
+      "actual": 101900000,
+      "effect": "swap order: lovelace",
+      "expected": 101900000,
+      "passed": true
+    },
+    {
+      "actual": {},
+      "effect": "swap order: assets",
+      "expected": {},
+      "passed": true
+    },
+    {
+      "actual": "636d0d0118a8933ac167d4c448150bb325deaf7a4fdfb44adc7f2f5ae39b5f40aa85fbc121a625d777a776eca1cb4c923426949c997d8828",
+      "effect": "swap order: user credentials",
+      "expected": "636d0d0118a8933ac167d4c448150bb325deaf7a4fdfb44adc7f2f5ae39b5f40aa85fbc121a625d777a776eca1cb4c923426949c997d8828",
+      "passed": true
+    },
+    {
+      "actual": 3,
+      "effect": "swap order: swap a to b",
+      "expected": 3,
+      "passed": true
+    },
+    {
+      "actual": 500000,
+      "effect": "swap order: minimum received",
+      "expected": 500000,
+      "passed": true
+    }
+  ],
+  "date": "2026-12-13T18:58:08Z",
+  "fluent": {
+    "commit": "0a3771382a3b4a51c85898ef286d454dd01c669d",
+    "image": "ghcr.io/tx3-lang/tx3-fluent:v0.2.1",
+    "image_digest": "ghcr.io/tx3-lang/tx3-fluent@sha256:d453c788112cdfb3e0dcfbb091ce205d269c95be8dc2fa145d709bfb1219ab8d",
+    "ref": "v0.2.1",
+    "run_url": "https://github.com/tx3-lang/e2e/actions/runs/49150098122",
+    "server_version": "0.2.1"
+  },
+  "identity": {
+    "git_sha": null,
+    "manifest_digest": "sha256:7e25e87d74de100d6f668c99c4a208548cb2dd6c1a35e092d0df0a7aa752c053",
+    "name": "vyfi",
+    "network": "mainnet",
+    "operation": "swap_a_to_b",
+    "scope": "open-tx3",
+    "tii_digest": "sha256:e629dbfd5bd608672c09eaa490de424bf2345bc88c61e95123ceb8fb23a3d1b3",
+    "version": "0.1.1"
+  },
+  "inputs": {
+    "min_out": 500000,
+    "orderscript": "addr1wykq7svdj3ys97tyyn9uv55r5x9azmef8p4yjy4a50v0r7qmspxts",
+    "swap_amount": 100000000,
+    "user": "addr1q93k6rgprz5fxwkpvl2vgjq4pwejth400f8aldz2m3lj7khrnd05p259l0qjrf396am6wahv5895ey35y62fexta3q5q3cc3k8",
+    "user_creds": "636d0d0118a8933ac167d4c448150bb325deaf7a4fdfb44adc7f2f5ae39b5f40aa85fbc121a625d777a776eca1cb4c923426949c997d8828"
+  },
+  "kind": "tools",
+  "protocol": "vyfi",
+  "registration": {
+    "path": "deploy/hosted/registrations/vyfi",
+    "ref": "open-tx3/vyfi:0.1.1",
+    "slug": "vyfi",
+    "url": "https://oci.tx3.land",
+    "version": "0.1.1"
+  },
+  "result": "pass",
+  "skill_digest": "sha256:eed710ac761f6964f643383a1c4d6ce3fe521ccc596f37c0f7a48873da50da92",
+  "summary": {
+    "fee": 1665853,
+    "inputs": [
+      "1d005d75ccbb7b0ba88b0aefa30406aa13b993ada3d8394cf7cb9a3862dd1c9e#1"
+    ],
+    "mint": {},
+    "network_id": 1,
+    "outputs": [
+      {
+        "address": "addr1wykq7svdj3ys97tyyn9uv55r5x9azmef8p4yjy4a50v0r7qmspxts",
+        "assets": {},
+        "datum": {
+          "constructor": 0,
+          "fields": [
+            {
+              "bytes": "636d0d0118a8933ac167d4c448150bb325deaf7a4fdfb44adc7f2f5ae39b5f40aa85fbc121a625d777a776eca1cb4c923426949c997d8828"
+            },
+            {
+              "constructor": 3,
+              "fields": [
+                {
+                  "int": 500000
+                }
+              ]
+            }
+          ]
+        },
+        "lovelace": 101900000
+      },
+      {
+        "address": "addr1q93k6rgprz5fxwkpvl2vgjq4pwejth400f8aldz2m3lj7khrnd05p259l0qjrf396am6wahv5895ey35y62fexta3q5q3cc3k8",
+        "assets": {},
+        "lovelace": 318889077
+      }
+    ],
+    "reference_inputs": [],
+    "required_signers": [],
+    "ttl": null,
+    "tx_hash": "00c4e51a648399d1736856edcc891b0c104a32654c7e365b75a7343f02595476",
+    "validity_start": null
+  },
+  "tool_name": "vyfi_mainnet_swap_a_to_b",
+  "tx_hash": "00c4e51a648399d1736856edcc891b0c104a32654c7e365b75a7343f02595476",
+  "verification_url": "https://github.com/tx3-lang/e2e/actions/runs/49150098122"
+}

@@ -1,13 +1,20 @@
 {
   "coordinate": "open-tx3/strike-staking",
   "diagnostic": null,
-  "fluent_image": "ghcr.io/tx3-lang/tx3-fluent:v0.2.0",
-  "fluent_image_digest": "ghcr.io/tx3-lang/tx3-fluent@sha256:49fad0ce59c42b0ade1cbc6e413a95f2079820f3718f0b9c5f5b1eb381193dfa",
-  "fluent_ref": "v0.2.0",
+  "fluent_image": "ghcr.io/tx3-lang/tx3-fluent:v0.2.1",
+  "fluent_image_digest": "ghcr.io/tx3-lang/tx3-fluent@sha256:d453c788112cdfb3e0dcfbb091ce205d269c95be8dc2fa145d709bfb1219ab8d",
+  "fluent_ref": "v0.2.1",
   "history": [
     {
       "date": "2026-12-12T19:39:13Z",
       "file": "evidence/strike-staking/20261212T193913Z-tools.json",
+      "reason": null,
+      "result": "pass",
+      "version": "0.2.0"
+    },
+    {
+      "date": "2026-12-13T18:58:15Z",
+      "file": "evidence/strike-staking/20261213T185815Z-tools.json",
       "reason": null,
       "result": "pass",
       "version": "0.2.0"
@@ -16,22 +23,22 @@
   "hosted_endpoint": "https://fluent.tx3.land/mcp",
   "id": "strike-staking",
   "journey": {
-    "date": "2026-12-12T19:39:13Z",
-    "file": "evidence/strike-staking/20261212T193913Z-tools.json",
-    "run_url": "https://github.com/tx3-lang/e2e/actions/runs/49017376764"
+    "date": "2026-12-13T18:58:15Z",
+    "file": "evidence/strike-staking/20261213T185815Z-tools.json",
+    "run_url": "https://github.com/tx3-lang/e2e/actions/runs/49150098122"
   },
   "manifest_digest": "sha256:2e7f199fbe61a9112ebcbc5a2434ed3d50923dea19e7144eb4a3f0a0aff9d3d7",
   "missing": [],
   "network": "mainnet",
   "operation": "stake",
   "protocol": "Strike Staking",
-  "registration_url": "https://github.com/tx3-lang/tx3-fluent/tree/8b9c91eba3fc9f4498837a86e6671d0a49f77388/deploy/hosted/registrations/strike_staking",
+  "registration_url": "https://github.com/tx3-lang/tx3-fluent/tree/0a3771382a3b4a51c85898ef286d454dd01c669d/deploy/hosted/registrations/strike_staking",
   "registry_url": "https://tx3.land/protocol/open-tx3/strike-staking",
-  "self_hosting_url": "https://github.com/tx3-lang/tx3-fluent/blob/8b9c91eba3fc9f4498837a86e6671d0a49f77388/docs/self-hosting.md",
+  "self_hosting_url": "https://github.com/tx3-lang/tx3-fluent/blob/0a3771382a3b4a51c85898ef286d454dd01c669d/docs/self-hosting.md",
   "skill_digest": "sha256:befe2e8899fc14d7920ecd22c12d1853d707c30cdf1a528e5223fe35dd7e1df8",
   "status": "complete",
   "tii_digest": "sha256:7933dfc2b590de3a2d154f1dbfac93947e2c63e71f8f614b6b135bfaa4e98e30",
   "tool": "strike_staking_mainnet_stake",
-  "tx_hash": "cf8c2ba6d8bc51e9ed1d3cdd906b2680089b566a5872d3891f822b42909c0ad9",
+  "tx_hash": "bec9d8dfbec6b7bc56f71b2eef63b1e666248c950b9fa56937332a03974ceea0",
   "version": "0.2.0"
 }

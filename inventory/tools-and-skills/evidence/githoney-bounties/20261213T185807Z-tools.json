@@ -1,0 +1,78 @@
+{
+  "checks": [
+    {
+      "actual": "tx3-fluent",
+      "effect": "server",
+      "expected": "tx3-fluent",
+      "passed": true
+    },
+    {
+      "actual": "githoney_bounties_preprod_assign_bounty",
+      "effect": "tool listed",
+      "expected": "githoney_bounties_preprod_assign_bounty",
+      "passed": true
+    },
+    {
+      "actual": "open-tx3/githoney-bounties:0.1.1",
+      "effect": "skill protocol",
+      "expected": "open-tx3/githoney-bounties:0.1.1",
+      "passed": true
+    },
+    {
+      "actual": "sha256:7736ebb90f36686ff16ccd63a1a7a45da79354f0e077c90029fd1e32922434f1",
+      "effect": "skill is the artifact's skill layer",
+      "expected": "sha256:7736ebb90f36686ff16ccd63a1a7a45da79354f0e077c90029fd1e32922434f1",
+      "passed": true
+    },
+    {
+      "actual": "tool error invalid_arguments: invalid arguments: \"admin\" is a required property (3 more)",
+      "effect": "operation prepared",
+      "expected": "prepared_unsigned",
+      "passed": false
+    }
+  ],
+  "date": "2026-12-13T18:58:07Z",
+  "fluent": {
+    "commit": "0a3771382a3b4a51c85898ef286d454dd01c669d",
+    "image": "ghcr.io/tx3-lang/tx3-fluent:v0.2.1",
+    "image_digest": "ghcr.io/tx3-lang/tx3-fluent@sha256:d453c788112cdfb3e0dcfbb091ce205d269c95be8dc2fa145d709bfb1219ab8d",
+    "ref": "v0.2.1",
+    "run_url": "https://github.com/tx3-lang/e2e/actions/runs/49150098122",
+    "server_version": "0.2.1"
+  },
+  "identity": {
+    "git_sha": null,
+    "manifest_digest": "sha256:7961c0f6da2cbd119d8a9b80c2e44d710ffaa1cdc39efcf8c0b267f9ff3362a9",
+    "name": "githoney-bounties",
+    "network": "preprod",
+    "operation": "assign_bounty",
+    "scope": "open-tx3",
+    "tii_digest": "sha256:0b450fee94be903ad4c864fb32a9846d50a8906a32828fe41bea38e71c8b203a",
+    "version": "0.1.1"
+  },
+  "inputs": {
+    "bounty_ref": "d35706591f2dcdeb0b87cce2fd076ebab05894f2db218b47886a6c9f5ffd54ea#0",
+    "contributor": "addr_test1qp60dyzqsne33p894skelx8jszacj93842kypqdnnejtfrwknmt4p06vzvvs35jh0sgja5uepf72twx6tpryw4sxxsasuv0s62",
+    "contributor_payment_credential": "74f6904084f31884e5ac2d9f98f280bb891627aaac4081b39e64b48d",
+    "contributor_stake_credential": "d69ed750bf4c131908d2577c112ed3990a7ca5b8da5846475606343b",
+    "initial_funds": 13000000,
+    "min_ada": 3000000,
+    "since": 140633293,
+    "until": 140633953,
+    "vault": "addr_test1wr5nj776ygd7d7vwcw3f9fknj4axx0wzy67y3qu8dqtscys7w9q65"
+  },
+  "kind": "tools",
+  "protocol": "githoney-bounties",
+  "reason": "operation prepared (expected prepared_unsigned, got tool error invalid_arguments: invalid arguments: \"admin\" is a required property (3 more))",
+  "registration": {
+    "path": "deploy/hosted/registrations/githoney_bounties",
+    "ref": "open-tx3/githoney-bounties:0.1.1",
+    "slug": "githoney_bounties",
+    "url": "https://oci.tx3.land",
+    "version": "0.1.1"
+  },
+  "result": "outstanding",
+  "skill_digest": "sha256:7736ebb90f36686ff16ccd63a1a7a45da79354f0e077c90029fd1e32922434f1",
+  "tool_name": "githoney_bounties_preprod_assign_bounty",
+  "verification_url": "https://github.com/tx3-lang/e2e/actions/runs/49150098122"
+}

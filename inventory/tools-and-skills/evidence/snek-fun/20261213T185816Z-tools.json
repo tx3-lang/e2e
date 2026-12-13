@@ -1,0 +1,333 @@
+{
+  "cbor": "cbor/481f1ecd12fca60ab158e928a3df19a650dd96dc91c8c92d1c70bb7675ec8b09.hex",
+  "checks": [
+    {
+      "actual": "tx3-fluent",
+      "effect": "server",
+      "expected": "tx3-fluent",
+      "passed": true
+    },
+    {
+      "actual": "snek_fun_mainnet_place_buy_order",
+      "effect": "tool listed",
+      "expected": "snek_fun_mainnet_place_buy_order",
+      "passed": true
+    },
+    {
+      "actual": "open-tx3/snek-fun:0.1.1",
+      "effect": "skill protocol",
+      "expected": "open-tx3/snek-fun:0.1.1",
+      "passed": true
+    },
+    {
+      "actual": "sha256:d9926677ccd09c4253f4ba3853d4f1da6a612711faac91ec34ca4564676b11e1",
+      "effect": "skill is the artifact's skill layer",
+      "expected": "sha256:d9926677ccd09c4253f4ba3853d4f1da6a612711faac91ec34ca4564676b11e1",
+      "passed": true
+    },
+    {
+      "actual": "mainnet",
+      "effect": "network Fluent resolved on",
+      "expected": "mainnet",
+      "passed": true
+    },
+    {
+      "actual": "481f1ecd12fca60ab158e928a3df19a650dd96dc91c8c92d1c70bb7675ec8b09",
+      "effect": "hash Fluent returned",
+      "expected": "481f1ecd12fca60ab158e928a3df19a650dd96dc91c8c92d1c70bb7675ec8b09",
+      "passed": true
+    },
+    {
+      "actual": "mainnet",
+      "effect": "network",
+      "expected": "mainnet",
+      "passed": true
+    },
+    {
+      "actual": 1,
+      "effect": "body network id",
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "actual": "addr1z8v3gwkxx3emz73pt5dhfpxlk6kxkjsqqkltpcn2djsze94s2hu5cuh44qsavga9u387q27r8u02z2zgffus2ggmtv0ssz3k73",
+      "effect": "buy order: address",
+      "expected": "addr1z8v3gwkxx3emz73pt5dhfpxlk6kxkjsqqkltpcn2djsze94s2hu5cuh44qsavga9u387q27r8u02z2zgffus2ggmtv0ssz3k73",
+      "passed": true
+    },
+    {
+      "actual": 71600000,
+      "effect": "buy order: lovelace",
+      "expected": 71600000,
+      "passed": true
+    },
+    {
+      "actual": {},
+      "effect": "buy order: assets",
+      "expected": {},
+      "passed": true
+    },
+    {
+      "actual": "01",
+      "effect": "buy order: version marker",
+      "expected": "01",
+      "passed": true
+    },
+    {
+      "actual": "cb7b4e21092412bead0366742b4028a13c7c5fe1da0e5b5ec684cab7",
+      "effect": "buy order: owner payment key",
+      "expected": "cb7b4e21092412bead0366742b4028a13c7c5fe1da0e5b5ec684cab7",
+      "passed": true
+    },
+    {
+      "actual": "b055f94c72f5a821d623a5e44fe02bc33f1ea128484a7905211b5b1f",
+      "effect": "buy order: owner stake key",
+      "expected": "b055f94c72f5a821d623a5e44fe02bc33f1ea128484a7905211b5b1f",
+      "passed": true
+    },
+    {
+      "actual": "",
+      "effect": "buy order: pays ada",
+      "expected": "",
+      "passed": true
+    },
+    {
+      "actual": "c4dd822c92c486a06933042c49e0f4e0a0440907420d9743321f4105",
+      "effect": "buy order: token policy",
+      "expected": "c4dd822c92c486a06933042c49e0f4e0a0440907420d9743321f4105",
+      "passed": true
+    },
+    {
+      "actual": "5468652052616e6368204d6173636f74",
+      "effect": "buy order: token name",
+      "expected": "5468652052616e6368204d6173636f74",
+      "passed": true
+    },
+    {
+      "actual": 1,
+      "effect": "buy order: exact input",
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "actual": 69000000,
+      "effect": "buy order: ada offered",
+      "expected": 69000000,
+      "passed": true
+    },
+    {
+      "actual": 1100000,
+      "effect": "buy order: minimum ada back",
+      "expected": 1100000,
+      "passed": true
+    },
+    {
+      "actual": 1500000,
+      "effect": "buy order: executor fee",
+      "expected": 1500000,
+      "passed": true
+    },
+    {
+      "actual": "e865941988edcca559268b57b7ee939974fd42fd26c7e1acd7a50678",
+      "effect": "buy order: permitted executor",
+      "expected": "e865941988edcca559268b57b7ee939974fd42fd26c7e1acd7a50678",
+      "passed": true
+    },
+    {
+      "actual": 1776527736335,
+      "effect": "buy order: deadline",
+      "expected": 1776527736335,
+      "passed": true
+    },
+    {
+      "actual": "cb7b4e21092412bead0366742b4028a13c7c5fe1da0e5b5ec684cab7",
+      "effect": "buy order: owner",
+      "expected": "cb7b4e21092412bead0366742b4028a13c7c5fe1da0e5b5ec684cab7",
+      "passed": true
+    }
+  ],
+  "date": "2026-12-13T18:58:16Z",
+  "fluent": {
+    "commit": "0a3771382a3b4a51c85898ef286d454dd01c669d",
+    "image": "ghcr.io/tx3-lang/tx3-fluent:v0.2.1",
+    "image_digest": "ghcr.io/tx3-lang/tx3-fluent@sha256:d453c788112cdfb3e0dcfbb091ce205d269c95be8dc2fa145d709bfb1219ab8d",
+    "ref": "v0.2.1",
+    "run_url": "https://github.com/tx3-lang/e2e/actions/runs/49150098122",
+    "server_version": "0.2.1"
+  },
+  "identity": {
+    "git_sha": null,
+    "manifest_digest": "sha256:0ef0a5355a52718da2f09ab7ad90947b5bc4c06fcc20b799f34f44927ff7743e",
+    "name": "snek-fun",
+    "network": "mainnet",
+    "operation": "place_buy_order",
+    "scope": "open-tx3",
+    "tii_digest": "sha256:365160f37f5bfae1fa7ca86fe712483c1e520edc5918170bb10dd5ec14d825e9",
+    "version": "0.1.1"
+  },
+  "inputs": {
+    "ada_input": 69000000,
+    "deadline_ms": 1776527736335,
+    "empty_bytes": "",
+    "orderscript": "addr1z8v3gwkxx3emz73pt5dhfpxlk6kxkjsqqkltpcn2djsze94s2hu5cuh44qsavga9u387q27r8u02z2zgffus2ggmtv0ssz3k73",
+    "token_name": "5468652052616e6368204d6173636f74",
+    "token_policy": "c4dd822c92c486a06933042c49e0f4e0a0440907420d9743321f4105",
+    "total_escrow_ada": 71600000,
+    "user": "addr1q89hkn3ppyjp904dqdn8g26q9zsnclzlu8dquk67c6zv4das2hu5cuh44qsavga9u387q27r8u02z2zgffus2ggmtv0shjncd5",
+    "user_pkh": "cb7b4e21092412bead0366742b4028a13c7c5fe1da0e5b5ec684cab7",
+    "user_stake_key": "b055f94c72f5a821d623a5e44fe02bc33f1ea128484a7905211b5b1f"
+  },
+  "kind": "tools",
+  "protocol": "snek-fun",
+  "registration": {
+    "path": "deploy/hosted/registrations/snek_fun",
+    "ref": "open-tx3/snek-fun:0.1.1",
+    "slug": "snek_fun",
+    "url": "https://oci.tx3.land",
+    "version": "0.1.1"
+  },
+  "result": "pass",
+  "skill_digest": "sha256:d9926677ccd09c4253f4ba3853d4f1da6a612711faac91ec34ca4564676b11e1",
+  "summary": {
+    "fee": 1722965,
+    "inputs": [
+      "932551a624bdd3de2171bc4d13e9f5af582bf885ec2d0cf4e8b53dae01b09b31#2",
+      "c1e67310189d622001421fced49a651152285bc874b07178e35df3b31293a54d#3",
+      "cc4d4f2383e55a06e2bb2d43bf5d943d084724f5d0e2ab95cce113f8c40f86ae#3",
+      "f2092929dc3e666dc18a47576354f174ef6e314564504d756e566cf6561dc290#3",
+      "f20ace27377371da001cb29ed5e89674e7dd45ce3385f7e16f8deebbad64dea2#1"
+    ],
+    "mint": {},
+    "network_id": 1,
+    "outputs": [
+      {
+        "address": "addr1z8v3gwkxx3emz73pt5dhfpxlk6kxkjsqqkltpcn2djsze94s2hu5cuh44qsavga9u387q27r8u02z2zgffus2ggmtv0ssz3k73",
+        "assets": {},
+        "datum": {
+          "constructor": 0,
+          "fields": [
+            {
+              "bytes": "01"
+            },
+            {
+              "constructor": 0,
+              "fields": [
+                {
+                  "constructor": 0,
+                  "fields": [
+                    {
+                      "bytes": "cb7b4e21092412bead0366742b4028a13c7c5fe1da0e5b5ec684cab7"
+                    }
+                  ]
+                },
+                {
+                  "constructor": 0,
+                  "fields": [
+                    {
+                      "constructor": 0,
+                      "fields": [
+                        {
+                          "constructor": 0,
+                          "fields": [
+                            {
+                              "bytes": "b055f94c72f5a821d623a5e44fe02bc33f1ea128484a7905211b5b1f"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "constructor": 0,
+              "fields": [
+                {
+                  "bytes": ""
+                },
+                {
+                  "bytes": ""
+                }
+              ]
+            },
+            {
+              "constructor": 0,
+              "fields": [
+                {
+                  "bytes": "c4dd822c92c486a06933042c49e0f4e0a0440907420d9743321f4105"
+                },
+                {
+                  "bytes": "5468652052616e6368204d6173636f74"
+                }
+              ]
+            },
+            {
+              "constructor": 0,
+              "fields": [
+                {
+                  "int": 1
+                },
+                {
+                  "int": 69000000
+                }
+              ]
+            },
+            {
+              "int": 1100000
+            },
+            {
+              "int": 1500000
+            },
+            {
+              "bytes": "e865941988edcca559268b57b7ee939974fd42fd26c7e1acd7a50678"
+            },
+            {
+              "int": 1776527736335
+            },
+            {
+              "bytes": "cb7b4e21092412bead0366742b4028a13c7c5fe1da0e5b5ec684cab7"
+            }
+          ]
+        },
+        "lovelace": 71600000
+      },
+      {
+        "address": "addr1q89hkn3ppyjp904dqdn8g26q9zsnclzlu8dquk67c6zv4das2hu5cuh44qsavga9u387q27r8u02z2zgffus2ggmtv0shjncd5",
+        "assets": {
+          "0691b2fecca1ac4f53cb6dfb00b7013e561d1f34403b957cbb5af1fa.4e49474854": 458531572,
+          "14628c260a749e78e69e58acca32d0baa09808d50388c84fa7e1ae47.0014df10424f4c54": 4804564504850,
+          "1f3aec8bfe7ea4fe14c5f121e2a92e301afe414147860d557cac7e34.5553444378": 785281,
+          "279c909f348e533da5808898f87f9a14bb2c3dfbbacccd631d927a3f.534e454b": 2363,
+          "2b28c81dbba6d67e4b5a997c6be1212cba9d60d33f82444ab8b1f218.42414e4b": 1085700,
+          "49e423161ef818adc475c783571cb479d5f15ad52a01a240eacc0d3b.434f434b": 68,
+          "507411245fdcdf6fb3511617c108a76e9778214b9c202c7108b3d027.0014df104d455045": 12535189081,
+          "73797786382c0832b5787a5b306f5308488f14571b7061f79396ad2c.4c756d70": 25389,
+          "7507734918533b3b896241b4704f3d4ce805256b01da6fcede430436.42616279534e454b": 88206,
+          "97075bf380e65f3c63fb733267adbb7d42eec574428a754d2abca55b.436861726c6573207468652043686164": 11606,
+          "97bbb7db0baef89caefce61b8107ac74c7a7340166b39d906f174bec.54616c6f73": 9018,
+          "97e22b8e5dbadc969a5008934350a974629e74e64b33138c36531d92.0014df1015c568b41ba5a0c5a1f41c90aa9088836d7b29f3ef315a80af319b8d": 288824,
+          "a1b085f414fb7799d378e90e39d24c9e54c841a311d72b2f57cba293.42554e4e59": 8973927,
+          "ac597ca62a32cab3f4766c8f9cd577e50ebb1d00383ec7fa3990b016.435241574a55": 24863697,
+          "bf2259acfec563413157db6a2f3e6bf246c6f91d82c2e04ae7600cfe.526574697265": 35240097,
+          "c579a5061f93c3e768e6495583d5a6d176df03d1418a89538626bf67.414e4f3737": 1,
+          "d9d59e71eb99e653a493956a6826a406060706bd8c9a2427b3564f64.5045525020434f494e": 10999,
+          "e7c77b2784e52949b3f95f8f9f2d1668dd47d7ed56491eab588bb730.534f4c414441": 6893,
+          "f13ac4d66b3ee19a6aa0f2a22298737bd907cc95121662fc971b5275.535452494b45": 20468977,
+          "f66d78b4a3cb3d37afa0ec36461e51ecbde00f26c8f0a68f94b69880.69425443": 6,
+          "f71b4cf652d8edb33a57928b8b8a546a3c954b7ba24db5583ac79b34.534f4e474d41524b4554434150": 71,
+          "ffc3c757828597afb0a063c67581e009f0bba6ccb5c46ff35d3e3c5c.4775696e656120506967": 8209135
+        },
+        "lovelace": 438505
+      }
+    ],
+    "reference_inputs": [],
+    "required_signers": [],
+    "ttl": null,
+    "tx_hash": "481f1ecd12fca60ab158e928a3df19a650dd96dc91c8c92d1c70bb7675ec8b09",
+    "validity_start": null
+  },
+  "tool_name": "snek_fun_mainnet_place_buy_order",
+  "tx_hash": "481f1ecd12fca60ab158e928a3df19a650dd96dc91c8c92d1c70bb7675ec8b09",
+  "verification_url": "https://github.com/tx3-lang/e2e/actions/runs/49150098122"
+}
