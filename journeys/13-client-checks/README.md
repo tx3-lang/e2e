@@ -91,8 +91,8 @@ Pull requests run `journey.sh` and the six language jobs against the fixture rel
 interface with no integer parameter. A fixture pass proves the harness and is never an
 onboarding record. The journey asserts these outcomes:
 
-- **Positive.** Python and TypeScript pass `settle`, Python passes `place_order` (`Bytes` and
-  multi-word names) and `transfer` on the no-integer interface. A record carries the release's
+- **Positive.** Python and TypeScript pass `settle` and `place_order` (`Bytes` and multi-word
+  names), and Python passes `transfer` on the no-integer interface. A record carries the release's
   publication date, and its directory is created when missing.
 - **Wrong release.** A wrong manifest digest, TII digest or source commit fails.
 - **Wrong operation or input.** An operation the interface does not declare fails, and so does a
@@ -111,10 +111,10 @@ onboarding record. The journey asserts these outcomes:
   attempt, and another language's record in Swift's place each leave five successful rows and
   a failed overall result.
 
-The generated TypeScript client sends multi-word parameter names in camelCase and bytes as raw
-arrays, so it fails `place_order` at the request check. The journey expects this failure until
-the `ts-client` template is fixed. A pass prints `XPASS` as the cue to drop the expectation.
+The generated TypeScript client takes multi-word parameter names as their schema keys
+(`datum_tag`, `refund_to`), as the TRP expects; its `place_order` check passes the request check.
 
-- **Toolchain gate:** `#@ min-tx3c: 0.25.0`, the first tx3c with all six built-in client
-  templates. The journey needs `python3` (3.10 or later for the Python consumer), `node` and
+- **Toolchain gate:** `#@ min-tx3c: 0.25.1`, the first tx3c whose TypeScript client keeps
+  parameter names as their schema keys (0.25.0 was the first with all six built-in client
+  templates). The journey needs `python3` (3.10 or later for the Python consumer), `node` and
   `npm`.
