@@ -12,7 +12,7 @@ New protocols complete: 0 of 4. Each new identity counts once across networks an
 |---|---|---|---|---|---|---|
 | [Minswap V2](#minswap-v2) | Minswap | `place_exact_in_order` | preprod | `open-tx3/minswap-v2:0.1.1` | outstanding (5) | - |
 | [Liqwid V2](#liqwid-v2) | Liqwid | `supply_ada` | preview | `open-tx3/liqwid-v2:0.1.1` | outstanding (5) | - |
-| [WingRiders V2](#wingriders-v2) | WingRiders | `place_swap_request` | mainnet | `open-tx3/wingriders-v2:0.1.1` | outstanding (5) | - |
+| [WingRiders V2](#wingriders-v2) | WingRiders | `place_swap_request` | mainnet | `open-tx3/wingriders-v2:0.1.1` | outstanding (7) | 2026-12-13T15:37:14Z (outside the period) |
 | [Dano Finance](#dano-clmm) | Dano Finance (Danogo) | `swap_single_pool` | preprod | `open-tx3/dano-clmm:0.1.1` | outstanding (5) | - |
 
 <a id="minswap-v2"></a>
@@ -104,11 +104,13 @@ Team: WingRiders. Operation `place_swap_request` on mainnet, coordinate `open-tx
 
 Outstanding:
 
-- resolution: no evidence for 0.1.1 yet
 - clients: no evidence for 0.1.1 yet
 - docs: no evidence for 0.1.1 yet
 - tools: no evidence for 0.1.1 yet
-- registry: no evidence for 0.1.1 yet
+- registry: README lacks docs link
+- registry: README lacks example link
+- registry: README lacks tools link
+- registry: README lacks skill link
 
 | Field | Value |
 |---|---|
@@ -127,6 +129,11 @@ Outstanding:
 | registry_url | https://tx3.land/protocol/open-tx3/wingriders-v2 |
 | sign-off | not requested (2026-12-10; receipt kept internally) |
 
+Evidence:
+
+- resolution: [evidence/wingriders-v2/20261213T153714Z-resolution.json](evidence/wingriders-v2/20261213T153714Z-resolution.json) (2026-12-13T15:37:14Z)
+- registry: [evidence/wingriders-v2/20261213T153714Z-registry.json](evidence/wingriders-v2/20261213T153714Z-registry.json) (2026-12-13T15:37:14Z)
+
 Selection evidence:
 
 - activity: 22,179 transactions (whole dapp) in the 30 days to 2026-11-15 (2026-11-15; [source](https://cardano.org/apps/leaderboard/))
@@ -137,6 +144,8 @@ Selection evidence:
 |---|---|---|---|---|
 | 2026-12-10T14:31:00Z | [release](evidence/wingriders-v2/20261210T143100Z-release.json) | 0.1.1 | - |  |
 | 2026-12-11T00:40:00Z | [reconciliation](evidence/wingriders-v2/20261211T004000Z-reconciliation.json) | - | new |  |
+| 2026-12-13T15:37:14Z | [registry](evidence/wingriders-v2/20261213T153714Z-registry.json) | 0.1.1 | outstanding | README lacks docs link; README lacks example link; README lacks tools link; README lacks skill link |
+| 2026-12-13T15:37:14Z | [resolution](evidence/wingriders-v2/20261213T153714Z-resolution.json) | 0.1.1 | pass |  |
 
 <a id="dano-clmm"></a>
 ## Dano Finance
