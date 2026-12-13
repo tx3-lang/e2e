@@ -1,0 +1,20 @@
+{
+  "docs": {
+    "pin_is_source_head": true,
+    "site_repo": "txpipe/docs",
+    "source_ref": "main",
+    "source_repo": "tx3-lang/docs",
+    "tx3_lang_docs_sha": "07074b30dc2aab12fbe5967e3689fca034581326",
+    "txpipe_docs_commit": "7bf4d3bf1a609808ccc2ef666d70c2313f4427c4",
+    "txpipe_docs_tx3_pin": "07074b30dc2aab12fbe5967e3689fca034581326"
+  },
+  "pages": {
+    "https://docs.txpipe.io/tx3/consuming/agents": {
+      "file": "page-0.md",
+      "last_modified": "Thu, 10 Dec 2026 22:12:08 GMT",
+      "raw": "https://raw.githubusercontent.com/tx3-lang/docs/main/consuming/agents/index.mdx",
+      "raw_sha256": "fixture"
+    }
+  },
+  "url": "https://docs.txpipe.io/tx3/consuming/agents"
+}
