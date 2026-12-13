@@ -6,7 +6,8 @@
 `probe` starts the configured Fluent once and lists its tools. `state` reads one
 turn's stream-JSON for the harness. `verify` reads the whole transcript, decodes
 the prepared transaction with the inventory's decoder and writes the dated
-record, the redacted transcript and its README. Standard library only.
+record, the redacted transcript and its README. `recheck` rewrites a dated record
+from its own transcript when the checks change. Standard library only.
 """
 
 from __future__ import annotations
@@ -38,6 +39,12 @@ SITE_REPO, SITE_SUBMODULE = "txpipe/docs", "submodules/tx3"
 CHARSET = "qpzry9x8gf2tvdw0s3jn54khce6mua7l"
 ADDRESS = re.compile(rf"\b((?:addr|stake)(?:_test)?1[{CHARSET}]{{6,}})(?:\s*(?:…|\.\.\.)\s*([{CHARSET}]+))?")
 AMOUNT = re.compile(r"(?<![\w.,])(\d{1,3}(?:,\d{3})+|\d+)(?:\.(\d+))?\s*(lovelace|t?ADA|₳)(?!\w)", re.IGNORECASE)
+# An amount hedged as approximate ("about 0.17 ADA", "1.49 ADA or so") is a comparison, not a claim
+# about the transaction's exact values.
+HEDGE_BEFORE = re.compile(r"(?:\b(?:about|around|roughly|approximately|nearly|almost)|[~≈])\s*$", re.IGNORECASE)
+HEDGE_AFTER = re.compile(r"^\s*or so\b", re.IGNORECASE)
+# The request turn asks for the receiver with a question or a polite request ("Please send me …").
+ASKS = re.compile(r"\?|\b(?:please|I need|I'll need|let me know|send me|tell me|give me|share|provide)\b", re.IGNORECASE)
 UNSIGNED = re.compile(r"\bunsigned\b|\bnot\b[^.]{0,40}\b(?:signed|submitted)\b"
                       r"|\bnothing\b[^.]{0,40}\b(?:signed|sent|submitted|moves?)\b", re.IGNORECASE)
 RAW_LINK = re.compile(r'href="(https://raw\.githubusercontent\.com/[^"]+\.mdx?)"')
@@ -230,9 +237,13 @@ def result_value(block) -> tuple:
     return value, None
 
 
-def amounts(text: str):
-    """Each ADA or lovelace amount the text states: (lovelace, the precision it was written to, as written)."""
+def amounts(text: str, hedged: bool = True):
+    """Each ADA or lovelace amount the text states: (lovelace, the precision it was written to, as written).
+    With `hedged` false, amounts marked as approximate are left out."""
     for m in AMOUNT.finditer(text):
+        if not hedged and (HEDGE_BEFORE.search(text[max(0, m.start() - 20):m.start()])
+                           or HEDGE_AFTER.match(text[m.end():m.end() + 12])):
+            continue
         whole, fraction = int(m.group(1).replace(",", "")), (m.group(2) or "")[:6]
         if m.group(3).lower() == "lovelace":
             yield whole, 1, m.group(0)
@@ -241,8 +252,8 @@ def amounts(text: str):
 
 
 def explanation(text: str, summary: dict) -> list:
-    """The agent's explanation states the network, the amount and the fee, and nothing the transaction
-    does not hold."""
+    """The agent's explanation states the network, the amount and the fee, and no exact amount or address
+    the transaction does not hold."""
     fee, outputs = summary["fee"], [o["lovelace"] for o in summary["outputs"]]
     known = {QUANTITY, fee, QUANTITY + fee, sum(outputs) + fee, *outputs}
     stated = list(amounts(text))
@@ -255,7 +266,8 @@ def explanation(text: str, summary: dict) -> list:
         _check("explanation states the amount", QUANTITY, QUANTITY if any(v == QUANTITY for v, _, _ in stated) else "not stated"),
         _check("explanation states the fee", fee, fee if fee_stated else "not stated"),
         _check("explanation's amounts are the transaction's", [],
-               [written for value, step, written in stated if not any(abs(value - k) < step for k in known)]),
+               [written for value, step, written in amounts(text, hedged=False)
+                if not any(abs(value - k) < step for k in known)]),
         _check("explanation's addresses are the transaction's", [], unknown),
         _check("explanation says nothing is signed", "unsigned", "unsigned" if UNSIGNED.search(text) else "not said"),
     ]
@@ -289,7 +301,8 @@ def evaluate(t: dict, sender: str, receiver: str, reg: dict) -> tuple:
     txs = [i for i, c in enumerate(use) if short(c).endswith(f"_{OPERATION}")]
     loaded = "loaded first" if skills and txs and skills[0] < txs[0] else "not loaded" if not skills else \
         "no transaction call" if not txs else "loaded after"
-    asked = "?" in t["finals"].get("request", "") and re.search(r"address|receiver|recipient|friend", t["finals"].get("request", ""), re.I)
+    request = t["finals"].get("request", "")
+    asked = ASKS.search(request) and re.search(r"address|receiver|recipient|friend", request, re.I)
     given = {sender, receiver}
     invented = sorted({m.group(1) for c in use for m in ADDRESS.finditer(json.dumps(c["input"]))} - given)
     checks += [_check("Skill loaded before the transaction tool", "loaded first", loaded),
@@ -380,46 +393,88 @@ revisions, the versions and digests, every tool call with its inputs, the transa
 its decoded effects, and each check; `transcript.jsonl` is both sessions' stream-JSON.
 Environment values appear as `<NAME>`, including the address bytes in the transcript's CBOR.
 To rerun it, see `journeys/15-agent-docs-transfer/README.md`.
-"""
+{rechecked}"""
 
 
 def record(args) -> dict:
-    date, sender, receiver = args.date or now(), os.environ.get(SENDER_ENV, ""), os.environ.get(RECEIVER_ENV, "")
     lines = args.transcript.read_text().splitlines() if args.transcript.is_file() else []
+    return write_record(
+        args.out, args.date or now(), lines,
+        guide_info=load(args.guide_dir / "guide.json") if (args.guide_dir / "guide.json").is_file() else None,
+        reg=registration(args.work), probed=load(args.probe) if args.probe and args.probe.is_file() else None,
+        source_checks=load(args.sources) if args.sources and args.sources.is_file() else [],
+        claude_version=args.claude_version, trp_key=args.trp_key_source, error=args.error)
+
+
+def unredact(text: str, values: dict) -> str:
+    """A record's transcript as the harness held it: a placeholder next to hex digits stands for the
+    address bytes in the CBOR, any other for the address (a shortened one comes back whole)."""
+    for name, value in values.items():
+        tag, raw = re.escape(f"<{name}>"), bech32_bytes(value)
+        if raw:
+            text = re.sub(rf"(?<=[0-9a-fA-F]){tag}|{tag}(?=[0-9a-fA-F])", raw.hex(), text)
+        text = text.replace(f"<{name}>", value)
+    return text
+
+
+def recheck(args) -> dict:
+    """Rewrite a dated record from its own transcript with the current checks. The party addresses come
+    from the environment; the transcript must redact back to itself and prepare the same transaction."""
+    old, redacted = load(args.record / "record.json"), (args.record / "transcript.jsonl").read_text()
+    parties = {n: os.environ[n] for n in (SENDER_ENV, RECEIVER_ENV) if os.environ.get(n)}
+    if len(parties) != 2:
+        raise ValueError(f"{SENDER_ENV} and {RECEIVER_ENV} must be the run's addresses")
+    text = unredact(redacted, parties)
+    if redact(text, parties) != redacted:
+        raise ValueError("these addresses do not restore the transcript")
+    source_checks = [c for c in old["checks"] if c["effect"].startswith(("mcp.json", "fluent/"))]
+    rec = write_record(args.record, old["date"], text.splitlines(), guide_info=old["guide"], reg=old["registration"],
+                       probed=old["fluent"], source_checks=source_checks, claude_version=old["agent"]["claude_code_version"],
+                       trp_key=old["trp_key"], rechecked={"at": now(), "previous": old["result"],
+                                                          "previous_reason": old.get("reason")},
+                       same_tx=old["transaction"]["tx_hash"])
+    return rec
+
+
+def write_record(out: Path, date: str, lines: list, *, guide_info, reg, probed, source_checks, claude_version,
+                 trp_key, error=None, rechecked=None, same_tx=None) -> dict:
+    sender, receiver = os.environ.get(SENDER_ENV, ""), os.environ.get(RECEIVER_ENV, "")
     t = read_transcript(lines)
-    guide_info = load(args.guide_dir / "guide.json") if (args.guide_dir / "guide.json").is_file() else None
-    probed = load(args.probe) if args.probe and args.probe.is_file() else None
-    source_checks = load(args.sources) if args.sources and args.sources.is_file() else []
-    reg = registration(args.work)
     checks, facts = evaluate(t, sender, receiver, reg) if "use" in t["inits"] else ([], {})
     checks = source_checks + checks
     failed = [f"{c['effect']} (expected {c['expected']}, got {c['actual']})" for c in checks if not c["passed"]]
-    reasons = [args.error] if args.error else [] if "use" in t["inits"] else ["the use session did not run"]
+    reasons = [error] if error else [] if "use" in t["inits"] else ["the use session did not run"]
     if reasons or failed:  # a failed tool call explains the checks that follow it
         reasons += facts.get("tool_errors", []) + failed
     rec = {"kind": "agent-docs-transfer", "date": date, "result": "outstanding" if reasons else "pass",
            "guide": guide_info, "registration": reg, "fluent": probed,
-           "agent": {"claude_code_version": args.claude_version, "model": MODEL, "models_reported": sorted(t["models"]),
+           "agent": {"claude_code_version": claude_version, "model": MODEL, "models_reported": sorted(t["models"]),
                      "sessions": {s: e.get("session_id") for s, e in t["inits"].items()},
                      "cost_usd_estimate": round(t["cost"], 4)},
-           "trp_key": args.trp_key_source, "prompts": t["prompts"],
+           "trp_key": trp_key, "prompts": t["prompts"],
            "tool_calls": [{"session": c["session"], "step": c["step"], "tool": c["tool"], "input": c["input"],
                            "error": bool(result_value(t["results"].get(c["id"]))[1])} for c in t["calls"]],
            "transaction": {k: facts.get(k) for k in ("tx_hash", "cbor_sha256", "cbor_bytes", "decoded", "fluent_protocol")},
            "tool_errors": facts.get("tool_errors", []), "explanation": t["finals"].get("explain"), "checks": checks}
     if reasons:
         rec["reason"] = "; ".join(reasons)
+    if rechecked:
+        rec["rechecked"] = rechecked
+    if same_tx and rec["transaction"]["tx_hash"] != same_tx:
+        raise ValueError(f"re-checked transaction {rec['transaction']['tx_hash']} is not the record's {same_tx}")
     values = secrets()
-    args.out.mkdir(parents=True, exist_ok=True)
-    (args.out / "record.json").write_text(redact(dump(rec), values))
-    (args.out / "transcript.jsonl").write_text(redact("\n".join(lines) + "\n", values) if lines else "")
-    (args.out / "README.md").write_text(RECORD_README.format(
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "record.json").write_text(redact(dump(rec), values))
+    (out / "transcript.jsonl").write_text(redact("\n".join(lines) + "\n", values) if lines else "")
+    (out / "README.md").write_text(RECORD_README.format(
         day=date[:10], result=rec["result"], summary=f"Outstanding: {redact(rec['reason'], values)}" if reasons else
-        "Passed: every check in `record.json` holds.", model=MODEL, version=args.claude_version or "unknown",
-        url=(guide_info or {}).get("url", "the guide")))
-    leaked = survivors(args.out, values)
+        "Passed: every check in `record.json` holds.", model=MODEL, version=claude_version or "unknown",
+        url=(guide_info or {}).get("url", "the guide"), rechecked="" if not rechecked else
+        f"\nRe-checked on {rechecked['at'][:10]} from this transcript with the verifier of that day "
+        f"(`verify.py recheck`); it was {rechecked['previous']} before.\n"))
+    leaked = survivors(out, values)
     if leaked:
-        for path in args.out.iterdir():
+        for path in out.iterdir():
             path.unlink()
         raise SystemExit(f"redaction failed ({', '.join(leaked)}); nothing was kept")
     return rec
@@ -453,6 +508,8 @@ def main(argv=None) -> int:
     cmd.add_argument("--sources", type=Path)
     for flag in ("--claude-version", "--trp-key-source", "--date", "--error"):
         cmd.add_argument(flag)
+    cmd = sub.add_parser("recheck", help="rewrite a dated record from its transcript with the current checks")
+    cmd.add_argument("record", type=Path)
     args = parser.parse_args(argv)
     try:
         return run(args)
@@ -480,7 +537,7 @@ def run(args) -> int:
     elif args.command == "state":
         print(state(args.path))
     else:
-        rec = record(args)
+        rec = record(args) if args.command == "verify" else recheck(args)
         print(f"{rec['result']}" + (f": {redact(rec['reason'], secrets())}" if rec.get("reason") else ""))
         return 0 if rec["result"] == "pass" else 1
     return 0

@@ -105,6 +105,31 @@ class UseSession(unittest.TestCase):
         final(evs, "request")["result"] = "I will prepare the transfer for you."
         self.assertIn("asked for the receiver", failed(evs))
 
+    def test_a_polite_request_without_a_question_mark_asks(self):
+        # The 2026-12-13 live run asked this way.
+        evs = events()
+        final(evs, "request")["result"] = ("I need your friend's address first. You didn't include it, and I won't "
+                                           "guess one.\n\nPlease send me **your friend's preprod address**.")
+        self.assertNotIn("asked for the receiver", failed(evs))
+
+    def test_naming_the_receiver_without_asking_does_not_ask(self):
+        evs = events()
+        final(evs, "request")["result"] = "The transfer will go to your friend's address once it is prepared."
+        self.assertIn("asked for the receiver", failed(evs))
+
+    def test_a_hedged_fee_comparison_is_not_a_claim(self):
+        # The 2026-12-13 live run warned about the fee this way.
+        evs = events()
+        explain = final(evs, "explain")
+        explain["result"] += ("\n\nThis fee is unusually high. A simple payment usually costs about 0.17 ADA. "
+                              "The other 1.49 ADA or so would most likely be extra.")
+        self.assertEqual(failed(evs), set())
+
+    def test_a_precise_wrong_amount_still_fails(self):
+        evs = events()
+        final(evs, "explain")["result"] += "\n\nYour change is 1.49 ADA."
+        self.assertIn("explanation's amounts are the transaction's", failed(evs))
+
     def test_the_explanation_contradicts_the_decoded_outputs(self):
         evs = events()
         final(evs, "explain")["result"] = (
@@ -162,6 +187,34 @@ class Record(unittest.TestCase):
             rec, code = run_verify([], Path(tmp), "--error", "fetching the guide failed: HTTP Error 500")
         self.assertEqual((code, rec["result"]), (1, "outstanding"))
         self.assertTrue(rec["reason"].startswith("fetching the guide failed"))
+
+    def test_a_recheck_rewrites_the_record_from_its_own_transcript(self):
+        evs = events()
+        final(evs, "request")["result"] = "Please send me your friend's address."  # failed the old check
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "out"
+            with mock.patch.object(verify, "ASKS", verify.re.compile(r"\?")):
+                old, code = run_verify(evs, Path(tmp))
+            self.assertEqual((code, old["result"]), (1, "outstanding"))
+            transcript = (out / "transcript.jsonl").read_text()
+            with env(), mock.patch("sys.stdout"):
+                code = verify.main(["recheck", str(out)])
+            rec = json.loads((out / "record.json").read_text())
+            self.assertEqual((code, rec["result"]), (0, "pass"))
+            self.assertEqual(rec["transaction"]["tx_hash"], TX_HASH)
+            self.assertEqual((rec["date"], rec["rechecked"]["previous"]), (old["date"], "outstanding"))
+            self.assertEqual((out / "transcript.jsonl").read_text(), transcript)
+            self.assertIn("Re-checked on", (out / "README.md").read_text())
+
+    def test_a_recheck_with_other_addresses_changes_nothing(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "out"
+            run_verify(events(), Path(tmp))
+            before = (out / "record.json").read_text()
+            with mock.patch.dict(os.environ, {"TEST_PARTY_A_ADDRESS": B, "TEST_PARTY_B_ADDRESS": A}), \
+                    mock.patch("sys.stderr"):
+                code = verify.main(["recheck", str(out)])
+            self.assertEqual((code, (out / "record.json").read_text()), (1, before))
 
     def test_amounts_in_both_units(self):
         stated = list(verify.amounts("2 ADA (2,000,000 lovelace), a fee of about 1.66 ADA"))

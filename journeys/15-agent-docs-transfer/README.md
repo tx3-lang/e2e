@@ -31,13 +31,15 @@ decoded transaction.
 5. **Verifier.** `verify.py verify` reads the stream-JSON transcript and checks that the agent
    loaded the Skill (`fluent_get_skill`) before the transaction tool; called the registration's
    Transfer tool (`transfer_preprod_transfer`) and Fluent reports preprod; prepared nothing
-   before it had the receiver, asked for it, and used no address the user did not give; and sent
+   before it had the receiver, asked for it (a question or a request such as "Please send me …"),
+   and used no address the user did not give; and sent
    `quantity` 2000000. It decodes the returned CBOR with the inventory's independent decoder
    (`inventory/lib/cardano_tx.py`) and checks the hash, the payment of exactly 2 ADA to the
    receiver, that every other output returns to the sender, that nothing is minted, and that the
    fee and outputs match Fluent's summary. The explanation must name preprod, the amount and the
-   fee, say that nothing is signed, and state no amount or address that the transaction does not
-   hold.
+   fee, say that nothing is signed, and state no exact amount or address that the transaction does
+   not hold. An amount hedged as approximate ("about 0.17 ADA", "1.49 ADA or so") is a comparison,
+   such as a warning that the fee is high, and is not held to the transaction.
 
 The guide documents `open-tx3/transfer:0.1.1`, whose Transfer takes `sender`, `receiver` and
 `quantity`, so the input the request leaves out is the receiver.
@@ -88,13 +90,24 @@ CLAUDE_CODE_OAUTH_TOKEN=<token> ./run.sh --journey 15-agent-docs-transfer --verb
 
 Commit the new `records/<UTC date>/` folder.
 
+When a check turns out to be wrong, rather than the agent, fix it with a test and re-check the
+committed record from its own transcript instead of spending another run. Pass the run's two
+addresses: the transcript must redact back to itself with them and prepare the same transaction,
+and the record notes the re-check and the verdict it replaced.
+
+```sh
+TEST_PARTY_A_ADDRESS=<the run's sender> TEST_PARTY_B_ADDRESS=<the run's receiver> \
+python3 journeys/15-agent-docs-transfer/verify.py recheck journeys/15-agent-docs-transfer/records/<UTC date>
+```
+
 ## Offline tests
 
 `tests/test_verify.py` runs the verifier against fixture transcripts built around a real preprod
 Transfer that Fluent prepared: a passing run, the Skill not loaded, the wrong network, an invented
-receiver, a transaction prepared before the agent had the receiver, no question asked, an
-explanation that contradicts the decoded outputs, a registry fetch error, the redaction, and the
-source check. `.github/workflows/agent-docs-journey.yml` runs them:
+receiver, a transaction prepared before the agent had the receiver, no question asked (and a
+polite request that asks), an explanation that contradicts the decoded outputs (and a hedged fee
+comparison that does not), a registry fetch error, the redaction, the re-check, and the source
+check. `.github/workflows/agent-docs-journey.yml` runs them:
 
 ```sh
 python3 -m unittest discover -s journeys/15-agent-docs-transfer/tests -v
