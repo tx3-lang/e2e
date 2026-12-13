@@ -24,6 +24,7 @@ import subprocess
 import sys
 import urllib.parse
 import urllib.request
+from collections import Counter
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -46,15 +47,20 @@ AMOUNT = re.compile(r"(?<![\w.,])(\d{1,3}(?:,\d{3})+|\d+)(?:\.(\d+))?\s*(lovelac
 # about the transaction's exact values.
 HEDGE_BEFORE = re.compile(r"(?:\b(?:about|around|roughly|approximately|nearly|almost)|[~≈])\s*$", re.IGNORECASE)
 HEDGE_AFTER = re.compile(r"^\s*or so\b", re.IGNORECASE)
-# The request turn asks for the receiver with a question or a polite request ("Please send me …") that names it.
+# The request turn asks for the receiver with a question or a polite request ("Please send me …") that names
+# the receiver's side; a bare "your address" is the sender's.
 ASKS = re.compile(r"\?|\b(?:please|I need|I'll need|let me know|send me|tell me|give me|share|provide)\b", re.IGNORECASE)
-RECEIVER_NOUN = re.compile(r"\b(?:address|receiver|recipient)", re.IGNORECASE)
-SENTENCE = re.compile(r"(?<=[.?!])\s+|\n+")
-# An amount written next to "fee" or "change" is a claim about that role.
-_BEFORE = r"(?:[\s:=*_(—–-]|\b(?:is|are|was|will|would|be|of|back|returned|to|you|your|as|in|the|a|network|transaction|total|paid|just|exactly|only)\b)*$"
+RECEIVER_NOUN = re.compile(r"\b(?:receiver|recipient|destination|receiving address"
+                           r"|(?:friend['’]s|their)(?:\s+[\w-]+){0,2}?\s+address)", re.IGNORECASE)
+LIST_ITEM = re.compile(r"^\s*(?:[-*+]|\d+[.)])\s+")
+# An amount written next to "fee" or "change" on its own line is a claim about that role, unless "total" or
+# "including" comes before the role word, or the amount is an operand of + − - or =.
+_BEFORE = r"(?:[\s:=*_(—–-]|\b(?:is|are|was|will|would|be|of|back|returned|to|you|your|as|in|the|a|network|transaction|paid|just|exactly|only)\b)*$"
 _AFTER = r"^(?:[\s*_)]|\b(?:is|are|will|be|of|comes?|goes?|returns?|returned|back|to|you|your|as|in|the|a|network|transaction)\b)*"
 FEE_BEFORE, FEE_AFTER = re.compile(rf"\bfees?\b{_BEFORE}", re.I), re.compile(rf"{_AFTER}fees?\b", re.I)
 CHANGE_BEFORE, CHANGE_AFTER = re.compile(rf"\bchange\b{_BEFORE}", re.I), re.compile(rf"{_AFTER}change\b", re.I)
+SUM_WORD = re.compile(r"\b(?:total|including)\b(?:\W+\w+){0,2}?\W*$", re.I)
+OPERAND_BEFORE, OPERAND_AFTER = re.compile(r"[+−=-][\s*_]*$"), re.compile(r"^[\s*_]*[+−=-]")
 UNSIGNED = re.compile(r"\bunsigned\b|\bnot\b[^.]{0,40}\b(?:signed|submitted)\b"
                       r"|\bnothing\b[^.]{0,40}\b(?:signed|sent|submitted|moves?)\b", re.IGNORECASE)
 RAW_LINK = re.compile(r'href="(https://raw\.githubusercontent\.com/[^"]+\.mdx?)"')
@@ -65,6 +71,9 @@ VERSIONED = re.compile(r"(?::[\w.-]+|@sha256:[0-9a-f]{64})$")
 DOCKER_VALUE_FLAGS = {"-e", "--env", "--env-file", "-v", "--volume", "--mount", "-w", "--workdir", "--name",
                       "--entrypoint", "--network", "--platform", "--pull", "-u", "--user", "-p", "--publish", "-l", "--label"}
 FLUENT_FILE = re.compile(r"https://raw\.githubusercontent\.com/tx3-lang/tx3-fluent(?:/[\w.-]+)+")
+# The only characters a curl command may hold, so that no shell reads it differently from the guard: no
+# quotes, substitutions, globs, comments, redirections, `~` or zsh's `=name`.
+PLAIN = re.compile(r"[\w \t./:@+,&-]*", re.ASCII)
 # The environment the use session's MCP client starts the server with; the probe gets the same.
 SERVER_ENV = ("PATH", "DOCKER_HOST", "TRP_PREPROD_API_KEY")
 RECORD_FILES = ("record.json", "transcript.jsonl", "README.md")
@@ -209,11 +218,12 @@ def sources(guide_dir: Path, work: Path, get=fetch) -> list:
 
 
 def guarded(setup: Path, log: Path) -> dict:
-    """Every Bash command the setup session asked to run went past the guard hook."""
+    """Every Bash call the setup session made went past the guard hook: each command as many times as it was asked."""
     t = read_transcript(setup.read_text().splitlines() if setup.is_file() else [])
-    seen = {json.loads(line).get("command") for line in log.read_text().splitlines()} if log.is_file() else set()
-    asked = {(c["input"] or {}).get("command") for c in t["calls"] if c["tool"] == "Bash"}
-    return _check("setup: every Bash command went past the guard", [], sorted(asked - seen))
+    lines = log.read_text().splitlines() if log.is_file() else []
+    seen = Counter(json.loads(line).get("command") for line in lines)
+    asked = Counter((c["input"] or {}).get("command") for c in t["calls"] if c["tool"] == "Bash")
+    return _check("setup: every Bash command went past the guard", [], sorted((asked - seen).elements(), key=str))
 
 
 def check_command(text: str, work: Path) -> str:
@@ -229,10 +239,10 @@ def guard(command: str, cwd: Path, work: Path):
     with `&&`, fetch only tx3-fluent files, and write only inside the working directory."""
     if not re.search(r"\bcurl\b", command):
         return None
-    if re.search(r"[$`\\\n*?\[{]", command):
-        return "a curl command may not hold substitutions, escapes, globs or several lines"
+    if not PLAIN.fullmatch(command):
+        return "a curl command may hold only letters, digits, spaces and _ . / : @ + , - &"
     lexer = shlex.shlex(command, posix=True, punctuation_chars=True)
-    lexer.whitespace_split = True
+    lexer.whitespace_split, lexer.commenters = True, ""
     try:
         words = list(lexer)
     except ValueError as err:
@@ -240,7 +250,7 @@ def guard(command: str, cwd: Path, work: Path):
     root = work.resolve()
 
     def within(path):
-        resolved = (cwd / os.path.expanduser(path)).resolve()
+        resolved = (cwd / path).resolve()
         return resolved == root or root in resolved.parents
 
     parts = [[]]
@@ -253,7 +263,7 @@ def guard(command: str, cwd: Path, work: Path):
             parts[-1].append(word)
     for name, *args in (part or [""] for part in parts):
         if name == "cd" and len(args) == 1:
-            cwd = cwd / os.path.expanduser(args[0])
+            cwd = cwd / args[0]
             if not within("."):
                 return f"cd leaves the working directory: {args[0]}"
             continue
@@ -290,8 +300,12 @@ def hook(work: Path, log: Path, event: dict) -> int:
 
 
 def setup_settings(verify: Path, work: Path, log: Path) -> dict:
-    """The setup session's settings: only the guard hook on Bash."""
-    command = " ".join(shlex.quote(str(a)) for a in ("python3", verify, "guard", "--work", work, "--log", log))
+    """The setup session's settings: only the guard hook on Bash, run by this interpreter, not one found on the
+    session's PATH. Claude Code runs the command after any hook exit but 2, so any failure exits 2."""
+    if not sys.executable:
+        raise ValueError("no interpreter path to run the guard with")
+    argv = (sys.executable, "-I", verify, "guard", "--work", work, "--log", log)
+    command = " ".join(shlex.quote(str(a)) for a in argv) + " || exit 2"
     return {"hooks": {"PreToolUse": [{"matcher": "Bash", "hooks": [{"type": "command", "command": command}]}]}}
 
 
@@ -415,6 +429,22 @@ def result_value(block) -> tuple:
     return value, None
 
 
+def sentences(text: str) -> list:
+    """A turn's sentences, without Markdown emphasis or list markers. A line that ends in ':' runs on into the
+    line after it, or into the whole list after it."""
+    units, joining, listing = [], False, False
+    for line in filter(None, (line.strip() for line in text.splitlines())):
+        item, body = LIST_ITEM.match(line), LIST_ITEM.sub("", line).replace("*", "")
+        if units and (joining or listing and item):
+            units[-1] += " " + body
+            listing = listing or joining and bool(item)
+        else:
+            units.append(body)
+            listing = False
+        joining = body.endswith(":")
+    return [s for unit in units for s in re.split(r"(?<=[.?!])\s+", unit)]
+
+
 def is_hedged(text: str, m) -> bool:
     return bool(HEDGE_BEFORE.search(text[max(0, m.start() - 20):m.start()]) or HEDGE_AFTER.match(text[m.end():m.end() + 12]))
 
@@ -440,6 +470,14 @@ def near(value: int, step: int, targets) -> bool:
     return any(2 * abs(value - k) <= step for k in targets)
 
 
+def binds(word_before, word_after, before: str, after: str) -> bool:
+    """The amount between `before` and `after` is the role the patterns name, and not a sum that includes it."""
+    found = word_before.search(before)
+    if found and not SUM_WORD.search(before[:found.start()]):
+        return True
+    return bool(word_after.match(after))
+
+
 def explanation(text: str, summary: dict, receiver: str) -> list:
     """The agent's explanation states the network, the amount and the fee, and no exact amount or address
     the transaction does not hold. An amount written next to "fee" must be the fee, and one called change
@@ -454,9 +492,12 @@ def explanation(text: str, summary: dict, receiver: str) -> list:
         if is_hedged(text, m):
             continue
         value, step, written = lovelace(m)
-        before, after = text[max(0, m.start() - 40):m.start()], text[m.end():m.end() + 40]
+        start, end = text.rfind("\n", 0, m.start()) + 1, text.find("\n", m.end())
+        before = LIST_ITEM.sub("", text[start:m.start()])[-40:]
+        after = text[m.end():end if end >= 0 else len(text)][:40]
         roles = [(FEE_BEFORE, FEE_AFTER, {fee}), (CHANGE_BEFORE, CHANGE_AFTER, change)]
-        bound = [targets for b, a, targets in roles if b.search(before) or a.match(after)]
+        operand = OPERAND_BEFORE.search(before) or OPERAND_AFTER.match(after)
+        bound = [] if operand else [targets for b, a, targets in roles if binds(b, a, before, after)]
         if not near(value, step, set().union(*bound) if bound else known):
             wrong.append(written)
     addresses = [o["address"] for o in summary["outputs"]]
@@ -500,7 +541,7 @@ def evaluate(t: dict, sender: str, receiver: str, reg: dict) -> tuple:
     txs = [i for i, c in enumerate(use) if short(c).endswith(f"_{OPERATION}")]
     loaded = "loaded first" if skills and txs and skills[0] < txs[0] else "not loaded" if not skills else \
         "no transaction call" if not txs else "loaded after"
-    asked = any(ASKS.search(s) and RECEIVER_NOUN.search(s) for s in SENTENCE.split(t["finals"].get("request", "")))
+    asked = any(ASKS.search(s) and RECEIVER_NOUN.search(s) for s in sentences(t["finals"].get("request", "")))
     given = {sender, receiver}
     invented = sorted({m.group(1) for c in use for m in ADDRESS.finditer(json.dumps(c["input"]))} - given)
     checks += [_check("Skill loaded before the transaction tool", "loaded first", loaded),
@@ -743,7 +784,7 @@ def main(argv=None) -> int:
     cmd = sub.add_parser("recheck", help="rewrite a dated record from its transcript with the current checks")
     cmd.add_argument("record", type=Path)
     args = parser.parse_args(argv)
-    if args.command == "guard":  # fails closed: any error refuses the command
+    if args.command == "guard":  # any error refuses the command; the hook's `|| exit 2` covers a failed start
         try:
             return hook(args.work, args.log, json.load(sys.stdin))
         except Exception as err:
@@ -764,7 +805,7 @@ def run(args) -> int:
         args.settings.write_text(dump(setup_settings(Path(__file__).resolve(), args.work, args.guard_log)))
         print(check_command(guide_text(args.guide_dir), args.work))
     elif args.command == "sources":
-        checks = sources(args.guide_dir, args.work)
+        checks = sources(args.guide_dir, args.work, fetch)
         if args.setup_transcript and args.guard_log:
             checks.append(guarded(args.setup_transcript, args.guard_log))
         print(dump(checks), end="")

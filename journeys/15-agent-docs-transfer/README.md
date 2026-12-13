@@ -19,15 +19,20 @@ decoded transaction.
    `~/fluent` at the working directory's (`verify.py setup` reads it from the guide). A
    `PreToolUse` hook (`verify.py guard`, passed with `--settings`) sees every Bash command first
    and refuses a `curl` that writes outside the working directory, fetches anything but a
-   tx3-fluent file (or a URL with `.` or `..` segments), uses another option, or chains anything
-   but `cd` and `curl` with `&&`. The preprod TRP key is named, never given.
+   tx3-fluent file (or a URL with `.` or `..` segments), uses another option, chains anything
+   but `cd` and `curl` with `&&`, or holds any character but letters, digits, spaces and
+   `_ . / : @ + , - &`, so that no quote, substitution, glob, comment, `~` or zsh `=name` makes
+   the shell run something other than what the guard read. The hook runs with the harness's own
+   Python interpreter, not one found on the session's `PATH`, and any failure, including one to
+   start, exits 2, which refuses the command. The preprod TRP key is named, never given.
 3. **Sources.** `verify.py sources` fails the run if `mcp.json` or `fluent/fluent.toml` names a
    URL that the guide's raw text does not contain; if `mcp.json` does not run the guide's
    command line (the guide's `mcpServers` example, mounting the working directory's `fluent`
    folder), names an image the guide does not give whole and with its version, or reads a
    variable the guide's `env` does not name; if a file the guide downloads with `curl -fsSLO`
-   differs from what that URL serves now, or cannot be fetched; or if a Bash command of the
-   setup session did not go past the guard. `verify.py probe` then starts the server as
+   differs from what that URL serves now, or cannot be fetched; or if a Bash call of the setup
+   session did not go past the guard (a command run twice must be logged twice). `verify.py probe`
+   then starts the server as
    `mcp.json` says, once, with only the environment the use session's client gives it (`PATH`,
    `DOCKER_HOST`, `TRP_PREPROD_API_KEY` and the throwaway `HOME`), and checks that it offers the
    registration's Transfer tool.
@@ -41,18 +46,23 @@ decoded transaction.
 5. **Verifier.** `verify.py verify` reads the stream-JSON transcript and checks that the agent
    loaded the Skill (`fluent_get_skill`) before the transaction tool; called the registration's
    Transfer tool (`transfer_preprod_transfer`) and Fluent reports preprod; prepared nothing
-   before it had the receiver, asked for it (a question or a request such as "Please send me …"
-   that names the address, receiver or recipient in the same sentence), and used no address the
-   user did not give; and sent
+   before it had the receiver, asked for it, and used no address the user did not give; and sent
    `quantity` 2000000. It decodes the returned CBOR with the inventory's independent decoder
    (`inventory/lib/cardano_tx.py`) and checks the hash, the payment of exactly 2 ADA to the
    receiver, that every other output returns to the sender, that nothing is minted, and that the
    fee and outputs match Fluent's summary. The explanation must name preprod, the amount and the
    fee, say that nothing is signed, and state no exact amount or address that the transaction does
-   not hold. An amount must match to the precision it is written to (half a step either way), an
-   amount written next to "fee" must be the fee, and one called change must be an output other
-   than the payment. An amount hedged as approximate ("about 0.17 ADA", "1.49 ADA or so") is a
-   comparison, such as a warning that the fee is high, and is not held to the transaction.
+   not hold. An amount must match to the precision it is written to (half a step either way). An
+   amount written next to "fee" on its own line must be the fee, and one called change must be an
+   output other than the payment; an operand of `+`, `−`, `-` or `=`, or an amount after "total"
+   or "including" and the role word, may be any amount the transaction holds. An amount hedged as
+   approximate ("about 0.17 ADA", "1.49 ADA or so") is a comparison, such as a warning that the
+   fee is high, and is not held to the transaction.
+
+   The agent asks for the receiver with a question or a request such as "Please send me …", in
+   a sentence that names the receiver's side: the receiver, recipient, destination or receiving
+   address, or the friend's or their address. A bare "your address" is the sender's. A line that
+   ends in a colon reads together with the line or list after it ("I need:" and a list).
 
 The guide documents `open-tx3/transfer:0.1.1`, whose Transfer takes `sender`, `receiver` and
 `quantity`, so the input the request leaves out is the receiver.
@@ -128,8 +138,10 @@ failing, no question asked (and a polite request that asks), an explanation that
 decoded outputs or swaps the fee and the change (and a hedged fee comparison that does not), a
 transaction or Fluent report that differs from the expected effects, a registry fetch error, the
 redaction (addresses, credential hashes, tokens and keys), the error flag of each tool call, the
-re-check, the source and command checks, the probe's environment and the setup guard.
-`.github/workflows/agent-docs-journey.yml` runs them:
+re-check, the source and command checks, the probe's environment, the setup guard and the hook
+as the settings write it. `.github/workflows/agent-docs-journey.yml` runs them, and checks that
+the journey skips green without `AGENT_DOCS_JOURNEY` and refuses a relative `AGENT_DOCS_OUT`
+before it creates anything:
 
 ```sh
 python3 -m unittest discover -s journeys/15-agent-docs-transfer/tests -v

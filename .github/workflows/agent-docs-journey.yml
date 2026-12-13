@@ -37,3 +37,14 @@ jobs:
           out="$(E2E_LIB="${PWD}/lib/common.sh" bash journeys/15-agent-docs-transfer/journey.sh)"
           echo "${out}"
           grep -q 'AGENT_DOCS_JOURNEY is not 1' <<< "${out}"
+      - name: The journey refuses a relative AGENT_DOCS_OUT before it creates anything
+        run: |
+          repo="${PWD}"; stub="$(mktemp -d)"; run="$(mktemp -d)"
+          printf '#!/bin/sh\nexit 0\n' > "${stub}/claude"; chmod +x "${stub}/claude"
+          if out="$(cd "${run}" && PATH="${stub}:${PATH}" AGENT_DOCS_JOURNEY=1 AGENT_DOCS_OUT=out/run1 \
+              E2E_LIB="${repo}/lib/common.sh" bash "${repo}/journeys/15-agent-docs-transfer/journey.sh" 2>&1)"; then
+            echo "${out}"; echo "the journey ran with a relative AGENT_DOCS_OUT"; exit 1
+          fi
+          echo "${out}"
+          grep -q 'AGENT_DOCS_OUT must be an absolute path' <<< "${out}"
+          if [[ -n "$(ls -A "${run}")" ]]; then ls -A "${run}"; echo "the journey created files"; exit 1; fi
