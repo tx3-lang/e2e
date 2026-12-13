@@ -13,7 +13,8 @@ decoded transaction.
    [`prompts/setup.md`](prompts/setup.md): set up Fluent over stdio for preprod Transfer as the
    page says, with the Fluent directory and `mcp.json` in its working directory. It may fetch
    pages from the docs site and GitHub, write files in its working directory, and run only the
-   guide's commands: `mkdir -p`, `cd`, `curl -fsSLO` of tx3-fluent files, and `docker pull` and
+   guide's commands: `mkdir -p`, `cd`, `curl -fsSLO` of tx3-fluent files (also as
+   `cd … && curl -fsSLO …`, or `curl -fsSL -o <path>` of the same files), and `docker pull` and
    `fluent registrations check` of the tx3-fluent image. The preprod TRP key is named, never
    given.
 3. **Sources.** `verify.py sources` fails the run if `mcp.json` or `fluent/fluent.toml` names a

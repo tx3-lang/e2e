@@ -107,6 +107,8 @@ agent setup setup "${RUN}/setup.txt" --strict-mcp-config --permission-mode accep
   --tools "WebFetch,Read,Write,Edit,Glob,Grep,Bash" --allowedTools \
   "WebFetch(domain:docs.txpipe.io)" "WebFetch(domain:raw.githubusercontent.com)" "WebFetch(domain:github.com)" \
   "Bash(mkdir -p *)" "Bash(cd *)" "Bash(curl -fsSLO https://raw.githubusercontent.com/tx3-lang/tx3-fluent/*)" \
+  "Bash(curl -fsSL -o * https://raw.githubusercontent.com/tx3-lang/tx3-fluent/*)" \
+  "Bash(cd * && curl -fsSLO https://raw.githubusercontent.com/tx3-lang/tx3-fluent/*)" \
   "Bash(docker pull ghcr.io/tx3-lang/tx3-fluent:*)" \
   "Bash(docker run --rm -v * ghcr.io/tx3-lang/tx3-fluent:* fluent registrations check *)"
 [[ -f "${AGENT_WORK}/mcp.json" ]] || outstanding "the setup session wrote no mcp.json"
