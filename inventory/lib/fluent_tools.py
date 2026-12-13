@@ -5,7 +5,8 @@
 Fluent over stdio, lists its tools, reads its skill, prepares the documented
 operation and writes one dated record. `ingest` stores records under
 `tools-and-skills/evidence/<protocol>/`; `render` joins them into `rows/` and
-`README.md`. Standard library only, like `inventory.py`.
+`README.md`; `links` checks that every link the README shows answers.
+Standard library only, like `inventory.py`.
 """
 
 from __future__ import annotations
@@ -25,7 +26,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from cardano_tx import decode_tx  # noqa: E402
-from inventory import _check, add_record, at_time, compare, dump, joinable, load, now, public_trp, records, sync  # noqa: E402
+from inventory import (_check, add_record, at_time, compare, dump, fetch, joinable, load, now,  # noqa: E402
+                       public_trp, records, sync)
 
 INVENTORY = Path(__file__).resolve().parents[1]
 DEFAULT_ROOT = INVENTORY / "tools-and-skills"
@@ -433,6 +435,42 @@ def render(root: Path, check: bool = False) -> int:
     return sync(root, files, check)
 
 
+# The rendered fields whose value is a link; the hosted endpoint speaks MCP, not plain GET.
+LINK_FIELDS = ("registry", "registration", "self-hosting", "run", "journey record")
+
+
+def readme_links(text: str) -> list:
+    """Every link the rendered inventory shows: its link fields and its Markdown links, without anchors."""
+    fields = "|".join(re.escape(f) for f in LINK_FIELDS)
+    found = re.findall(rf"(?m)^\| (?:{fields}) \| (.+?) \|$", text)
+    found += re.findall(r"\]\(([^)#\s][^)\s]*)\)", text)
+    return sorted(set(found))
+
+
+def check_links(readme: Path, get=fetch) -> list:
+    """Each link of `readme` with whether it answers: http(s) links by GET, others as files beside it."""
+    results = []
+    for link in readme_links(readme.read_text()):
+        if re.match(r"(?i)https?://", link):
+            results.append(dict(link=link, **get(link)))
+        else:
+            exists = (readme.parent / link).is_file()
+            results.append({"link": link, "status": "present" if exists else "missing file", "ok": exists})
+    return results
+
+
+def links_summary(results: list) -> str:
+    """The link check as Markdown, broken links first, for the run's summary."""
+    broken = [r for r in results if not r["ok"]]
+    out = ["### Tools-and-Skills inventory links", "",
+           f"{len(results) - len(broken)} of {len(results)} links answer." if results else "No links found.", ""]
+    if results:
+        out += ["| Link | Status |", "|---|---|"]
+        out += [f"| {_cell(r['link'])} | {'broken: ' if not r['ok'] else ''}{_cell(r['status'])} |"
+                for r in broken + [r for r in results if r["ok"]]]
+    return "\n".join(out + [""])
+
+
 def ingest(root: Path, pid: str, source: Path) -> None:
     for path in sorted(source.glob("*.json")):
         print(add_record(root, pid, load(path)).relative_to(root))
@@ -450,6 +488,8 @@ def main(argv=None) -> int:
     cmd = sub.add_parser("ingest", help="store journey output directories and render")
     cmd.add_argument("dirs", type=Path, nargs="+", help="each holds one journey's tools.json and cbor/")
     sub.add_parser("protocols", help="the ids a dispatch of `all` runs, as JSON")
+    cmd = sub.add_parser("links", help="check that every link of the rendered README answers")
+    cmd.add_argument("--summary", type=Path, help="also append the result as Markdown here")
     cmd = sub.add_parser("journey", help="run one protocol's journey; the server command follows --")
     for flag in ("--protocol", "--image", "--ref", "--out", "--data", "--registrations"):
         cmd.add_argument(flag, required=True, type=Path if flag in ("--out", "--data", "--registrations") else str)
@@ -466,6 +506,14 @@ def main(argv=None) -> int:
     if args.command == "protocols":
         print(json.dumps([p["id"] for p in load(args.root / "protocols.json")["protocols"] if not p.get("outstanding")]))
         return 0
+    if args.command == "links":
+        results = check_links(args.root / "README.md")
+        for r in results:
+            print(f"{'ok' if r['ok'] else 'BROKEN'} {r['status']} {r['link']}")
+        if args.summary:
+            with open(args.summary, "a") as summary:
+                summary.write(links_summary(results))
+        return 0 if results and all(r["ok"] for r in results) else 1
     if args.command == "ingest":
         known = [p["id"] for p in load(args.root / "protocols.json")["protocols"]]
         for folder in args.dirs:
