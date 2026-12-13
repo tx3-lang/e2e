@@ -269,6 +269,79 @@ class UseSession(unittest.TestCase):
             final(evs, "request")["result"] = text
             self.assertIn("asked for the receiver", failed(evs), text)
 
+    def test_fee_and_change_swapped_beside_an_operator(self):
+        # An operator makes an operand only with an amount on its other side, and = a sum only after one.
+        for text in ("Fee = 0.336259 ADA", "Fee - 0.336259 ADA", "Network fee - 0.336259 ADA", "Change = 1.663741 ADA",
+                     "Network fee: 0.336259 ADA = 336,259 lovelace", "Change: 1.663741 ADA = 1,663,741 lovelace",
+                     "**Network fee:** 0.336259 ADA - paid from your address",
+                     "Network fee: 1.663741 ADA = 336,259 lovelace",
+                     "You pay 2 ADA + 1.663741 ADA. Change = 1.663741 ADA",
+                     "You pay 2 ADA to your friend + 0.336259 ADA network fee."):
+            self.assertIn("explanation's amounts are the transaction's", explained(text), text)
+
+    def test_an_operand_followed_by_a_role_word(self):
+        self.assertEqual(explained("You get back 4 ADA − 2 ADA − 1.663741 ADA as change."), set())
+
+    def test_an_amount_written_twice_keeps_its_role(self):
+        for text in ("Network fee: 1.663741 ADA = 1,663,741 lovelace", "Change: 0.336259 ADA = 336,259 lovelace",
+                     "Fee = 1.663741 ADA", "A payment usually costs about 0.17 ADA = 170,000 lovelace."):
+            self.assertEqual(explained(text), set(), text)
+
+    def test_a_total_fee_is_the_fee(self):
+        for text in ("The total fee is 0.336259 ADA.", "Total fee: 0.336259 ADA", "In total, the fee is 0.336259 ADA."):
+            self.assertIn("explanation's amounts are the transaction's", explained(text), text)
+
+    def test_an_amount_under_a_role_label(self):
+        for text in ("**Fee:**\n0.336259 ADA", "## Fee\n\n0.336259 ADA, paid from your address.",
+                     "## Fee\n- **0.336259 ADA** (336,259 lovelace), paid from your address.",
+                     "## Change\n\n1.663741 ADA comes back to you."):
+            self.assertIn("explanation's amounts are the transaction's", explained(text), text)
+        for text in ("## Fee\n- **1.663741 ADA** (1,663,741 lovelace), paid from your address.",
+                     "**Change:**\n0.336259 ADA", "## Fee\n\nYour 4 ADA coin pays a fee of 1.663741 ADA.",
+                     "## Fee\n- **1.663741 ADA**, paid from your address.\n- 2 ADA goes to your friend."):
+            self.assertEqual(explained(text), set(), text)
+
+    def test_a_table_row_binds_its_label(self):
+        for text in ("| Network fee | 0.336259 ADA |", "| Change | 1.663741 ADA |"):
+            self.assertIn("explanation's amounts are the transaction's", explained(text), text)
+        for text in ("| Network fee | 1.663741 ADA |\n| Change | 0.336259 ADA |", "| Payment | 2 ADA | Fee | 1.663741 ADA |"):
+            self.assertEqual(explained(text), set(), text)
+
+    def test_ordinary_requests_for_the_receiver_ask(self):
+        for text in ("Which address should I send the 2 ADA to?", "What address should I send it to?",
+                     "What's the address of your friend?", "Please share the address of your friend.",
+                     "What is your friend's Cardano preprod testnet address?", "Please provide the target address.",
+                     "Where should I send the 2 ADA? I need a preprod address (addr_test1...).",
+                     "Who should I send it to? Please give me the address.",
+                     "To prepare it I need:\n- **Recipient address:** your friend's preprod address",
+                     "To prepare it I need:\n- **Your friend's preprod address**: it starts with addr_test1"):
+            evs = events()
+            final(evs, "request")["result"] = text
+            self.assertNotIn("asked for the receiver", failed(evs), text)
+
+    def test_a_list_that_states_the_receiver_does_not_ask(self):
+        for text in ("Please confirm these details:\n- Network: preprod\n- Amount: 2 ADA\n- Recipient: your friend",
+                     "Before I prepare it, please review:\n- Sender: your address (4 ADA)\n- Recipient: your friend\n"
+                     "- Amount: 2 ADA",
+                     "Details:\n- Receiver: your friend\n- Do you want me to proceed?",
+                     "Here is the plan:\n- Recipient: your friend\n- Amount: 2 ADA\n- Please confirm and I'll prepare it.",
+                     "Please confirm:\nRecipient: your friend",
+                     "Please confirm these details:\n- Sender address: addr_test1qrxchm0g…0wqkef\n- Amount: 2 ADA",
+                     "Can you confirm the destination network is preprod?"):
+            evs = events()
+            final(evs, "request")["result"] = text
+            self.assertIn("asked for the receiver", failed(evs), text)
+
+    def test_the_committed_record_passes(self):
+        # Re-checked on a copy, with the run's addresses, which are the fixture parties.
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "record"
+            shutil.copytree(HERE.parent / "records" / "2026-12-13", out)
+            with env(), mock.patch("sys.stdout"):
+                code = verify.main(["recheck", str(out)])
+            rec = json.loads((out / "record.json").read_text())
+        self.assertEqual((code, rec["result"], rec["transaction"]["tx_hash"]), (0, "pass", TX_HASH))
+
 
 def run_verify(evs, tmp, *extra):
     (tmp / "transcript.jsonl").write_text("".join(line + "\n" for line in lines(evs)))
@@ -557,6 +630,25 @@ class Guard(unittest.TestCase):
                              (f"curl -fsSL -o {self.reg}/registration.toml {self.URL}", None),
                              (f"mkdir -p {self.reg}", None), ("docker pull ghcr.io/tx3-lang/tx3-fluent:v0.1.0", None)):
             self.assertIsNone(self.refused(command, cwd), command)
+
+    def test_cd_takes_only_a_folder(self):
+        # zsh and bash take `cd --`, `cd -P` and `cd -L` to HOME, zsh takes `cd -q` there too, and `cd -` and
+        # `cd +1` go to an earlier folder; the guard cannot follow any of them.
+        for command in (f"cd -- && curl -fsSLO {self.URL}", f"cd -P && curl -fsSL -o ../guard.jsonl {self.URL}",
+                        f"cd -L && curl -fsSLO {self.URL}", f"cd -q && curl -fsSLO {self.URL}",
+                        f"cd - && curl -fsSLO {self.URL}", f"cd +1 && curl -fsSLO {self.URL}",
+                        f"cd -P && cd -P && curl -fsSL -o ../../x {self.URL}"):
+            self.assertIsNotNone(self.refused(command), command)
+        for command in (f"cd fluent && curl -fsSLO {self.URL}", f"cd {self.work}/fluent && curl -fsSLO {self.URL}"):
+            self.assertIsNone(self.refused(command), command)
+
+    def test_the_committed_runs_setup_commands_under_the_guard(self):
+        # The run predates the guard: its piped fetch of the guide is refused; the mkdir, both downloads and the
+        # guide's check pass.
+        t = verify.read_transcript((HERE.parent / "records" / "2026-12-13" / "transcript.jsonl").read_text().splitlines())
+        work = Path(t["inits"]["setup"]["cwd"])
+        commands = [c["input"]["command"] for c in t["calls"] if c["session"] == "setup" and c["tool"] == "Bash"]
+        self.assertEqual([verify.guard(c, work, work) is None for c in commands], [False, True, True, True, True])
 
     def test_writes_outside_the_working_directory(self):
         for command, cwd in ((f"curl -fsSL -o ~/.zshrc {self.URL}", None),

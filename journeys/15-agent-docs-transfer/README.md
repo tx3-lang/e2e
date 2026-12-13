@@ -53,16 +53,22 @@ decoded transaction.
    fee and outputs match Fluent's summary. The explanation must name preprod, the amount and the
    fee, say that nothing is signed, and state no exact amount or address that the transaction does
    not hold. An amount must match to the precision it is written to (half a step either way). An
-   amount written next to "fee" on its own line must be the fee, and one called change must be an
-   output other than the payment; an operand of `+`, `−`, `-` or `=`, or an amount after "total"
-   or "including" and the role word, may be any amount the transaction holds. An amount hedged as
-   approximate ("about 0.17 ADA", "1.49 ADA or so") is a comparison, such as a warning that the
-   fee is high, and is not held to the transaction.
+   amount written next to "fee" on its own line, in the cell after "fee" in a table row, or
+   opening the line after a bare "Fee" heading or label (`## Fee`, `**Fee:**`), must be the fee;
+   one called change the same ways must be an output other than the payment. "Including the fee"
+   is a sum, not the fee. An operand of `+`, `−` or `-` with an amount on the operator's other
+   side, or an amount after `=` when amounts joined by those operators come before it in its
+   clause, may be any amount the transaction holds; `X ADA = N lovelace` is one amount written
+   twice and keeps its role. An amount hedged as approximate ("about 0.17 ADA", "1.49 ADA or so")
+   is a comparison, such as a warning that the fee is high, and is not held to the transaction.
 
    The agent asks for the receiver with a question or a request such as "Please send me …", in
-   a sentence that names the receiver's side: the receiver, recipient, destination or receiving
-   address, or the friend's or their address. A bare "your address" is the sender's. A line that
-   ends in a colon reads together with the line or list after it ("I need:" and a list).
+   a sentence that names the receiver's side: the receiver, recipient, receiving or destination
+   address, or any address that is not the sender's. "Your address", "my preprod address" and
+   "the sender address" are the sender's; "your friend's address" is not. A line that ends in a
+   colon reads together with the line after it, or with each item of the list after it ("I need:"
+   and a list). A label and its value ("Recipient: your friend") states the value: only the
+   value, or a label that names an address, reads with the line before.
 
 The guide documents `open-tx3/transfer:0.1.1`, whose Transfer takes `sender`, `receiver` and
 `quantity`, so the input the request leaves out is the receiver.
