@@ -118,8 +118,7 @@ def party(lang, address):
 
 
 def field_name(lang, name):
-    return {"typescript": camel(name), "java": camel(name), "swift": camel(name),
-            "go": pascal(name)}.get(lang, name)
+    return {"java": camel(name), "swift": camel(name), "go": pascal(name)}.get(lang, name)
 
 
 def binding(tii, operation, profile, args):
