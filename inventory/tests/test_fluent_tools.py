@@ -401,7 +401,14 @@ class Registry(http.server.BaseHTTPRequestHandler):
 
 class Pages(http.server.BaseHTTPRequestHandler):
     def do_GET(self):
-        self.send_response(200 if self.path.startswith("/ok") else 404)
+        if self.path.startswith("/moved"):  # how tx3.land answers an unknown protocol page
+            self.send_response(302)
+            self.send_header("Location", "/ok")
+        elif self.path.startswith("/slash") and not self.path.endswith("/"):
+            self.send_response(301)
+            self.send_header("Location", self.path + "/")
+        else:
+            self.send_response(200 if self.path.startswith(("/ok", "/slash")) else 404)
         self.end_headers()
 
     def log_message(self, *args):
@@ -465,6 +472,19 @@ class Links(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn("4 of 5 links answer.", summary)
         self.assertIn(f"| {self.base}/gone/registry | broken: 404 |", summary.splitlines()[6], "broken links come first")
+
+    def test_a_redirect_to_another_page_fails_the_check(self):
+        self.readme(registry="/moved/registry")
+        code, summary = self.check()
+        self.assertEqual(code, 1)
+        self.assertIn("4 of 5 links answer.", summary)
+        self.assertIn(f"| {self.base}/moved/registry | broken: 302 redirect to {self.base}/ok |", summary)
+
+    def test_a_redirect_to_the_same_page_answers(self):
+        self.readme(registry="/slash/registry")
+        code, summary = self.check()
+        self.assertEqual(code, 0)
+        self.assertIn(f"| {self.base}/slash/registry | 200 |", summary)
 
     def test_a_missing_record_fails_the_check(self):
         self.readme(record="evidence/transfer/lost-tools.json")

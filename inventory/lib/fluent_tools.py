@@ -21,13 +21,15 @@ import shutil
 import subprocess
 import sys
 import threading
+import urllib.error
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from cardano_tx import decode_tx  # noqa: E402
 from inventory import (_check, add_record, at_time, compare, dump, fetch, joinable, load, now,  # noqa: E402
-                       public_trp, records, sync)
+                       public_trp, records, sync, url_problem)
 
 INVENTORY = Path(__file__).resolve().parents[1]
 DEFAULT_ROOT = INVENTORY / "tools-and-skills"
@@ -447,7 +449,42 @@ def readme_links(text: str) -> list:
     return sorted(set(found))
 
 
-def check_links(readme: Path, get=fetch) -> list:
+class _Stay(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *args, **kwargs):
+        return None  # urlopen then raises the 3xx as an HTTPError
+
+
+_STAY = urllib.request.build_opener(_Stay)
+
+
+def _same_page(url: str, target: str) -> bool:
+    a, b = urllib.parse.urlsplit(url), urllib.parse.urlsplit(target)
+    return a.netloc.lower() == b.netloc.lower() and a.path.rstrip("/") == b.path.rstrip("/")
+
+
+def fetch_page(url: str, get=fetch) -> dict:
+    """Whether a link answers with its own page. A redirect to another page is a dead link,
+    because tx3.land sends an unknown protocol page to its index; a redirect to the same page
+    (a trailing slash, http to https) is followed with `get`."""
+    problem = url_problem(url)
+    if problem:
+        return {"status": problem, "ok": False}
+    try:
+        request = urllib.request.Request(url, headers={"User-Agent": "tx3-e2e-inventory"})
+        with _STAY.open(request, timeout=30) as reply:
+            return {"status": reply.status, "ok": 200 <= reply.status < 300}
+    except urllib.error.HTTPError as err:
+        if not 300 <= err.code < 400:
+            return {"status": err.code, "ok": False}
+        target = urllib.parse.urljoin(url, err.headers.get("Location") or "")
+        if _same_page(url, target):
+            return get(target)
+        return {"status": f"{err.code} redirect to {target}", "ok": False}
+    except Exception as err:  # noqa: BLE001 - transport and protocol errors alike
+        return {"status": f"{type(err).__name__}: {getattr(err, 'reason', None) or err}", "ok": False}
+
+
+def check_links(readme: Path, get=fetch_page) -> list:
     """Each link of `readme` with whether it answers: http(s) links by GET, others as files beside it."""
     results = []
     for link in readme_links(readme.read_text()):

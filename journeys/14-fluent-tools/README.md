@@ -49,8 +49,9 @@ gh workflow run fluent-tools.yml -R tx3-lang/e2e -f protocol=all \
 ```
 
 After rendering, the publish job checks every link the inventory shows: the registry,
-registration, self-hosting and run links must answer a GET, and each journey record must exist
-beside the README. The hosted MCP endpoint is not checked, because it does not answer a plain GET.
+registration, self-hosting and run links must answer a GET with their own page (a redirect to
+another page, such as the registry's index for an unknown protocol, is a broken link), and each
+journey record must exist beside the README. The hosted MCP endpoint is not checked, because it does not answer a plain GET.
 The result goes in the run summary, and a broken link fails the run once the evidence PR is open.
 To check by hand: `python3 inventory/lib/fluent_tools.py links`.
 
