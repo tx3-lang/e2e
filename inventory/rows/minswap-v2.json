@@ -1,6 +1,10 @@
 {
   "coordinate": "open-tx3/minswap-v2",
   "evidence": {
+    "clients": {
+      "date": "2026-12-14T01:44:56Z",
+      "file": "evidence/minswap-v2/20261214T014456Z-clients.json"
+    },
     "registry": {
       "date": "2026-12-13T15:37:03Z",
       "file": "evidence/minswap-v2/20261213T153703Z-registry.json"
@@ -42,6 +46,14 @@
       "reason": null,
       "result": "pass",
       "version": "0.1.1"
+    },
+    {
+      "date": "2026-12-14T01:44:56Z",
+      "file": "evidence/minswap-v2/20261214T014456Z-clients.json",
+      "kind": "clients",
+      "reason": null,
+      "result": "pass",
+      "version": "0.1.1"
     }
   ],
   "id": "minswap-v2",
@@ -56,7 +68,6 @@
     "version": "0.1.1"
   },
   "missing": [
-    "clients: no evidence for 0.1.1 yet",
     "docs: no evidence for 0.1.1 yet",
     "tools: no evidence for 0.1.1 yet",
     "registry: README lacks docs link",
