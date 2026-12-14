@@ -1,9 +1,9 @@
 {
   "coordinate": "open-tx3/githoney-badges",
   "diagnostic": null,
-  "fluent_image": "ghcr.io/tx3-lang/tx3-fluent:v0.2.1",
-  "fluent_image_digest": "ghcr.io/tx3-lang/tx3-fluent@sha256:d453c788112cdfb3e0dcfbb091ce205d269c95be8dc2fa145d709bfb1219ab8d",
-  "fluent_ref": "v0.2.1",
+  "fluent_image": "ghcr.io/tx3-lang/tx3-fluent:v0.2.2",
+  "fluent_image_digest": "ghcr.io/tx3-lang/tx3-fluent@sha256:02b625ecf84f64c64b69707dc2c5cd0f455e2d982d90d14ecf3e5750185552ee",
+  "fluent_ref": "v0.2.2",
   "history": [
     {
       "date": "2026-12-12T19:39:13Z",
@@ -18,29 +18,34 @@
       "reason": "operation prepared (expected prepared_unsigned, got tool error invalid_arguments: invalid arguments: \"recipient\" is a required property)",
       "result": "outstanding",
       "version": "0.1.1"
+    },
+    {
+      "date": "2026-12-14T09:57:07Z",
+      "file": "evidence/githoney-badges/20261214T095707Z-tools.json",
+      "reason": null,
+      "result": "pass",
+      "version": "0.1.1"
     }
   ],
   "hosted_endpoint": "https://fluent.tx3.land/mcp",
   "id": "githoney-badges",
   "journey": {
-    "date": "2026-12-13T18:58:11Z",
-    "file": "evidence/githoney-badges/20261213T185811Z-tools.json",
-    "run_url": "https://github.com/tx3-lang/e2e/actions/runs/49150098122"
+    "date": "2026-12-14T09:57:07Z",
+    "file": "evidence/githoney-badges/20261214T095707Z-tools.json",
+    "run_url": "https://github.com/tx3-lang/e2e/actions/runs/49259581555"
   },
   "manifest_digest": "sha256:ba0513cb529bd5c34d50287f0cef85f233ba3073f7e834705e2252c455027fdd",
-  "missing": [
-    "operation prepared (expected prepared_unsigned, got tool error invalid_arguments: invalid arguments: \"recipient\" is a required property)"
-  ],
+  "missing": [],
   "network": "preprod",
   "operation": "mint_badge",
   "protocol": "GitHoney Badges",
-  "registration_url": "https://github.com/tx3-lang/tx3-fluent/tree/0a3771382a3b4a51c85898ef286d454dd01c669d/deploy/hosted/registrations/githoney_badges",
+  "registration_url": "https://github.com/tx3-lang/tx3-fluent/tree/e43b7b1c98cc6b040ea2372c30f275bc23517ac5/deploy/hosted/registrations/githoney_badges",
   "registry_url": "https://tx3.land/protocol/open-tx3/githoney-badges",
-  "self_hosting_url": "https://github.com/tx3-lang/tx3-fluent/blob/0a3771382a3b4a51c85898ef286d454dd01c669d/docs/self-hosting.md",
+  "self_hosting_url": "https://github.com/tx3-lang/tx3-fluent/blob/e43b7b1c98cc6b040ea2372c30f275bc23517ac5/docs/self-hosting.md",
   "skill_digest": "sha256:2c68fbb740a1921a669e3c2504c12b4bd430953636fa7fd5dbf2e1becced4807",
-  "status": "outstanding",
+  "status": "complete",
   "tii_digest": "sha256:a0e34bd1a4652a75544e31a88403ed49afc2e832a409391705327cecb1fab631",
   "tool": "githoney_badges_preprod_mint_badge",
-  "tx_hash": null,
+  "tx_hash": "5fc46f9a58825b878fcac9f68576a5469f5a06fe060e1690829b049d2e6e253e",
   "version": "0.1.1"
 }

@@ -1,0 +1,179 @@
+{
+  "cbor": "cbor/69f4ad0b11d526129043deae4aef1a7224928bf22f052c190bb16e8dc420d4a1.hex",
+  "checks": [
+    {
+      "actual": "tx3-fluent",
+      "effect": "server",
+      "expected": "tx3-fluent",
+      "passed": true
+    },
+    {
+      "actual": "hydra_heads_preprod_deposit",
+      "effect": "tool listed",
+      "expected": "hydra_heads_preprod_deposit",
+      "passed": true
+    },
+    {
+      "actual": "open-tx3/hydra-heads:0.0.1",
+      "effect": "skill protocol",
+      "expected": "open-tx3/hydra-heads:0.0.1",
+      "passed": true
+    },
+    {
+      "actual": "sha256:9b45bf56df36463d209c9b3ade8bac60048d1bc4d050631cffb88e9932daf0e7",
+      "effect": "skill is the artifact's skill layer",
+      "expected": "sha256:9b45bf56df36463d209c9b3ade8bac60048d1bc4d050631cffb88e9932daf0e7",
+      "passed": true
+    },
+    {
+      "actual": "preprod",
+      "effect": "network Fluent resolved on",
+      "expected": "preprod",
+      "passed": true
+    },
+    {
+      "actual": "69f4ad0b11d526129043deae4aef1a7224928bf22f052c190bb16e8dc420d4a1",
+      "effect": "hash Fluent returned",
+      "expected": "69f4ad0b11d526129043deae4aef1a7224928bf22f052c190bb16e8dc420d4a1",
+      "passed": true
+    },
+    {
+      "actual": "preprod",
+      "effect": "network",
+      "expected": "preprod",
+      "passed": true
+    },
+    {
+      "actual": 0,
+      "effect": "body network id",
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "actual": "3ec1e1e3df61c03efbbf70d5426609766f39527a04894ff9279723cf",
+      "effect": "participant signs",
+      "expected": "3ec1e1e3df61c03efbbf70d5426609766f39527a04894ff9279723cf",
+      "passed": true
+    },
+    {
+      "actual": "addr_test1wqzrpsd0hdcyppdex67hl4fskhr8gqyupwzl6x884py54kqh56v08",
+      "effect": "deposit output: address",
+      "expected": "addr_test1wqzrpsd0hdcyppdex67hl4fskhr8gqyupwzl6x884py54kqh56v08",
+      "passed": true
+    },
+    {
+      "actual": 11000000,
+      "effect": "deposit output: lovelace",
+      "expected": 11000000,
+      "passed": true
+    },
+    {
+      "actual": {},
+      "effect": "deposit output: assets",
+      "expected": {},
+      "passed": true
+    },
+    {
+      "actual": "6b4096a7c45383064b0531a126c456912d2d2b2ab5ebc4f93aac7a94",
+      "effect": "deposit output: head id",
+      "expected": "6b4096a7c45383064b0531a126c456912d2d2b2ab5ebc4f93aac7a94",
+      "passed": true
+    },
+    {
+      "actual": 1796321266000,
+      "effect": "deposit output: deadline",
+      "expected": 1796321266000,
+      "passed": true
+    },
+    {
+      "actual": "a1825820cd1342dfc6388c31c57876b1448565690fc62abd0c74b2f45e02b637ab7d3f4401a2005839003ec1e1e3df61c03efbbf70d5426609766f39527a04894ff9279723cf3ec1e1e3df61c03efbbf70d5426609766f39527a04894ff9279723cf011a00895440",
+      "effect": "deposit output: deposited utxos",
+      "expected": "a1825820cd1342dfc6388c31c57876b1448565690fc62abd0c74b2f45e02b637ab7d3f4401a2005839003ec1e1e3df61c03efbbf70d5426609766f39527a04894ff9279723cf3ec1e1e3df61c03efbbf70d5426609766f39527a04894ff9279723cf011a00895440",
+      "passed": true
+    }
+  ],
+  "date": "2026-12-14T09:57:07Z",
+  "fluent": {
+    "commit": "e43b7b1c98cc6b040ea2372c30f275bc23517ac5",
+    "image": "ghcr.io/tx3-lang/tx3-fluent:v0.2.2",
+    "image_digest": "ghcr.io/tx3-lang/tx3-fluent@sha256:02b625ecf84f64c64b69707dc2c5cd0f455e2d982d90d14ecf3e5750185552ee",
+    "ref": "v0.2.2",
+    "run_url": "https://github.com/tx3-lang/e2e/actions/runs/49259581555",
+    "server_version": "0.2.2"
+  },
+  "identity": {
+    "git_sha": null,
+    "manifest_digest": "sha256:87f07720dec491bf08dc1a6838f699f98e04f0c6e31ec18299f056c64cdb230b",
+    "name": "hydra-heads",
+    "network": "preprod",
+    "operation": "deposit",
+    "scope": "open-tx3",
+    "tii_digest": "sha256:5e353f69e5c77d835a1b695935cc7751186d5951bd9ff3e2f5947b54ff7731f8",
+    "version": "0.0.1"
+  },
+  "inputs": {
+    "deadline": 1796321266000,
+    "deposit_cbor": "a1825820cd1342dfc6388c31c57876b1448565690fc62abd0c74b2f45e02b637ab7d3f4401a2005839003ec1e1e3df61c03efbbf70d5426609766f39527a04894ff9279723cf3ec1e1e3df61c03efbbf70d5426609766f39527a04894ff9279723cf011a00895440",
+    "deposit_lovelace": 9000000,
+    "deposit_utxo_lovelace": 2000000,
+    "depositscript": "addr_test1wqzrpsd0hdcyppdex67hl4fskhr8gqyupwzl6x884py54kqh56v08",
+    "head_id": "6b4096a7c45383064b0531a126c456912d2d2b2ab5ebc4f93aac7a94",
+    "participant": "addr_test1qqlvrc0rmasuq0hmhacd2snxp9mx7w2j0gzgjnley7tj8ne7c8s78hmpcql0h0ms64pxvztkduu4y7sy398ljfuhy08s335tt7"
+  },
+  "kind": "tools",
+  "protocol": "hydra-heads",
+  "registration": {
+    "path": "deploy/hosted/registrations/hydra_heads",
+    "ref": "open-tx3/hydra-heads:0.0.1",
+    "slug": "hydra_heads",
+    "url": "https://oci.tx3.land",
+    "version": "0.0.1"
+  },
+  "result": "pass",
+  "skill_digest": "sha256:9b45bf56df36463d209c9b3ade8bac60048d1bc4d050631cffb88e9932daf0e7",
+  "summary": {
+    "fee": 1672629,
+    "inputs": [
+      "cd1342dfc6388c31c57876b1448565690fc62abd0c74b2f45e02b637ab7d3f44#1",
+      "ead0ba3991b79837d59866db5fe625b7c2efdb3b603b9e5193ae68a128d6873a#1"
+    ],
+    "mint": {},
+    "network_id": 0,
+    "outputs": [
+      {
+        "address": "addr_test1wqzrpsd0hdcyppdex67hl4fskhr8gqyupwzl6x884py54kqh56v08",
+        "assets": {},
+        "datum": {
+          "constructor": 0,
+          "fields": [
+            {
+              "bytes": "6b4096a7c45383064b0531a126c456912d2d2b2ab5ebc4f93aac7a94"
+            },
+            {
+              "int": 1796321266000
+            },
+            {
+              "bytes": "a1825820cd1342dfc6388c31c57876b1448565690fc62abd0c74b2f45e02b637ab7d3f4401a2005839003ec1e1e3df61c03efbbf70d5426609766f39527a04894ff9279723cf3ec1e1e3df61c03efbbf70d5426609766f39527a04894ff9279723cf011a00895440"
+            }
+          ]
+        },
+        "lovelace": 11000000
+      },
+      {
+        "address": "addr_test1qqlvrc0rmasuq0hmhacd2snxp9mx7w2j0gzgjnley7tj8ne7c8s78hmpcql0h0ms64pxvztkduu4y7sy398ljfuhy08s335tt7",
+        "assets": {},
+        "lovelace": 327371
+      }
+    ],
+    "reference_inputs": [],
+    "required_signers": [
+      "3ec1e1e3df61c03efbbf70d5426609766f39527a04894ff9279723cf"
+    ],
+    "ttl": null,
+    "tx_hash": "69f4ad0b11d526129043deae4aef1a7224928bf22f052c190bb16e8dc420d4a1",
+    "validity_start": null
+  },
+  "tool_name": "hydra_heads_preprod_deposit",
+  "tx_hash": "69f4ad0b11d526129043deae4aef1a7224928bf22f052c190bb16e8dc420d4a1",
+  "verification_url": "https://github.com/tx3-lang/e2e/actions/runs/49259581555"
+}

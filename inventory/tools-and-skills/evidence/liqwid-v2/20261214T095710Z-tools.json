@@ -1,0 +1,77 @@
+{
+  "checks": [
+    {
+      "actual": "tx3-fluent",
+      "effect": "server",
+      "expected": "tx3-fluent",
+      "passed": true
+    },
+    {
+      "actual": "liqwid_v2_preview_supply_ada",
+      "effect": "tool listed",
+      "expected": "liqwid_v2_preview_supply_ada",
+      "passed": true
+    },
+    {
+      "actual": "open-tx3/liqwid-v2:0.1.1",
+      "effect": "skill protocol",
+      "expected": "open-tx3/liqwid-v2:0.1.1",
+      "passed": true
+    },
+    {
+      "actual": "sha256:55defbd1929dc6dab52b0d46260546de13a43781ae4c9e7ffa8090536791433f",
+      "effect": "skill is the artifact's skill layer",
+      "expected": "sha256:55defbd1929dc6dab52b0d46260546de13a43781ae4c9e7ffa8090536791433f",
+      "passed": true
+    },
+    {
+      "actual": "tool error invalid_arguments: invalid arguments: deployment-bound value cannot be overridden",
+      "effect": "operation prepared",
+      "expected": "prepared_unsigned",
+      "passed": false
+    }
+  ],
+  "date": "2026-12-14T09:57:10Z",
+  "fluent": {
+    "commit": "e43b7b1c98cc6b040ea2372c30f275bc23517ac5",
+    "image": "ghcr.io/tx3-lang/tx3-fluent:v0.2.2",
+    "image_digest": "ghcr.io/tx3-lang/tx3-fluent@sha256:02b625ecf84f64c64b69707dc2c5cd0f455e2d982d90d14ecf3e5750185552ee",
+    "ref": "v0.2.2",
+    "run_url": "https://github.com/tx3-lang/e2e/actions/runs/49259581555",
+    "server_version": "0.2.2"
+  },
+  "identity": {
+    "git_sha": null,
+    "manifest_digest": "sha256:4755370d67d34aa571756ae1605f7db7fe4173ef1a0bd6a29ffdbb385f19fd0e",
+    "name": "liqwid-v2",
+    "network": "preview",
+    "operation": "supply_ada",
+    "scope": "open-tx3",
+    "tii_digest": "sha256:3c959f91250fe6389240042952cf8a64e7bde7ecd1f597fcd75df39016e8d42c",
+    "version": "0.1.1"
+  },
+  "inputs": {
+    "action_utxo": "b31366da4a620e8c7b4d8c2158038be0e0882aad6989ed7fb8ee55ab792df150#3",
+    "exchange_lovelace": 4552390693045,
+    "exchange_qada": 195841956927771,
+    "market_params_ref": "b9af3228334c52d2d20fc0efea18f0ee543836d1d33920e02069a05aea2d72aa#0",
+    "market_state_utxo": "b31366da4a620e8c7b4d8c2158038be0e0882aad6989ed7fb8ee55ab792df150#1",
+    "supplier": "addr_test1qq4wzrda3rpszr9s8gelyufs368ke45xk7c6nfk54rc66qxejl3lnzgadpq8arwkxmeg4wkncfpv09uhs8lqc8ugjl3qrmvklh",
+    "supplier_pkh": "2ae10dbd88c3010cb03a33f271308e8f6cd686b7b1a9a6d4a8f1ad00",
+    "supply_lovelace": 100000000
+  },
+  "kind": "tools",
+  "protocol": "liqwid-v2",
+  "reason": "operation prepared (expected prepared_unsigned, got tool error invalid_arguments: invalid arguments: deployment-bound value cannot be overridden)",
+  "registration": {
+    "path": "deploy/hosted/registrations/liqwid_v2",
+    "ref": "open-tx3/liqwid-v2:0.1.1",
+    "slug": "liqwid_v2",
+    "url": "https://oci.tx3.land",
+    "version": "0.1.1"
+  },
+  "result": "outstanding",
+  "skill_digest": "sha256:55defbd1929dc6dab52b0d46260546de13a43781ae4c9e7ffa8090536791433f",
+  "tool_name": "liqwid_v2_preview_supply_ada",
+  "verification_url": "https://github.com/tx3-lang/e2e/actions/runs/49259581555"
+}

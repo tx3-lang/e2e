@@ -4,26 +4,26 @@
 
 Which onboarded protocol an assistant can use through Tx3 Fluent. A complete row was checked from a clean client: a released Fluent image served the protocol's reviewed registration with one deployment selected, listed the operation's tool, returned the skill of the pinned artifact (its skill layer, by digest) and prepared the documented operation on the named network's public TRP, and the unsigned transaction's decoded effects matched the example. Nothing is signed or submitted. A row stays outstanding, with the reason named, until all of that holds for the version listed.
 
-Complete: 8 of 17 (Transfer, Strike Staking, Fluid Aquarium, VyFi, Snek.fun, Minswap V2, WingRiders V2, Dano Finance CLMM).
+Complete: 13 of 17 (Transfer, Hydra Heads, Partner Chain Governance, Strike Staking, Fluid Aquarium, VyFi, Snek.fun, GitHoney Bounties, GitHoney Badges, Asteria, Minswap V2, WingRiders V2, Dano Finance CLMM).
 
 | Protocol | Release | Operation | Network | Status | Journey |
 |---|---|---|---|---|---|
-| [Transfer](#transfer) | `open-tx3/transfer:0.1.1` | `transfer` | preprod | complete | 2026-12-13T18:58:08Z |
-| [Hydra Heads](#hydra-heads) | `open-tx3/hydra-heads:0.0.1` | `deposit` | preprod | outstanding (1) | 2026-12-13T18:58:08Z |
-| [Partner Chain Governance](#partner-chain-gov) | `open-tx3/partner-chain-gov:0.1.1` | `register_candidate` | preprod | outstanding (1) | 2026-12-13T18:58:14Z |
-| [Strike Staking](#strike-staking) | `open-tx3/strike-staking:0.2.0` | `stake` | mainnet | complete | 2026-12-13T18:58:15Z |
-| [Bodega Market](#bodega-market) | `open-tx3/bodega-market:0.1.1` | `buy_position_yes` | mainnet | outstanding (1) | 2026-12-13T18:58:19Z |
-| [Fluid Aquarium](#fluid-aquarium) | `open-tx3/fluid-aquarium:0.1.1` | `create_babel_tank` | mainnet | complete | 2026-12-13T18:58:07Z |
-| [Indigo](#indigo) | `open-tx3/indigo:3.0.1` | `create_staking` | mainnet | outstanding (1) | 2026-12-13T18:58:12Z |
-| [VyFi](#vyfi) | `open-tx3/vyfi:0.1.1` | `swap_a_to_b` | mainnet | complete | 2026-12-13T18:58:08Z |
-| [Snek.fun](#snek-fun) | `open-tx3/snek-fun:0.1.1` | `place_buy_order` | mainnet | complete | 2026-12-13T18:58:16Z |
-| [GitHoney Bounties](#githoney-bounties) | `open-tx3/githoney-bounties:0.1.1` | `assign_bounty` | preprod | outstanding (1) | 2026-12-13T18:58:07Z |
-| [GitHoney Badges](#githoney-badges) | `open-tx3/githoney-badges:0.1.1` | `mint_badge` | preprod | outstanding (1) | 2026-12-13T18:58:11Z |
-| [Asteria](#asteria) | `open-tx3/asteria:0.1.1` | `create_ship` | mainnet | outstanding (1) | 2026-12-13T18:58:10Z |
-| [Minswap V2](#minswap-v2) | `open-tx3/minswap-v2:0.1.1` | `place_exact_in_order` | preprod | complete | 2026-12-13T18:58:11Z |
-| [Liqwid V2](#liqwid-v2) | `open-tx3/liqwid-v2:0.1.1` | `supply_ada` | preview | outstanding (1) | 2026-12-13T18:58:15Z |
-| [WingRiders V2](#wingriders-v2) | `open-tx3/wingriders-v2:0.1.1` | `place_swap_request` | mainnet | complete | 2026-12-13T18:58:08Z |
-| [Dano Finance CLMM](#dano-clmm) | `open-tx3/dano-clmm:0.1.1` | `swap_single_pool` | preprod | complete | 2026-12-13T18:58:05Z |
+| [Transfer](#transfer) | `open-tx3/transfer:0.1.1` | `transfer` | preprod | complete | 2026-12-14T09:57:09Z |
+| [Hydra Heads](#hydra-heads) | `open-tx3/hydra-heads:0.0.1` | `deposit` | preprod | complete | 2026-12-14T09:57:07Z |
+| [Partner Chain Governance](#partner-chain-gov) | `open-tx3/partner-chain-gov:0.1.1` | `register_candidate` | preprod | complete | 2026-12-14T09:57:09Z |
+| [Strike Staking](#strike-staking) | `open-tx3/strike-staking:0.2.0` | `stake` | mainnet | complete | 2026-12-14T09:57:11Z |
+| [Bodega Market](#bodega-market) | `open-tx3/bodega-market:0.1.1` | `buy_position_yes` | mainnet | outstanding (1) | 2026-12-14T09:57:08Z |
+| [Fluid Aquarium](#fluid-aquarium) | `open-tx3/fluid-aquarium:0.1.1` | `create_babel_tank` | mainnet | complete | 2026-12-14T09:57:06Z |
+| [Indigo](#indigo) | `open-tx3/indigo:3.0.1` | `create_staking` | mainnet | outstanding (1) | 2026-12-14T09:57:06Z |
+| [VyFi](#vyfi) | `open-tx3/vyfi:0.1.1` | `swap_a_to_b` | mainnet | complete | 2026-12-14T09:57:09Z |
+| [Snek.fun](#snek-fun) | `open-tx3/snek-fun:0.1.1` | `place_buy_order` | mainnet | complete | 2026-12-14T09:57:11Z |
+| [GitHoney Bounties](#githoney-bounties) | `open-tx3/githoney-bounties:0.1.1` | `assign_bounty` | preprod | complete | 2026-12-14T09:57:09Z |
+| [GitHoney Badges](#githoney-badges) | `open-tx3/githoney-badges:0.1.1` | `mint_badge` | preprod | complete | 2026-12-14T09:57:07Z |
+| [Asteria](#asteria) | `open-tx3/asteria:0.1.1` | `create_ship` | mainnet | complete | 2026-12-14T09:57:08Z |
+| [Minswap V2](#minswap-v2) | `open-tx3/minswap-v2:0.1.1` | `place_exact_in_order` | preprod | complete | 2026-12-14T09:57:19Z |
+| [Liqwid V2](#liqwid-v2) | `open-tx3/liqwid-v2:0.1.1` | `supply_ada` | preview | outstanding (1) | 2026-12-14T09:57:10Z |
+| [WingRiders V2](#wingriders-v2) | `open-tx3/wingriders-v2:0.1.1` | `place_swap_request` | mainnet | complete | 2026-12-14T09:57:09Z |
+| [Dano Finance CLMM](#dano-clmm) | `open-tx3/dano-clmm:0.1.1` | `swap_single_pool` | preprod | complete | 2026-12-14T09:57:12Z |
 | [SundaeSwap v3](#sundaeswap-v3) | - | - | - | outstanding (1) | - |
 
 <a id="transfer"></a>
@@ -37,14 +37,14 @@ Complete: 8 of 17 (Transfer, Strike Staking, Fluid Aquarium, VyFi, Snek.fun, Min
 | TII digest | sha256:fc399e6e1f42a0f742c690be9adeaf942f5ad954636775f131ee3ff6bdeef793 |
 | skill layer digest | sha256:e78bc29f21a67dac8bdcc251213b8f6972a358cc7b5389ae9e7b760817963a46 |
 | tool | transfer_preprod_transfer |
-| Fluent image | ghcr.io/tx3-lang/tx3-fluent:v0.2.1 |
-| Fluent image digest | ghcr.io/tx3-lang/tx3-fluent@sha256:d453c788112cdfb3e0dcfbb091ce205d269c95be8dc2fa145d709bfb1219ab8d |
-| registration | https://github.com/tx3-lang/tx3-fluent/tree/0a3771382a3b4a51c85898ef286d454dd01c669d/deploy/hosted/registrations/transfer |
-| self-hosting | https://github.com/tx3-lang/tx3-fluent/blob/0a3771382a3b4a51c85898ef286d454dd01c669d/docs/self-hosting.md |
+| Fluent image | ghcr.io/tx3-lang/tx3-fluent:v0.2.2 |
+| Fluent image digest | ghcr.io/tx3-lang/tx3-fluent@sha256:02b625ecf84f64c64b69707dc2c5cd0f455e2d982d90d14ecf3e5750185552ee |
+| registration | https://github.com/tx3-lang/tx3-fluent/tree/e43b7b1c98cc6b040ea2372c30f275bc23517ac5/deploy/hosted/registrations/transfer |
+| self-hosting | https://github.com/tx3-lang/tx3-fluent/blob/e43b7b1c98cc6b040ea2372c30f275bc23517ac5/docs/self-hosting.md |
 | hosted endpoint | https://fluent.tx3.land/mcp |
 | transaction (unsigned) | 1cd1d3c3ac14deec43bf67b582929fd249d2130a2d95647bb7e175a8b575a6c5 |
-| journey record | evidence/transfer/20261213T185808Z-tools.json |
-| run | https://github.com/tx3-lang/e2e/actions/runs/49150098122 |
+| journey record | evidence/transfer/20261214T095709Z-tools.json |
+| run | https://github.com/tx3-lang/e2e/actions/runs/49259581555 |
 
 Insufficient funds (actionable): `insufficient_funds`: insufficient funds: input `source` needs at least 2000000 lovelace (2 ADA) plus fees; fund the address or lower the amount
 
@@ -52,13 +52,10 @@ Insufficient funds (actionable): `insufficient_funds`: insufficient funds: input
 |---|---|---|---|
 | [2026-12-12T19:39:19Z](evidence/transfer/20261212T193919Z-tools.json) | 0.1.1 | outstanding | insufficient funds named with the shortfall and what to do (expected actionable, got opaque: tool error resolver_unavailable: the resolver for network preprod is unavailable) |
 | [2026-12-13T18:58:08Z](evidence/transfer/20261213T185808Z-tools.json) | 0.1.1 | pass |  |
+| [2026-12-14T09:57:09Z](evidence/transfer/20261214T095709Z-tools.json) | 0.1.1 | pass |  |
 
 <a id="hydra-heads"></a>
 ## Hydra Heads
-
-Outstanding:
-
-- operation prepared (expected prepared_unsigned, got tool error invalid_arguments: invalid arguments: "commitscript" is a required property (2 more))
 
 | Field | Value |
 |---|---|
@@ -68,25 +65,23 @@ Outstanding:
 | TII digest | sha256:5e353f69e5c77d835a1b695935cc7751186d5951bd9ff3e2f5947b54ff7731f8 |
 | skill layer digest | sha256:9b45bf56df36463d209c9b3ade8bac60048d1bc4d050631cffb88e9932daf0e7 |
 | tool | hydra_heads_preprod_deposit |
-| Fluent image | ghcr.io/tx3-lang/tx3-fluent:v0.2.1 |
-| Fluent image digest | ghcr.io/tx3-lang/tx3-fluent@sha256:d453c788112cdfb3e0dcfbb091ce205d269c95be8dc2fa145d709bfb1219ab8d |
-| registration | https://github.com/tx3-lang/tx3-fluent/tree/0a3771382a3b4a51c85898ef286d454dd01c669d/deploy/hosted/registrations/hydra_heads |
-| self-hosting | https://github.com/tx3-lang/tx3-fluent/blob/0a3771382a3b4a51c85898ef286d454dd01c669d/docs/self-hosting.md |
+| Fluent image | ghcr.io/tx3-lang/tx3-fluent:v0.2.2 |
+| Fluent image digest | ghcr.io/tx3-lang/tx3-fluent@sha256:02b625ecf84f64c64b69707dc2c5cd0f455e2d982d90d14ecf3e5750185552ee |
+| registration | https://github.com/tx3-lang/tx3-fluent/tree/e43b7b1c98cc6b040ea2372c30f275bc23517ac5/deploy/hosted/registrations/hydra_heads |
+| self-hosting | https://github.com/tx3-lang/tx3-fluent/blob/e43b7b1c98cc6b040ea2372c30f275bc23517ac5/docs/self-hosting.md |
 | hosted endpoint | https://fluent.tx3.land/mcp |
-| journey record | evidence/hydra-heads/20261213T185808Z-tools.json |
-| run | https://github.com/tx3-lang/e2e/actions/runs/49150098122 |
+| transaction (unsigned) | 69f4ad0b11d526129043deae4aef1a7224928bf22f052c190bb16e8dc420d4a1 |
+| journey record | evidence/hydra-heads/20261214T095707Z-tools.json |
+| run | https://github.com/tx3-lang/e2e/actions/runs/49259581555 |
 
 | Date | Version | Result | Diagnosis |
 |---|---|---|---|
 | [2026-12-12T19:39:19Z](evidence/hydra-heads/20261212T193919Z-tools.json) | 0.0.1 | outstanding | operation prepared (expected prepared_unsigned, got tool error invalid_arguments: invalid arguments: "commitscript" is a required property (2 more)) |
 | [2026-12-13T18:58:08Z](evidence/hydra-heads/20261213T185808Z-tools.json) | 0.0.1 | outstanding | operation prepared (expected prepared_unsigned, got tool error invalid_arguments: invalid arguments: "commitscript" is a required property (2 more)) |
+| [2026-12-14T09:57:07Z](evidence/hydra-heads/20261214T095707Z-tools.json) | 0.0.1 | pass |  |
 
 <a id="partner-chain-gov"></a>
 ## Partner Chain Governance
-
-Outstanding:
-
-- operation prepared (expected prepared_unsigned, got tool error invalid_arguments: invalid arguments: "d_parameter_validator_address" is a required property (57 more))
 
 | Field | Value |
 |---|---|
@@ -96,18 +91,20 @@ Outstanding:
 | TII digest | sha256:dc52831cd0e717b0ed471bb8d4792cbb6ace4554d838a64ba2cc6931c1d95d02 |
 | skill layer digest | sha256:ec8d7c1f760fa97955bf9f6acec921423d62d5ef556fcb07b6ea6b9078e8ac7e |
 | tool | partner_chain_gov_preprod_register_candidate |
-| Fluent image | ghcr.io/tx3-lang/tx3-fluent:v0.2.1 |
-| Fluent image digest | ghcr.io/tx3-lang/tx3-fluent@sha256:d453c788112cdfb3e0dcfbb091ce205d269c95be8dc2fa145d709bfb1219ab8d |
-| registration | https://github.com/tx3-lang/tx3-fluent/tree/0a3771382a3b4a51c85898ef286d454dd01c669d/deploy/hosted/registrations/partner_chain_gov |
-| self-hosting | https://github.com/tx3-lang/tx3-fluent/blob/0a3771382a3b4a51c85898ef286d454dd01c669d/docs/self-hosting.md |
+| Fluent image | ghcr.io/tx3-lang/tx3-fluent:v0.2.2 |
+| Fluent image digest | ghcr.io/tx3-lang/tx3-fluent@sha256:02b625ecf84f64c64b69707dc2c5cd0f455e2d982d90d14ecf3e5750185552ee |
+| registration | https://github.com/tx3-lang/tx3-fluent/tree/e43b7b1c98cc6b040ea2372c30f275bc23517ac5/deploy/hosted/registrations/partner_chain_gov |
+| self-hosting | https://github.com/tx3-lang/tx3-fluent/blob/e43b7b1c98cc6b040ea2372c30f275bc23517ac5/docs/self-hosting.md |
 | hosted endpoint | https://fluent.tx3.land/mcp |
-| journey record | evidence/partner-chain-gov/20261213T185814Z-tools.json |
-| run | https://github.com/tx3-lang/e2e/actions/runs/49150098122 |
+| transaction (unsigned) | 7c82f3952f96c8a3298124875f46c5168780fa6b29c9e761e939205156eee2c3 |
+| journey record | evidence/partner-chain-gov/20261214T095709Z-tools.json |
+| run | https://github.com/tx3-lang/e2e/actions/runs/49259581555 |
 
 | Date | Version | Result | Diagnosis |
 |---|---|---|---|
 | [2026-12-12T19:39:17Z](evidence/partner-chain-gov/20261212T193917Z-tools.json) | 0.1.1 | outstanding | operation prepared (expected prepared_unsigned, got tool error invalid_arguments: invalid arguments: "d_parameter_validator_address" is a required property (57 more)) |
 | [2026-12-13T18:58:14Z](evidence/partner-chain-gov/20261213T185814Z-tools.json) | 0.1.1 | outstanding | operation prepared (expected prepared_unsigned, got tool error invalid_arguments: invalid arguments: "d_parameter_validator_address" is a required property (57 more)) |
+| [2026-12-14T09:57:09Z](evidence/partner-chain-gov/20261214T095709Z-tools.json) | 0.1.1 | pass |  |
 
 <a id="strike-staking"></a>
 ## Strike Staking
@@ -120,19 +117,20 @@ Outstanding:
 | TII digest | sha256:7933dfc2b590de3a2d154f1dbfac93947e2c63e71f8f614b6b135bfaa4e98e30 |
 | skill layer digest | sha256:befe2e8899fc14d7920ecd22c12d1853d707c30cdf1a528e5223fe35dd7e1df8 |
 | tool | strike_staking_mainnet_stake |
-| Fluent image | ghcr.io/tx3-lang/tx3-fluent:v0.2.1 |
-| Fluent image digest | ghcr.io/tx3-lang/tx3-fluent@sha256:d453c788112cdfb3e0dcfbb091ce205d269c95be8dc2fa145d709bfb1219ab8d |
-| registration | https://github.com/tx3-lang/tx3-fluent/tree/0a3771382a3b4a51c85898ef286d454dd01c669d/deploy/hosted/registrations/strike_staking |
-| self-hosting | https://github.com/tx3-lang/tx3-fluent/blob/0a3771382a3b4a51c85898ef286d454dd01c669d/docs/self-hosting.md |
+| Fluent image | ghcr.io/tx3-lang/tx3-fluent:v0.2.2 |
+| Fluent image digest | ghcr.io/tx3-lang/tx3-fluent@sha256:02b625ecf84f64c64b69707dc2c5cd0f455e2d982d90d14ecf3e5750185552ee |
+| registration | https://github.com/tx3-lang/tx3-fluent/tree/e43b7b1c98cc6b040ea2372c30f275bc23517ac5/deploy/hosted/registrations/strike_staking |
+| self-hosting | https://github.com/tx3-lang/tx3-fluent/blob/e43b7b1c98cc6b040ea2372c30f275bc23517ac5/docs/self-hosting.md |
 | hosted endpoint | https://fluent.tx3.land/mcp |
-| transaction (unsigned) | bec9d8dfbec6b7bc56f71b2eef63b1e666248c950b9fa56937332a03974ceea0 |
-| journey record | evidence/strike-staking/20261213T185815Z-tools.json |
-| run | https://github.com/tx3-lang/e2e/actions/runs/49150098122 |
+| transaction (unsigned) | 2da40ef31445769c9f00872eed910052034aec4b6e827f6ddf8cfade6cca3108 |
+| journey record | evidence/strike-staking/20261214T095711Z-tools.json |
+| run | https://github.com/tx3-lang/e2e/actions/runs/49259581555 |
 
 | Date | Version | Result | Diagnosis |
 |---|---|---|---|
 | [2026-12-12T19:39:13Z](evidence/strike-staking/20261212T193913Z-tools.json) | 0.2.0 | pass |  |
 | [2026-12-13T18:58:15Z](evidence/strike-staking/20261213T185815Z-tools.json) | 0.2.0 | pass |  |
+| [2026-12-14T09:57:11Z](evidence/strike-staking/20261214T095711Z-tools.json) | 0.2.0 | pass |  |
 
 <a id="bodega-market"></a>
 ## Bodega Market
@@ -149,18 +147,19 @@ Outstanding:
 | TII digest | sha256:db73d2d9dee891136d65f986120ea78287a9742451a6bb8a3696b7d38925d2e7 |
 | skill layer digest | sha256:a8c563af1a1c97de886bc6d122f680d4b327444b763a1c21205137030bbcd0a8 |
 | tool | bodega_market_mainnet_buy_position_yes |
-| Fluent image | ghcr.io/tx3-lang/tx3-fluent:v0.2.1 |
-| Fluent image digest | ghcr.io/tx3-lang/tx3-fluent@sha256:d453c788112cdfb3e0dcfbb091ce205d269c95be8dc2fa145d709bfb1219ab8d |
-| registration | https://github.com/tx3-lang/tx3-fluent/tree/0a3771382a3b4a51c85898ef286d454dd01c669d/deploy/hosted/registrations/bodega_market |
-| self-hosting | https://github.com/tx3-lang/tx3-fluent/blob/0a3771382a3b4a51c85898ef286d454dd01c669d/docs/self-hosting.md |
+| Fluent image | ghcr.io/tx3-lang/tx3-fluent:v0.2.2 |
+| Fluent image digest | ghcr.io/tx3-lang/tx3-fluent@sha256:02b625ecf84f64c64b69707dc2c5cd0f455e2d982d90d14ecf3e5750185552ee |
+| registration | https://github.com/tx3-lang/tx3-fluent/tree/e43b7b1c98cc6b040ea2372c30f275bc23517ac5/deploy/hosted/registrations/bodega_market |
+| self-hosting | https://github.com/tx3-lang/tx3-fluent/blob/e43b7b1c98cc6b040ea2372c30f275bc23517ac5/docs/self-hosting.md |
 | hosted endpoint | https://fluent.tx3.land/mcp |
-| journey record | evidence/bodega-market/20261213T185819Z-tools.json |
-| run | https://github.com/tx3-lang/e2e/actions/runs/49150098122 |
+| journey record | evidence/bodega-market/20261214T095708Z-tools.json |
+| run | https://github.com/tx3-lang/e2e/actions/runs/49259581555 |
 
 | Date | Version | Result | Diagnosis |
 |---|---|---|---|
 | [2026-12-12T19:39:24Z](evidence/bodega-market/20261212T193924Z-tools.json) | 0.1.1 | outstanding | operation prepared (expected prepared_unsigned, got tool error resolver_unavailable: the resolver for network mainnet is unavailable) |
 | [2026-12-13T18:58:19Z](evidence/bodega-market/20261213T185819Z-tools.json) | 0.1.1 | outstanding | operation prepared (expected prepared_unsigned, got tool error input_not_resolved: the resolver found no UTxOs for a transaction input) |
+| [2026-12-14T09:57:08Z](evidence/bodega-market/20261214T095708Z-tools.json) | 0.1.1 | outstanding | operation prepared (expected prepared_unsigned, got tool error input_not_resolved: the resolver found no UTxOs for a transaction input) |
 
 <a id="fluid-aquarium"></a>
 ## Fluid Aquarium
@@ -173,26 +172,27 @@ Outstanding:
 | TII digest | sha256:8802fcf6bb68338d21af1802543b42e43e873f8a349739d30134f888afc7083a |
 | skill layer digest | sha256:828c8108625fbf3865ee41af6c72269f8f04a7e50d794aa92e5bfbd7ab146270 |
 | tool | fluid_aquarium_mainnet_create_babel_tank |
-| Fluent image | ghcr.io/tx3-lang/tx3-fluent:v0.2.1 |
-| Fluent image digest | ghcr.io/tx3-lang/tx3-fluent@sha256:d453c788112cdfb3e0dcfbb091ce205d269c95be8dc2fa145d709bfb1219ab8d |
-| registration | https://github.com/tx3-lang/tx3-fluent/tree/0a3771382a3b4a51c85898ef286d454dd01c669d/deploy/hosted/registrations/fluid_aquarium |
-| self-hosting | https://github.com/tx3-lang/tx3-fluent/blob/0a3771382a3b4a51c85898ef286d454dd01c669d/docs/self-hosting.md |
+| Fluent image | ghcr.io/tx3-lang/tx3-fluent:v0.2.2 |
+| Fluent image digest | ghcr.io/tx3-lang/tx3-fluent@sha256:02b625ecf84f64c64b69707dc2c5cd0f455e2d982d90d14ecf3e5750185552ee |
+| registration | https://github.com/tx3-lang/tx3-fluent/tree/e43b7b1c98cc6b040ea2372c30f275bc23517ac5/deploy/hosted/registrations/fluid_aquarium |
+| self-hosting | https://github.com/tx3-lang/tx3-fluent/blob/e43b7b1c98cc6b040ea2372c30f275bc23517ac5/docs/self-hosting.md |
 | hosted endpoint | https://fluent.tx3.land/mcp |
 | transaction (unsigned) | 498657207c7355b69b0dd6911e0d30237eab29e0897efc60382094121c6a7e9a |
-| journey record | evidence/fluid-aquarium/20261213T185807Z-tools.json |
-| run | https://github.com/tx3-lang/e2e/actions/runs/49150098122 |
+| journey record | evidence/fluid-aquarium/20261214T095706Z-tools.json |
+| run | https://github.com/tx3-lang/e2e/actions/runs/49259581555 |
 
 | Date | Version | Result | Diagnosis |
 |---|---|---|---|
 | [2026-12-12T19:39:16Z](evidence/fluid-aquarium/20261212T193916Z-tools.json) | 0.1.1 | pass |  |
 | [2026-12-13T18:58:07Z](evidence/fluid-aquarium/20261213T185807Z-tools.json) | 0.1.1 | pass |  |
+| [2026-12-14T09:57:06Z](evidence/fluid-aquarium/20261214T095706Z-tools.json) | 0.1.1 | pass |  |
 
 <a id="indigo"></a>
 ## Indigo
 
 Outstanding:
 
-- operation prepared (expected prepared_unsigned, got tool error invalid_arguments: invalid arguments: "cdpuseraddr" is a required property (1 more))
+- operation prepared (expected prepared_unsigned, got tool error input_not_resolved: the resolver found no UTxOs for a transaction input)
 
 | Field | Value |
 |---|---|
@@ -202,18 +202,19 @@ Outstanding:
 | TII digest | sha256:5044f07b477e12e153f68509acb9c516aebb958df69eaf6b17d2c156ed742e65 |
 | skill layer digest | sha256:a21da5dc29d21b6592c87b0489961bb72ab58c3e8358f09a2b76e7a67e1eaa05 |
 | tool | indigo_mainnet_create_staking |
-| Fluent image | ghcr.io/tx3-lang/tx3-fluent:v0.2.1 |
-| Fluent image digest | ghcr.io/tx3-lang/tx3-fluent@sha256:d453c788112cdfb3e0dcfbb091ce205d269c95be8dc2fa145d709bfb1219ab8d |
-| registration | https://github.com/tx3-lang/tx3-fluent/tree/0a3771382a3b4a51c85898ef286d454dd01c669d/deploy/hosted/registrations/indigo |
-| self-hosting | https://github.com/tx3-lang/tx3-fluent/blob/0a3771382a3b4a51c85898ef286d454dd01c669d/docs/self-hosting.md |
+| Fluent image | ghcr.io/tx3-lang/tx3-fluent:v0.2.2 |
+| Fluent image digest | ghcr.io/tx3-lang/tx3-fluent@sha256:02b625ecf84f64c64b69707dc2c5cd0f455e2d982d90d14ecf3e5750185552ee |
+| registration | https://github.com/tx3-lang/tx3-fluent/tree/e43b7b1c98cc6b040ea2372c30f275bc23517ac5/deploy/hosted/registrations/indigo |
+| self-hosting | https://github.com/tx3-lang/tx3-fluent/blob/e43b7b1c98cc6b040ea2372c30f275bc23517ac5/docs/self-hosting.md |
 | hosted endpoint | https://fluent.tx3.land/mcp |
-| journey record | evidence/indigo/20261213T185812Z-tools.json |
-| run | https://github.com/tx3-lang/e2e/actions/runs/49150098122 |
+| journey record | evidence/indigo/20261214T095706Z-tools.json |
+| run | https://github.com/tx3-lang/e2e/actions/runs/49259581555 |
 
 | Date | Version | Result | Diagnosis |
 |---|---|---|---|
 | [2026-12-12T19:39:16Z](evidence/indigo/20261212T193916Z-tools.json) | 3.0.1 | outstanding | operation prepared (expected prepared_unsigned, got tool error invalid_arguments: invalid arguments: "cdpuseraddr" is a required property (1 more)) |
 | [2026-12-13T18:58:12Z](evidence/indigo/20261213T185812Z-tools.json) | 3.0.1 | outstanding | operation prepared (expected prepared_unsigned, got tool error invalid_arguments: invalid arguments: "cdpuseraddr" is a required property (1 more)) |
+| [2026-12-14T09:57:06Z](evidence/indigo/20261214T095706Z-tools.json) | 3.0.1 | outstanding | operation prepared (expected prepared_unsigned, got tool error input_not_resolved: the resolver found no UTxOs for a transaction input) |
 
 <a id="vyfi"></a>
 ## VyFi
@@ -226,19 +227,20 @@ Outstanding:
 | TII digest | sha256:e629dbfd5bd608672c09eaa490de424bf2345bc88c61e95123ceb8fb23a3d1b3 |
 | skill layer digest | sha256:eed710ac761f6964f643383a1c4d6ce3fe521ccc596f37c0f7a48873da50da92 |
 | tool | vyfi_mainnet_swap_a_to_b |
-| Fluent image | ghcr.io/tx3-lang/tx3-fluent:v0.2.1 |
-| Fluent image digest | ghcr.io/tx3-lang/tx3-fluent@sha256:d453c788112cdfb3e0dcfbb091ce205d269c95be8dc2fa145d709bfb1219ab8d |
-| registration | https://github.com/tx3-lang/tx3-fluent/tree/0a3771382a3b4a51c85898ef286d454dd01c669d/deploy/hosted/registrations/vyfi |
-| self-hosting | https://github.com/tx3-lang/tx3-fluent/blob/0a3771382a3b4a51c85898ef286d454dd01c669d/docs/self-hosting.md |
+| Fluent image | ghcr.io/tx3-lang/tx3-fluent:v0.2.2 |
+| Fluent image digest | ghcr.io/tx3-lang/tx3-fluent@sha256:02b625ecf84f64c64b69707dc2c5cd0f455e2d982d90d14ecf3e5750185552ee |
+| registration | https://github.com/tx3-lang/tx3-fluent/tree/e43b7b1c98cc6b040ea2372c30f275bc23517ac5/deploy/hosted/registrations/vyfi |
+| self-hosting | https://github.com/tx3-lang/tx3-fluent/blob/e43b7b1c98cc6b040ea2372c30f275bc23517ac5/docs/self-hosting.md |
 | hosted endpoint | https://fluent.tx3.land/mcp |
-| transaction (unsigned) | 00c4e51a648399d1736856edcc891b0c104a32654c7e365b75a7343f02595476 |
-| journey record | evidence/vyfi/20261213T185808Z-tools.json |
-| run | https://github.com/tx3-lang/e2e/actions/runs/49150098122 |
+| transaction (unsigned) | 87def2d0b9905e8ec24d7252f8c4887e810dd59f5a645ec54b546180498c4b4b |
+| journey record | evidence/vyfi/20261214T095709Z-tools.json |
+| run | https://github.com/tx3-lang/e2e/actions/runs/49259581555 |
 
 | Date | Version | Result | Diagnosis |
 |---|---|---|---|
 | [2026-12-12T19:39:13Z](evidence/vyfi/20261212T193913Z-tools.json) | 0.1.1 | pass |  |
 | [2026-12-13T18:58:08Z](evidence/vyfi/20261213T185808Z-tools.json) | 0.1.1 | pass |  |
+| [2026-12-14T09:57:09Z](evidence/vyfi/20261214T095709Z-tools.json) | 0.1.1 | pass |  |
 
 <a id="snek-fun"></a>
 ## Snek.fun
@@ -251,26 +253,23 @@ Outstanding:
 | TII digest | sha256:365160f37f5bfae1fa7ca86fe712483c1e520edc5918170bb10dd5ec14d825e9 |
 | skill layer digest | sha256:d9926677ccd09c4253f4ba3853d4f1da6a612711faac91ec34ca4564676b11e1 |
 | tool | snek_fun_mainnet_place_buy_order |
-| Fluent image | ghcr.io/tx3-lang/tx3-fluent:v0.2.1 |
-| Fluent image digest | ghcr.io/tx3-lang/tx3-fluent@sha256:d453c788112cdfb3e0dcfbb091ce205d269c95be8dc2fa145d709bfb1219ab8d |
-| registration | https://github.com/tx3-lang/tx3-fluent/tree/0a3771382a3b4a51c85898ef286d454dd01c669d/deploy/hosted/registrations/snek_fun |
-| self-hosting | https://github.com/tx3-lang/tx3-fluent/blob/0a3771382a3b4a51c85898ef286d454dd01c669d/docs/self-hosting.md |
+| Fluent image | ghcr.io/tx3-lang/tx3-fluent:v0.2.2 |
+| Fluent image digest | ghcr.io/tx3-lang/tx3-fluent@sha256:02b625ecf84f64c64b69707dc2c5cd0f455e2d982d90d14ecf3e5750185552ee |
+| registration | https://github.com/tx3-lang/tx3-fluent/tree/e43b7b1c98cc6b040ea2372c30f275bc23517ac5/deploy/hosted/registrations/snek_fun |
+| self-hosting | https://github.com/tx3-lang/tx3-fluent/blob/e43b7b1c98cc6b040ea2372c30f275bc23517ac5/docs/self-hosting.md |
 | hosted endpoint | https://fluent.tx3.land/mcp |
 | transaction (unsigned) | 481f1ecd12fca60ab158e928a3df19a650dd96dc91c8c92d1c70bb7675ec8b09 |
-| journey record | evidence/snek-fun/20261213T185816Z-tools.json |
-| run | https://github.com/tx3-lang/e2e/actions/runs/49150098122 |
+| journey record | evidence/snek-fun/20261214T095711Z-tools.json |
+| run | https://github.com/tx3-lang/e2e/actions/runs/49259581555 |
 
 | Date | Version | Result | Diagnosis |
 |---|---|---|---|
 | [2026-12-12T19:39:17Z](evidence/snek-fun/20261212T193917Z-tools.json) | 0.1.1 | pass |  |
 | [2026-12-13T18:58:16Z](evidence/snek-fun/20261213T185816Z-tools.json) | 0.1.1 | pass |  |
+| [2026-12-14T09:57:11Z](evidence/snek-fun/20261214T095711Z-tools.json) | 0.1.1 | pass |  |
 
 <a id="githoney-bounties"></a>
 ## GitHoney Bounties
-
-Outstanding:
-
-- operation prepared (expected prepared_unsigned, got tool error invalid_arguments: invalid arguments: "admin" is a required property (3 more))
 
 | Field | Value |
 |---|---|
@@ -280,25 +279,23 @@ Outstanding:
 | TII digest | sha256:0b450fee94be903ad4c864fb32a9846d50a8906a32828fe41bea38e71c8b203a |
 | skill layer digest | sha256:7736ebb90f36686ff16ccd63a1a7a45da79354f0e077c90029fd1e32922434f1 |
 | tool | githoney_bounties_preprod_assign_bounty |
-| Fluent image | ghcr.io/tx3-lang/tx3-fluent:v0.2.1 |
-| Fluent image digest | ghcr.io/tx3-lang/tx3-fluent@sha256:d453c788112cdfb3e0dcfbb091ce205d269c95be8dc2fa145d709bfb1219ab8d |
-| registration | https://github.com/tx3-lang/tx3-fluent/tree/0a3771382a3b4a51c85898ef286d454dd01c669d/deploy/hosted/registrations/githoney_bounties |
-| self-hosting | https://github.com/tx3-lang/tx3-fluent/blob/0a3771382a3b4a51c85898ef286d454dd01c669d/docs/self-hosting.md |
+| Fluent image | ghcr.io/tx3-lang/tx3-fluent:v0.2.2 |
+| Fluent image digest | ghcr.io/tx3-lang/tx3-fluent@sha256:02b625ecf84f64c64b69707dc2c5cd0f455e2d982d90d14ecf3e5750185552ee |
+| registration | https://github.com/tx3-lang/tx3-fluent/tree/e43b7b1c98cc6b040ea2372c30f275bc23517ac5/deploy/hosted/registrations/githoney_bounties |
+| self-hosting | https://github.com/tx3-lang/tx3-fluent/blob/e43b7b1c98cc6b040ea2372c30f275bc23517ac5/docs/self-hosting.md |
 | hosted endpoint | https://fluent.tx3.land/mcp |
-| journey record | evidence/githoney-bounties/20261213T185807Z-tools.json |
-| run | https://github.com/tx3-lang/e2e/actions/runs/49150098122 |
+| transaction (unsigned) | b70cf8a88b9fd0bd6cd40faf34ab576ebcccf01c84a95dfd19a40ef158c5fdd9 |
+| journey record | evidence/githoney-bounties/20261214T095709Z-tools.json |
+| run | https://github.com/tx3-lang/e2e/actions/runs/49259581555 |
 
 | Date | Version | Result | Diagnosis |
 |---|---|---|---|
 | [2026-12-12T19:39:13Z](evidence/githoney-bounties/20261212T193913Z-tools.json) | 0.1.1 | outstanding | operation prepared (expected prepared_unsigned, got tool error invalid_arguments: invalid arguments: "admin" is a required property (3 more)) |
 | [2026-12-13T18:58:07Z](evidence/githoney-bounties/20261213T185807Z-tools.json) | 0.1.1 | outstanding | operation prepared (expected prepared_unsigned, got tool error invalid_arguments: invalid arguments: "admin" is a required property (3 more)) |
+| [2026-12-14T09:57:09Z](evidence/githoney-bounties/20261214T095709Z-tools.json) | 0.1.1 | pass |  |
 
 <a id="githoney-badges"></a>
 ## GitHoney Badges
-
-Outstanding:
-
-- operation prepared (expected prepared_unsigned, got tool error invalid_arguments: invalid arguments: "recipient" is a required property)
 
 | Field | Value |
 |---|---|
@@ -308,25 +305,23 @@ Outstanding:
 | TII digest | sha256:a0e34bd1a4652a75544e31a88403ed49afc2e832a409391705327cecb1fab631 |
 | skill layer digest | sha256:2c68fbb740a1921a669e3c2504c12b4bd430953636fa7fd5dbf2e1becced4807 |
 | tool | githoney_badges_preprod_mint_badge |
-| Fluent image | ghcr.io/tx3-lang/tx3-fluent:v0.2.1 |
-| Fluent image digest | ghcr.io/tx3-lang/tx3-fluent@sha256:d453c788112cdfb3e0dcfbb091ce205d269c95be8dc2fa145d709bfb1219ab8d |
-| registration | https://github.com/tx3-lang/tx3-fluent/tree/0a3771382a3b4a51c85898ef286d454dd01c669d/deploy/hosted/registrations/githoney_badges |
-| self-hosting | https://github.com/tx3-lang/tx3-fluent/blob/0a3771382a3b4a51c85898ef286d454dd01c669d/docs/self-hosting.md |
+| Fluent image | ghcr.io/tx3-lang/tx3-fluent:v0.2.2 |
+| Fluent image digest | ghcr.io/tx3-lang/tx3-fluent@sha256:02b625ecf84f64c64b69707dc2c5cd0f455e2d982d90d14ecf3e5750185552ee |
+| registration | https://github.com/tx3-lang/tx3-fluent/tree/e43b7b1c98cc6b040ea2372c30f275bc23517ac5/deploy/hosted/registrations/githoney_badges |
+| self-hosting | https://github.com/tx3-lang/tx3-fluent/blob/e43b7b1c98cc6b040ea2372c30f275bc23517ac5/docs/self-hosting.md |
 | hosted endpoint | https://fluent.tx3.land/mcp |
-| journey record | evidence/githoney-badges/20261213T185811Z-tools.json |
-| run | https://github.com/tx3-lang/e2e/actions/runs/49150098122 |
+| transaction (unsigned) | 5fc46f9a58825b878fcac9f68576a5469f5a06fe060e1690829b049d2e6e253e |
+| journey record | evidence/githoney-badges/20261214T095707Z-tools.json |
+| run | https://github.com/tx3-lang/e2e/actions/runs/49259581555 |
 
 | Date | Version | Result | Diagnosis |
 |---|---|---|---|
 | [2026-12-12T19:39:13Z](evidence/githoney-badges/20261212T193913Z-tools.json) | 0.1.1 | outstanding | operation prepared (expected prepared_unsigned, got tool error invalid_arguments: invalid arguments: "recipient" is a required property) |
 | [2026-12-13T18:58:11Z](evidence/githoney-badges/20261213T185811Z-tools.json) | 0.1.1 | outstanding | operation prepared (expected prepared_unsigned, got tool error invalid_arguments: invalid arguments: "recipient" is a required property) |
+| [2026-12-14T09:57:07Z](evidence/githoney-badges/20261214T095707Z-tools.json) | 0.1.1 | pass |  |
 
 <a id="asteria"></a>
 ## Asteria
-
-Outstanding:
-
-- operation prepared (expected prepared_unsigned, got tool error invalid_arguments: invalid arguments: "admin" is a required property)
 
 | Field | Value |
 |---|---|
@@ -336,18 +331,20 @@ Outstanding:
 | TII digest | sha256:a06cf8f1615cf7f43fa335400bd3495494c31bc0198ec71fbe47d7a40515134d |
 | skill layer digest | sha256:e0a1d4db82cd2a3123479f606253be8865c336a78a00bd074199b2b3f71a3bb4 |
 | tool | asteria_mainnet_create_ship |
-| Fluent image | ghcr.io/tx3-lang/tx3-fluent:v0.2.1 |
-| Fluent image digest | ghcr.io/tx3-lang/tx3-fluent@sha256:d453c788112cdfb3e0dcfbb091ce205d269c95be8dc2fa145d709bfb1219ab8d |
-| registration | https://github.com/tx3-lang/tx3-fluent/tree/0a3771382a3b4a51c85898ef286d454dd01c669d/deploy/hosted/registrations/asteria |
-| self-hosting | https://github.com/tx3-lang/tx3-fluent/blob/0a3771382a3b4a51c85898ef286d454dd01c669d/docs/self-hosting.md |
+| Fluent image | ghcr.io/tx3-lang/tx3-fluent:v0.2.2 |
+| Fluent image digest | ghcr.io/tx3-lang/tx3-fluent@sha256:02b625ecf84f64c64b69707dc2c5cd0f455e2d982d90d14ecf3e5750185552ee |
+| registration | https://github.com/tx3-lang/tx3-fluent/tree/e43b7b1c98cc6b040ea2372c30f275bc23517ac5/deploy/hosted/registrations/asteria |
+| self-hosting | https://github.com/tx3-lang/tx3-fluent/blob/e43b7b1c98cc6b040ea2372c30f275bc23517ac5/docs/self-hosting.md |
 | hosted endpoint | https://fluent.tx3.land/mcp |
-| journey record | evidence/asteria/20261213T185810Z-tools.json |
-| run | https://github.com/tx3-lang/e2e/actions/runs/49150098122 |
+| transaction (unsigned) | 67ba40d8dfcca152b2ee8af57c6a5ffe59b1ad6054f0bd102a89fd1feae12452 |
+| journey record | evidence/asteria/20261214T095708Z-tools.json |
+| run | https://github.com/tx3-lang/e2e/actions/runs/49259581555 |
 
 | Date | Version | Result | Diagnosis |
 |---|---|---|---|
 | [2026-12-12T19:39:19Z](evidence/asteria/20261212T193919Z-tools.json) | 0.1.1 | outstanding | operation prepared (expected prepared_unsigned, got tool error invalid_arguments: invalid arguments: "admin" is a required property) |
 | [2026-12-13T18:58:10Z](evidence/asteria/20261213T185810Z-tools.json) | 0.1.1 | outstanding | operation prepared (expected prepared_unsigned, got tool error invalid_arguments: invalid arguments: "admin" is a required property) |
+| [2026-12-14T09:57:08Z](evidence/asteria/20261214T095708Z-tools.json) | 0.1.1 | pass |  |
 
 <a id="minswap-v2"></a>
 ## Minswap V2
@@ -360,19 +357,20 @@ Outstanding:
 | TII digest | sha256:e7c1d647f5c24c329131bda319668c2e698977298e7f996d5d15521e41e0149d |
 | skill layer digest | sha256:626dc1d1edb15a985c6bf144e885931d7d4eb3a2b2be193f0d9fe1c714e097a7 |
 | tool | minswap_v2_preprod_place_exact_in_order |
-| Fluent image | ghcr.io/tx3-lang/tx3-fluent:v0.2.1 |
-| Fluent image digest | ghcr.io/tx3-lang/tx3-fluent@sha256:d453c788112cdfb3e0dcfbb091ce205d269c95be8dc2fa145d709bfb1219ab8d |
-| registration | https://github.com/tx3-lang/tx3-fluent/tree/0a3771382a3b4a51c85898ef286d454dd01c669d/deploy/hosted/registrations/minswap_v2 |
-| self-hosting | https://github.com/tx3-lang/tx3-fluent/blob/0a3771382a3b4a51c85898ef286d454dd01c669d/docs/self-hosting.md |
+| Fluent image | ghcr.io/tx3-lang/tx3-fluent:v0.2.2 |
+| Fluent image digest | ghcr.io/tx3-lang/tx3-fluent@sha256:02b625ecf84f64c64b69707dc2c5cd0f455e2d982d90d14ecf3e5750185552ee |
+| registration | https://github.com/tx3-lang/tx3-fluent/tree/e43b7b1c98cc6b040ea2372c30f275bc23517ac5/deploy/hosted/registrations/minswap_v2 |
+| self-hosting | https://github.com/tx3-lang/tx3-fluent/blob/e43b7b1c98cc6b040ea2372c30f275bc23517ac5/docs/self-hosting.md |
 | hosted endpoint | https://fluent.tx3.land/mcp |
 | transaction (unsigned) | b7efe253908168a138fa61c45b3c1fb2a312d72238a40fe4ba89a843a96197b5 |
-| journey record | evidence/minswap-v2/20261213T185811Z-tools.json |
-| run | https://github.com/tx3-lang/e2e/actions/runs/49150098122 |
+| journey record | evidence/minswap-v2/20261214T095719Z-tools.json |
+| run | https://github.com/tx3-lang/e2e/actions/runs/49259581555 |
 
 | Date | Version | Result | Diagnosis |
 |---|---|---|---|
 | [2026-12-12T19:39:19Z](evidence/minswap-v2/20261212T193919Z-tools.json) | 0.1.1 | pass |  |
 | [2026-12-13T18:58:11Z](evidence/minswap-v2/20261213T185811Z-tools.json) | 0.1.1 | pass |  |
+| [2026-12-14T09:57:19Z](evidence/minswap-v2/20261214T095719Z-tools.json) | 0.1.1 | pass |  |
 
 <a id="liqwid-v2"></a>
 ## Liqwid V2
@@ -389,18 +387,19 @@ Outstanding:
 | TII digest | sha256:3c959f91250fe6389240042952cf8a64e7bde7ecd1f597fcd75df39016e8d42c |
 | skill layer digest | sha256:55defbd1929dc6dab52b0d46260546de13a43781ae4c9e7ffa8090536791433f |
 | tool | liqwid_v2_preview_supply_ada |
-| Fluent image | ghcr.io/tx3-lang/tx3-fluent:v0.2.1 |
-| Fluent image digest | ghcr.io/tx3-lang/tx3-fluent@sha256:d453c788112cdfb3e0dcfbb091ce205d269c95be8dc2fa145d709bfb1219ab8d |
-| registration | https://github.com/tx3-lang/tx3-fluent/tree/0a3771382a3b4a51c85898ef286d454dd01c669d/deploy/hosted/registrations/liqwid_v2 |
-| self-hosting | https://github.com/tx3-lang/tx3-fluent/blob/0a3771382a3b4a51c85898ef286d454dd01c669d/docs/self-hosting.md |
+| Fluent image | ghcr.io/tx3-lang/tx3-fluent:v0.2.2 |
+| Fluent image digest | ghcr.io/tx3-lang/tx3-fluent@sha256:02b625ecf84f64c64b69707dc2c5cd0f455e2d982d90d14ecf3e5750185552ee |
+| registration | https://github.com/tx3-lang/tx3-fluent/tree/e43b7b1c98cc6b040ea2372c30f275bc23517ac5/deploy/hosted/registrations/liqwid_v2 |
+| self-hosting | https://github.com/tx3-lang/tx3-fluent/blob/e43b7b1c98cc6b040ea2372c30f275bc23517ac5/docs/self-hosting.md |
 | hosted endpoint | https://fluent.tx3.land/mcp |
-| journey record | evidence/liqwid-v2/20261213T185815Z-tools.json |
-| run | https://github.com/tx3-lang/e2e/actions/runs/49150098122 |
+| journey record | evidence/liqwid-v2/20261214T095710Z-tools.json |
+| run | https://github.com/tx3-lang/e2e/actions/runs/49259581555 |
 
 | Date | Version | Result | Diagnosis |
 |---|---|---|---|
 | [2026-12-12T19:39:13Z](evidence/liqwid-v2/20261212T193913Z-tools.json) | 0.1.1 | outstanding | operation prepared (expected prepared_unsigned, got tool error invalid_arguments: invalid arguments: deployment-bound value cannot be overridden) |
 | [2026-12-13T18:58:15Z](evidence/liqwid-v2/20261213T185815Z-tools.json) | 0.1.1 | outstanding | operation prepared (expected prepared_unsigned, got tool error invalid_arguments: invalid arguments: deployment-bound value cannot be overridden) |
+| [2026-12-14T09:57:10Z](evidence/liqwid-v2/20261214T095710Z-tools.json) | 0.1.1 | outstanding | operation prepared (expected prepared_unsigned, got tool error invalid_arguments: invalid arguments: deployment-bound value cannot be overridden) |
 
 <a id="wingriders-v2"></a>
 ## WingRiders V2
@@ -413,19 +412,20 @@ Outstanding:
 | TII digest | sha256:b69e249d79556ddd30feba75c5d0cf3cf8c034eb08ecd79fd6414266f85d3b1f |
 | skill layer digest | sha256:0d469850540e1ac0fecadf9b22975858e51460b1f656a55296fb1bedb789b9f6 |
 | tool | wingriders_v2_mainnet_place_swap_request |
-| Fluent image | ghcr.io/tx3-lang/tx3-fluent:v0.2.1 |
-| Fluent image digest | ghcr.io/tx3-lang/tx3-fluent@sha256:d453c788112cdfb3e0dcfbb091ce205d269c95be8dc2fa145d709bfb1219ab8d |
-| registration | https://github.com/tx3-lang/tx3-fluent/tree/0a3771382a3b4a51c85898ef286d454dd01c669d/deploy/hosted/registrations/wingriders_v2 |
-| self-hosting | https://github.com/tx3-lang/tx3-fluent/blob/0a3771382a3b4a51c85898ef286d454dd01c669d/docs/self-hosting.md |
+| Fluent image | ghcr.io/tx3-lang/tx3-fluent:v0.2.2 |
+| Fluent image digest | ghcr.io/tx3-lang/tx3-fluent@sha256:02b625ecf84f64c64b69707dc2c5cd0f455e2d982d90d14ecf3e5750185552ee |
+| registration | https://github.com/tx3-lang/tx3-fluent/tree/e43b7b1c98cc6b040ea2372c30f275bc23517ac5/deploy/hosted/registrations/wingriders_v2 |
+| self-hosting | https://github.com/tx3-lang/tx3-fluent/blob/e43b7b1c98cc6b040ea2372c30f275bc23517ac5/docs/self-hosting.md |
 | hosted endpoint | https://fluent.tx3.land/mcp |
-| transaction (unsigned) | 84932fb28e7e834b2d828e33bd114384c844b87dc2ab0f87dd616558761d4fc8 |
-| journey record | evidence/wingriders-v2/20261213T185808Z-tools.json |
-| run | https://github.com/tx3-lang/e2e/actions/runs/49150098122 |
+| transaction (unsigned) | 659d225884045486b813ae37af5267d4eccd55c0fcf851b8cabaedcc153bdf20 |
+| journey record | evidence/wingriders-v2/20261214T095709Z-tools.json |
+| run | https://github.com/tx3-lang/e2e/actions/runs/49259581555 |
 
 | Date | Version | Result | Diagnosis |
 |---|---|---|---|
 | [2026-12-12T19:39:18Z](evidence/wingriders-v2/20261212T193918Z-tools.json) | 0.1.1 | pass |  |
 | [2026-12-13T18:58:08Z](evidence/wingriders-v2/20261213T185808Z-tools.json) | 0.1.1 | pass |  |
+| [2026-12-14T09:57:09Z](evidence/wingriders-v2/20261214T095709Z-tools.json) | 0.1.1 | pass |  |
 
 <a id="dano-clmm"></a>
 ## Dano Finance CLMM
@@ -438,19 +438,20 @@ Outstanding:
 | TII digest | sha256:d976d99a2cd1e5c4b9798ab576f82fb173d783e8374386274bc5902f2dd22c7d |
 | skill layer digest | sha256:78b4c84e73795f32c50559cef7d01a437b6da4c1b1bac4166a069b3f15ce4b33 |
 | tool | dano_clmm_preprod_swap_single_pool |
-| Fluent image | ghcr.io/tx3-lang/tx3-fluent:v0.2.1 |
-| Fluent image digest | ghcr.io/tx3-lang/tx3-fluent@sha256:d453c788112cdfb3e0dcfbb091ce205d269c95be8dc2fa145d709bfb1219ab8d |
-| registration | https://github.com/tx3-lang/tx3-fluent/tree/0a3771382a3b4a51c85898ef286d454dd01c669d/deploy/hosted/registrations/dano_clmm |
-| self-hosting | https://github.com/tx3-lang/tx3-fluent/blob/0a3771382a3b4a51c85898ef286d454dd01c669d/docs/self-hosting.md |
+| Fluent image | ghcr.io/tx3-lang/tx3-fluent:v0.2.2 |
+| Fluent image digest | ghcr.io/tx3-lang/tx3-fluent@sha256:02b625ecf84f64c64b69707dc2c5cd0f455e2d982d90d14ecf3e5750185552ee |
+| registration | https://github.com/tx3-lang/tx3-fluent/tree/e43b7b1c98cc6b040ea2372c30f275bc23517ac5/deploy/hosted/registrations/dano_clmm |
+| self-hosting | https://github.com/tx3-lang/tx3-fluent/blob/e43b7b1c98cc6b040ea2372c30f275bc23517ac5/docs/self-hosting.md |
 | hosted endpoint | https://fluent.tx3.land/mcp |
-| transaction (unsigned) | b5c27a010e4e79e11bce9ea56e014dce4d14daf78ce76343d1ee1998a8011b55 |
-| journey record | evidence/dano-clmm/20261213T185805Z-tools.json |
-| run | https://github.com/tx3-lang/e2e/actions/runs/49150098122 |
+| transaction (unsigned) | 622413304e7b7de8365d1df500eaff1f3c64892d625e34119210c64aad62b721 |
+| journey record | evidence/dano-clmm/20261214T095712Z-tools.json |
+| run | https://github.com/tx3-lang/e2e/actions/runs/49259581555 |
 
 | Date | Version | Result | Diagnosis |
 |---|---|---|---|
 | [2026-12-12T19:39:16Z](evidence/dano-clmm/20261212T193916Z-tools.json) | 0.1.1 | pass |  |
 | [2026-12-13T18:58:05Z](evidence/dano-clmm/20261213T185805Z-tools.json) | 0.1.1 | pass |  |
+| [2026-12-14T09:57:12Z](evidence/dano-clmm/20261214T095712Z-tools.json) | 0.1.1 | pass |  |
 
 <a id="sundaeswap-v3"></a>
 ## SundaeSwap v3

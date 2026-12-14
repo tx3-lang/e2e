@@ -1,9 +1,9 @@
 {
   "coordinate": "open-tx3/minswap-v2",
   "diagnostic": null,
-  "fluent_image": "ghcr.io/tx3-lang/tx3-fluent:v0.2.1",
-  "fluent_image_digest": "ghcr.io/tx3-lang/tx3-fluent@sha256:d453c788112cdfb3e0dcfbb091ce205d269c95be8dc2fa145d709bfb1219ab8d",
-  "fluent_ref": "v0.2.1",
+  "fluent_image": "ghcr.io/tx3-lang/tx3-fluent:v0.2.2",
+  "fluent_image_digest": "ghcr.io/tx3-lang/tx3-fluent@sha256:02b625ecf84f64c64b69707dc2c5cd0f455e2d982d90d14ecf3e5750185552ee",
+  "fluent_ref": "v0.2.2",
   "history": [
     {
       "date": "2026-12-12T19:39:19Z",
@@ -18,23 +18,30 @@
       "reason": null,
       "result": "pass",
       "version": "0.1.1"
+    },
+    {
+      "date": "2026-12-14T09:57:19Z",
+      "file": "evidence/minswap-v2/20261214T095719Z-tools.json",
+      "reason": null,
+      "result": "pass",
+      "version": "0.1.1"
     }
   ],
   "hosted_endpoint": "https://fluent.tx3.land/mcp",
   "id": "minswap-v2",
   "journey": {
-    "date": "2026-12-13T18:58:11Z",
-    "file": "evidence/minswap-v2/20261213T185811Z-tools.json",
-    "run_url": "https://github.com/tx3-lang/e2e/actions/runs/49150098122"
+    "date": "2026-12-14T09:57:19Z",
+    "file": "evidence/minswap-v2/20261214T095719Z-tools.json",
+    "run_url": "https://github.com/tx3-lang/e2e/actions/runs/49259581555"
   },
   "manifest_digest": "sha256:15ad601c4b434643453067af8df5bd0183ee091a65d51cd7d71b326b1e82cc0c",
   "missing": [],
   "network": "preprod",
   "operation": "place_exact_in_order",
   "protocol": "Minswap V2",
-  "registration_url": "https://github.com/tx3-lang/tx3-fluent/tree/0a3771382a3b4a51c85898ef286d454dd01c669d/deploy/hosted/registrations/minswap_v2",
+  "registration_url": "https://github.com/tx3-lang/tx3-fluent/tree/e43b7b1c98cc6b040ea2372c30f275bc23517ac5/deploy/hosted/registrations/minswap_v2",
   "registry_url": "https://tx3.land/protocol/open-tx3/minswap-v2",
-  "self_hosting_url": "https://github.com/tx3-lang/tx3-fluent/blob/0a3771382a3b4a51c85898ef286d454dd01c669d/docs/self-hosting.md",
+  "self_hosting_url": "https://github.com/tx3-lang/tx3-fluent/blob/e43b7b1c98cc6b040ea2372c30f275bc23517ac5/docs/self-hosting.md",
   "skill_digest": "sha256:626dc1d1edb15a985c6bf144e885931d7d4eb3a2b2be193f0d9fe1c714e097a7",
   "status": "complete",
   "tii_digest": "sha256:e7c1d647f5c24c329131bda319668c2e698977298e7f996d5d15521e41e0149d",

@@ -1,9 +1,9 @@
 {
   "coordinate": "open-tx3/githoney-bounties",
   "diagnostic": null,
-  "fluent_image": "ghcr.io/tx3-lang/tx3-fluent:v0.2.1",
-  "fluent_image_digest": "ghcr.io/tx3-lang/tx3-fluent@sha256:d453c788112cdfb3e0dcfbb091ce205d269c95be8dc2fa145d709bfb1219ab8d",
-  "fluent_ref": "v0.2.1",
+  "fluent_image": "ghcr.io/tx3-lang/tx3-fluent:v0.2.2",
+  "fluent_image_digest": "ghcr.io/tx3-lang/tx3-fluent@sha256:02b625ecf84f64c64b69707dc2c5cd0f455e2d982d90d14ecf3e5750185552ee",
+  "fluent_ref": "v0.2.2",
   "history": [
     {
       "date": "2026-12-12T19:39:13Z",
@@ -18,29 +18,34 @@
       "reason": "operation prepared (expected prepared_unsigned, got tool error invalid_arguments: invalid arguments: \"admin\" is a required property (3 more))",
       "result": "outstanding",
       "version": "0.1.1"
+    },
+    {
+      "date": "2026-12-14T09:57:09Z",
+      "file": "evidence/githoney-bounties/20261214T095709Z-tools.json",
+      "reason": null,
+      "result": "pass",
+      "version": "0.1.1"
     }
   ],
   "hosted_endpoint": "https://fluent.tx3.land/mcp",
   "id": "githoney-bounties",
   "journey": {
-    "date": "2026-12-13T18:58:07Z",
-    "file": "evidence/githoney-bounties/20261213T185807Z-tools.json",
-    "run_url": "https://github.com/tx3-lang/e2e/actions/runs/49150098122"
+    "date": "2026-12-14T09:57:09Z",
+    "file": "evidence/githoney-bounties/20261214T095709Z-tools.json",
+    "run_url": "https://github.com/tx3-lang/e2e/actions/runs/49259581555"
   },
   "manifest_digest": "sha256:7961c0f6da2cbd119d8a9b80c2e44d710ffaa1cdc39efcf8c0b267f9ff3362a9",
-  "missing": [
-    "operation prepared (expected prepared_unsigned, got tool error invalid_arguments: invalid arguments: \"admin\" is a required property (3 more))"
-  ],
+  "missing": [],
   "network": "preprod",
   "operation": "assign_bounty",
   "protocol": "GitHoney Bounties",
-  "registration_url": "https://github.com/tx3-lang/tx3-fluent/tree/0a3771382a3b4a51c85898ef286d454dd01c669d/deploy/hosted/registrations/githoney_bounties",
+  "registration_url": "https://github.com/tx3-lang/tx3-fluent/tree/e43b7b1c98cc6b040ea2372c30f275bc23517ac5/deploy/hosted/registrations/githoney_bounties",
   "registry_url": "https://tx3.land/protocol/open-tx3/githoney-bounties",
-  "self_hosting_url": "https://github.com/tx3-lang/tx3-fluent/blob/0a3771382a3b4a51c85898ef286d454dd01c669d/docs/self-hosting.md",
+  "self_hosting_url": "https://github.com/tx3-lang/tx3-fluent/blob/e43b7b1c98cc6b040ea2372c30f275bc23517ac5/docs/self-hosting.md",
   "skill_digest": "sha256:7736ebb90f36686ff16ccd63a1a7a45da79354f0e077c90029fd1e32922434f1",
-  "status": "outstanding",
+  "status": "complete",
   "tii_digest": "sha256:0b450fee94be903ad4c864fb32a9846d50a8906a32828fe41bea38e71c8b203a",
   "tool": "githoney_bounties_preprod_assign_bounty",
-  "tx_hash": null,
+  "tx_hash": "b70cf8a88b9fd0bd6cd40faf34ab576ebcccf01c84a95dfd19a40ef158c5fdd9",
   "version": "0.1.1"
 }
