@@ -1,0 +1,96 @@
+{
+  "checks": [
+    {
+      "effect": "version",
+      "expected": "0.1.1",
+      "passed": true
+    },
+    {
+      "effect": "go package reference",
+      "expected": "github.com/tx3-lang/go-sdk",
+      "passed": true
+    },
+    {
+      "effect": "java package reference",
+      "expected": "land.tx3:tx3-sdk",
+      "passed": true
+    },
+    {
+      "effect": "python package reference",
+      "expected": "pypi.org/project/tx3-sdk",
+      "passed": true
+    },
+    {
+      "effect": "rust package reference",
+      "expected": "crates.io/crates/tx3-sdk",
+      "passed": true
+    },
+    {
+      "effect": "swift package reference",
+      "expected": "github.com/tx3-lang/swift-sdk",
+      "passed": true
+    },
+    {
+      "effect": "typescript package reference",
+      "expected": "npmjs.com/package/tx3-sdk",
+      "passed": true
+    },
+    {
+      "effect": "docs link",
+      "expected": null,
+      "passed": false
+    },
+    {
+      "effect": "example link",
+      "expected": null,
+      "passed": false
+    },
+    {
+      "effect": "tools link",
+      "expected": null,
+      "passed": false
+    },
+    {
+      "effect": "skill link",
+      "expected": null,
+      "passed": false
+    }
+  ],
+  "date": "2026-12-13T15:37:13Z",
+  "identity": {
+    "git_sha": "fac5120a02ba15c7394860cf8c8034326627d9ca",
+    "manifest_digest": "sha256:b282fff3a30997ff89e9e50dc05d30408c06d66418d97e2857a64ff499fa3823",
+    "name": "dano-clmm",
+    "network": "preprod",
+    "operation": "swap_single_pool",
+    "scope": "open-tx3",
+    "tii_digest": "sha256:d976d99a2cd1e5c4b9798ab576f82fb173d783e8374386274bc5902f2dd22c7d",
+    "version": "0.1.1"
+  },
+  "kind": "registry",
+  "links": [
+    {
+      "ok": true,
+      "status": 200,
+      "url": "https://github.com/open-tx3/dano-protocols/actions/runs/48568819728"
+    },
+    {
+      "ok": true,
+      "status": 200,
+      "url": "https://github.com/open-tx3/dano-protocols/tree/v0.1.1/dano-clmm"
+    },
+    {
+      "ok": true,
+      "status": 200,
+      "url": "https://tx3.land/protocol/open-tx3/dano-clmm"
+    }
+  ],
+  "links_checked": {
+    "docs_url": null,
+    "example_url": null,
+    "skill_url": null,
+    "tools_url": null
+  },
+  "reason": "README lacks docs link; README lacks example link; README lacks tools link; README lacks skill link",
+  "result": "outstanding"
+}
