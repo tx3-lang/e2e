@@ -79,9 +79,12 @@ class Records(unittest.TestCase):
     def tearDown(self):
         self.tmp.cleanup()
 
-    def docs(self, version="0.1.0"):
-        return {"kind": "docs", "date": "2026-11-22T10:00:00Z", "docs_url": "https://example.test/v2",
-                "example_url": "https://example.test/v2/example", "result": "pass"}
+    def docs(self, version="0.1.0", **changes):
+        rec = {"kind": "docs", "date": "2026-11-22T10:00:00Z", "docs_url": "https://example.test/v2",
+               "example_url": "https://example.test/v2/example", "result": "pass"}
+        rec.update(changes)
+        rec["links"] = [{"url": rec[k], "status": 200, "ok": True} for k in ("docs_url", "example_url")]
+        return rec
 
     def test_refresh_touches_only_its_protocol_and_a_retry_adds_nothing(self):
         before = tree(self.root)
@@ -289,30 +292,30 @@ class Shapes(Records.__base__):
         self.assertIn("docs: latest evidence is for another release (version 0.1.0); rerun it for 0.2.0",
                       self.row()["missing"])
 
-    def test_registry_evidence_follows_the_current_links(self):
-        inventory.add_record(self.root, "swap", dict(self.docs(), docs_url="https://example.test/swap/docs-v2"))
-        self.assertEqual(self.row()["missing"],
-                         ["registry: checked older links (docs_url, example_url); rerun the registry check for the current ones"])
+    def test_new_docs_links_need_no_registry_rerun(self):
+        """The docs readback verifies its own links; the README check of them is informational."""
+        inventory.add_record(self.root, "swap", self.docs(docs_url="https://example.test/swap/docs-v2"))
+        row = self.row()
+        self.assertEqual((row["status"], row["missing"]), ("complete", []))
+        self.assertEqual(row["evidence"]["docs"]["links"]["docs_url"], "https://example.test/swap/docs-v2")
         s = inventory.build_spec(self.root, "swap")
         rec = inventory.registry_record(s, readme_for(s), "2026-11-23T10:00:00Z", get=lambda url: {"status": 200, "ok": True})
         inventory.add_record(self.root, "swap", rec)
         self.assertEqual(self.row()["status"], "complete")
 
-    def test_registry_evidence_follows_the_current_tools_links(self):
+    def test_new_tools_links_need_no_registry_rerun(self):
         for field in ("skill_url", "tools_url"):
             with self.subTest(field=field):
                 self.tearDown()
                 self.setUp()
                 inventory.add_record(self.root, "swap", self.tools(**{field: f"https://example.test/swap/{field}-v2"}))
-                self.assertEqual(self.row()["missing"],
-                                 [f"registry: checked older links ({field}); rerun the registry check for the current ones"])
+                self.assertEqual(self.row()["missing"], [])
 
-    def test_a_passing_registry_record_without_its_checked_links_counts_as_drifted(self):
+    def test_a_passing_registry_record_without_its_checked_links_still_counts(self):
         passing = inventory.load(self.root / "evidence" / "swap" / "20261120T130000Z-registry.json")
         del passing["links_checked"]
         inventory.add_record(self.root, "swap", dict(passing, date="2026-11-23T10:00:00Z"))
-        self.assertEqual(self.row()["missing"], ["registry: checked older links (docs_url, example_url, tools_url, "
-                                                 "skill_url); rerun the registry check for the current ones"])
+        self.assertEqual(self.row()["missing"], [])
 
     def test_a_failed_registry_check_shows_its_own_reason(self):
         """What journey 13 records in a registry-only refresh when the pull or a digest fails."""

@@ -157,7 +157,8 @@ def complete_records(ident, day="2026-11-20") -> list:
         resolution,
         registry,
         {"kind": "docs", "date": stamp(14), "identity": ident, "docs_url": s["links"]["docs_url"],
-         "example_url": s["links"]["example_url"], "result": "pass"},
+         "example_url": s["links"]["example_url"], "result": "pass",
+         "links": [{"url": s["links"][k], "status": 200, "ok": True} for k in ("docs_url", "example_url")]},
         {"kind": "tools", "date": stamp(15), "identity": ident, "tools_url": s["links"]["tools_url"],
          "skill_url": s["links"]["skill_url"], "verification_url": f"{s['links']['tools_url']}/verification",
          "tool_operation": ident["operation"], "result": "pass"},
@@ -174,8 +175,8 @@ BASELINE = {"groups": [{"title": "Milestone 1.1", "entries": [
     {"protocol": "Transfer", "coordinate": "open-tx3/transfer", "version": "0.1.0"}]}]}
 
 
-def row(records, **proto_overrides) -> dict:
+def row(records, fluent=None, **proto_overrides) -> dict:
     """Join records (sorted as the inventory reads them) into a row."""
     recs = [dict(r, _file=f"evidence/x/{i:02d}-{r['kind']}.json") for i, r in enumerate(records)]
     recs.sort(key=inventory.order_key)
-    return inventory.build_row(CONFIG, BASELINE, proto(**proto_overrides), recs)
+    return inventory.build_row(CONFIG, BASELINE, proto(**proto_overrides), recs, fluent)

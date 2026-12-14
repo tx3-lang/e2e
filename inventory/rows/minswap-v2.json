@@ -5,6 +5,14 @@
       "date": "2026-12-14T01:44:56Z",
       "file": "evidence/minswap-v2/20261214T014456Z-clients.json"
     },
+    "docs": {
+      "date": "2026-12-14T11:29:28Z",
+      "file": "evidence/minswap-v2/20261214T112928Z-docs.json",
+      "links": {
+        "docs_url": "https://docs.txpipe.io/tx3/consuming/agents/minswap-v2",
+        "example_url": "https://docs.txpipe.io/tx3/consuming/agents/minswap-v2"
+      }
+    },
     "registry": {
       "date": "2026-12-13T15:37:03Z",
       "file": "evidence/minswap-v2/20261213T153703Z-registry.json"
@@ -12,6 +20,10 @@
     "resolution": {
       "date": "2026-12-13T15:37:03Z",
       "file": "evidence/minswap-v2/20261213T153703Z-resolution.json"
+    },
+    "tools": {
+      "date": "2026-12-14T09:57:19Z",
+      "file": "tools-and-skills/README.md#minswap-v2"
     }
   },
   "history": [
@@ -54,6 +66,14 @@
       "reason": null,
       "result": "pass",
       "version": "0.1.1"
+    },
+    {
+      "date": "2026-12-14T11:29:28Z",
+      "file": "evidence/minswap-v2/20261214T112928Z-docs.json",
+      "kind": "docs",
+      "reason": "dead link https://docs.txpipe.io/tx3/consuming/agents/minswap-v2 (404)",
+      "result": "outstanding",
+      "version": "0.1.1"
     }
   ],
   "id": "minswap-v2",
@@ -68,14 +88,12 @@
     "version": "0.1.1"
   },
   "missing": [
-    "docs: no evidence for 0.1.1 yet",
-    "tools: no evidence for 0.1.1 yet",
-    "registry: README lacks docs link",
-    "registry: README lacks example link",
-    "registry: README lacks tools link",
-    "registry: README lacks skill link"
+    "docs: dead link https://docs.txpipe.io/tx3/consuming/agents/minswap-v2 (404)"
   ],
   "network": "preprod",
+  "notes": [
+    "registry: the release README does not yet carry the docs link, example link, tools link, skill link; the docs and tools evidence below gives them"
+  ],
   "operation": "place_exact_in_order",
   "protocol": "Minswap V2",
   "release": {

@@ -8,6 +8,19 @@ from support import CONFIG, BASELINE, complete_records, identity, proto, readme_
 import inventory
 
 
+def fluent_row(**changes) -> dict:
+    """A tools-and-Skills row (`fluent_tools.build_row`) for the fixture release."""
+    ident = identity()
+    out = {"id": "swap", "coordinate": "example/swap", "version": ident["version"],
+           "manifest_digest": ident["manifest_digest"], "tii_digest": ident["tii_digest"],
+           "network": ident["network"], "operation": ident["operation"], "status": "complete", "missing": [],
+           "tool": "swap_preprod_place_order", "skill_digest": "sha256:" + "4" * 64,
+           "journey": {"file": "evidence/swap/x-tools.json", "date": "2026-12-14T09:57:19Z",
+                       "run_url": "https://example.test/actions/runs/1"}}
+    out.update(changes)
+    return out
+
+
 def replace(records, kind, **changes):
     out = copy.deepcopy(records)
     for rec in out:
@@ -53,6 +66,47 @@ class Complete(unittest.TestCase):
         baseline = dict(BASELINE, summary="B", registry_page="https://tx3.land/protocol/")
         text = inventory.render_markdown(cfg, baseline, [r])
         self.assertIn("| sign-off | recorded (receipt kept internally) |", text)
+
+    def test_readme_without_the_bundle_links_is_a_note_not_a_gap(self):
+        """The release README need not link docs, example, tools or Skill: the row links them."""
+        s = spec(identity())
+        readme = readme_for(s)
+        for key in ("docs_url", "example_url", "tools_url", "skill_url"):
+            readme = readme.replace(s["links"][key], "")
+        rec = inventory.registry_record(s, readme, "2026-11-20T13:00:00Z", get=lambda url: {"status": 200, "ok": True})
+        self.assertEqual(rec["result"], "outstanding")
+        records = [rec if r["kind"] == "registry" else r for r in complete_records(identity())]
+        r = row(records)
+        self.assertEqual((r["status"], r["missing"]), ("complete", []))
+        self.assertEqual(r["notes"], ["registry: the release README does not yet carry the docs link, example link, "
+                                      "tools link, skill link; the docs and tools evidence below gives them"])
+        cfg = dict(CONFIG, title="T", summary="S")
+        baseline = dict(BASELINE, summary="B", registry_page="https://tx3.land/protocol/")
+        text = inventory.render_markdown(cfg, baseline, [r])
+        self.assertIn("Notes (not outstanding):", text)
+        self.assertIn("New protocols complete: 1 of 1", text)
+
+    def test_dead_docs_link_in_the_registry_check_is_left_to_the_docs_item(self):
+        s = spec(identity())
+        dead = s["links"]["docs_url"]
+        rec = inventory.registry_record(
+            s, readme_for(s), "2026-11-20T13:00:00Z",
+            get=lambda url: {"status": 404, "ok": False} if url == dead else {"status": 200, "ok": True},
+        )
+        records = [rec if r["kind"] == "registry" else r for r in complete_records(identity())]
+        self.assertEqual(row(records)["missing"], [])
+
+    def test_tools_from_the_tools_and_skills_row_of_the_same_release(self):
+        records = [r for r in complete_records(identity()) if r["kind"] != "tools"]
+        r = row(records, fluent=fluent_row())
+        self.assertEqual((r["status"], r["missing"]), ("complete", []))
+        self.assertEqual(r["evidence"]["tools"], {"file": "tools-and-skills/README.md#swap", "date": "2026-12-14T09:57:19Z"})
+        self.assertEqual((r["test_date"], r["within_period"]), ("2026-11-20T12:00:00Z", True))
+
+    def test_a_tools_record_of_its_own_wins_over_the_tools_and_skills_row(self):
+        fluent = dict(fluent_row(), status="outstanding", missing=["x"])
+        r = row(complete_records(identity()), fluent=fluent)
+        self.assertEqual((r["status"], r["evidence"]["tools"]["file"][-10:]), ("complete", "tools.json"))
 
     def test_test_date_outside_the_period_is_flagged_not_hidden(self):
         r = row(complete_records(identity(), day="2026-12-02"))
@@ -103,7 +157,7 @@ class Outstanding(unittest.TestCase):
 
     def test_dead_registry_link(self):
         s = spec(identity())
-        dead = s["links"]["docs_url"]
+        dead = s["links"]["source_url"]
         rec = inventory.registry_record(
             s, readme_for(s), "2026-11-20T13:00:00Z",
             get=lambda url: {"status": 404, "ok": False} if url == dead else {"status": 200, "ok": True},
@@ -111,12 +165,43 @@ class Outstanding(unittest.TestCase):
         records = [rec if r["kind"] == "registry" else r for r in complete_records(identity())]
         self.assertEqual(row(records)["missing"], [f"registry: dead link {dead} (404)"])
 
-    def test_readme_without_the_skill(self):
+    def test_readme_without_a_package_reference(self):
         s = spec(identity())
-        readme = readme_for(s).replace(s["links"]["skill_url"], "")
-        rec = inventory.registry_record(s, readme, "2026-11-20T13:00:00Z", get=lambda url: {"status": 200, "ok": True})
+        language, marker = next(iter(s["packages"].items()))
+        rec = inventory.registry_record(s, readme_for(s).replace(marker, ""), "2026-11-20T13:00:00Z",
+                                        get=lambda url: {"status": 200, "ok": True})
         records = [rec if r["kind"] == "registry" else r for r in complete_records(identity())]
-        self.assertEqual(row(records)["missing"], ["registry: README lacks skill link"])
+        self.assertEqual(row(records)["missing"], [f"registry: README lacks {language} package reference"])
+
+    def test_failed_docs_readback_keeps_its_diagnosis(self):
+        p = proto(docs={"docs_url": "https://example.test/swap/docs", "example_url": "https://example.test/swap/docs"})
+        rec = inventory.docs_record(p, "2026-12-14T11:00:00Z", get=lambda url: {"status": 404, "ok": False})
+        self.assertEqual((rec["result"], [l["url"] for l in rec["links"]]),
+                         ("outstanding", ["https://example.test/swap/docs"]))
+        records = [dict(rec, identity=identity()) if r["kind"] == "docs" else r for r in complete_records(identity())]
+        self.assertEqual(row(records)["missing"], ["docs: dead link https://example.test/swap/docs (404)"])
+
+    def test_docs_without_a_readback_do_not_count(self):
+        records = complete_records(identity())
+        next(r for r in records if r["kind"] == "docs").pop("links")
+        self.assertEqual(row(records)["missing"], ["docs: docs_url not read back", "docs: example_url not read back"])
+
+    def test_tools_row_outstanding_names_its_reasons(self):
+        records = [r for r in complete_records(identity()) if r["kind"] != "tools"]
+        fluent = dict(fluent_row(), status="outstanding", missing=["operation prepared (expected x, got y)"])
+        self.assertEqual(row(records, fluent=fluent)["missing"],
+                         ["tools: tools-and-Skills row outstanding: operation prepared (expected x, got y)"])
+
+    def test_tools_row_for_another_release_does_not_count(self):
+        records = [r for r in complete_records(identity()) if r["kind"] != "tools"]
+        fluent = fluent_row(version="0.0.9", tii_digest="sha256:" + "7" * 64)
+        self.assertEqual(row(records, fluent=fluent)["missing"],
+                         ["tools: the tools-and-Skills row is for another release "
+                          f"(version 0.0.9, tii_digest sha256:{'7' * 64})"])
+
+    def test_no_tools_row_and_no_tools_record(self):
+        records = [r for r in complete_records(identity()) if r["kind"] != "tools"]
+        self.assertEqual(row(records)["missing"], ["tools: no evidence for 0.1.0 yet"])
 
     def test_duplicate_versions_with_different_digests(self):
         records = complete_records(identity())

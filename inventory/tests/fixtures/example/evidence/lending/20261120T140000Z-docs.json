@@ -13,5 +13,17 @@
     "version": "0.1.0"
   },
   "kind": "docs",
+  "links": [
+    {
+      "ok": true,
+      "status": 200,
+      "url": "https://example.test/lending/docs"
+    },
+    {
+      "ok": true,
+      "status": 200,
+      "url": "https://example.test/lending/docs/example"
+    }
+  ],
   "result": "pass"
 }

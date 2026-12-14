@@ -30,10 +30,10 @@ conflict.
 | `release` | the protocol's publication pass | every identity field, the UTC release `date`, `source_tag`, `source_url`, the tagged `ci_run` and the `registry_url` page are present. Owner sign-off is not a completion condition: the row shows its status (requested, recorded or absent) and date whatever it is, and the approval receipt stays internal. Two records of one version that state different values for an identity field are a conflict, because a published version is never replaced. A later record that fills a field an earlier one left empty is a correction. A correction keeps the version's first release `date`: the row shows the date of the version's first release record, whatever date the correction carries |
 | `reconciliation` | TxPipe, before counting | `coordinate` matches and `result` is `new`. Public identities and aliases (for example Dano Finance and Danogo) are checked against existing source, the historical catalog and every live registry namespace, and the record lists what was `checked`. A coordinate already in the baseline never counts |
 | `resolution` | journey 13, via the refresh workflow | the pulled release matched both digests, the network's public TRP returned an unsigned transaction that a second identical request reproduced byte for byte (a differing pair is re-sent, up to three attempts, and the record keeps `attempts`), its independently decoded effects match `expect.json`, and its validity interval, when it has one, contains the slot it was resolved at |
-| `registry` | journey 13 | the release README carries the version, the six client package references and the docs, example, MCP tools and Skill links, every recorded link answers, and the links it checked are the ones the current `docs` and `tools` records name. When the pull or a digest check fails first, the row shows that reason |
+| `registry` | journey 13 | the release README carries the version and the six client package references, and every recorded link of the release (registry page, source, CI run) answers. Whether the README also carries the docs, example, MCP tools and Skill links is shown as a note, not an outstanding item: the row itself links that evidence, each item verified on its own. When the pull or a digest check fails first, the row shows that reason |
 | `clients` | the client checks' combined result (`client_check.py combine` in journey `13-client-checks`) | each of the six languages in `protocols.json` has a row with `language`, `runtime_package`, `runtime_version`, `tx3c_version`, `trix_version`, `run_url`, `date` and `result: pass`, and any identity field a row states is the release's |
-| `docs` | the documentation producer | `docs_url` and the versioned `example_url` are recorded with `result: pass` |
-| `tools` | the tools and Skills producer | `tools_url`, `skill_url` and the dated `verification_url` are recorded, `tool_operation` is the release's operation, and `result` is `pass` |
+| `docs` | `inventory.py docs`, from the `docs` page and example `protocols.json` names for the protocol | `docs_url` and the versioned `example_url` are recorded with `result: pass`, and both answered an HTTP readback (`links`). A page that is not live yet is recorded as outstanding with its status; the next readback records the pass |
+| `tools` | the [tools-and-Skills inventory](tools-and-skills/README.md) row of the protocol, or a `tools` record of this inventory's own (which wins when present) | the tools-and-Skills row is complete for the same coordinate, version, manifest and TII digests, network and operation; the row links it by anchor. A `tools` record of its own needs `tools_url`, `skill_url` and the dated `verification_url`, `tool_operation` the release's operation, and `result: pass` |
 
 A bundle record (every kind except `release` and `reconciliation`) is evidence for the release
 its producer states, in an `identity` object or as top-level fields, as the client checks' result
@@ -120,23 +120,27 @@ lacks, whether its PR is open or was never opened. Without those records the run
 again and could supersede their pass. Merge that PR, or close it and delete its branch, and then
 dispatch the refresh.
 
-Record what the producer verified, merge, and refresh that protocol:
+Name the docs page and its worked example in the protocol's `docs` entry in `protocols.json`
+(`{"docs_url": "…", "example_url": "…"}`), then read them back. Either store the record locally
+and open a PR, or dispatch the refresh, which reads them back before journey 13 and stores the
+record with the rest:
 
 ```sh
-python3 inventory/lib/inventory.py record --protocol minswap-v2 --kind docs - <<'EOF'
-{"docs_url": "https://…/consuming/", "example_url": "https://…/examples/minswap-v2", "result": "pass"}
-EOF
-python3 inventory/lib/inventory.py record --protocol minswap-v2 --kind tools tools.json
-python3 inventory/lib/inventory.py record --protocol minswap-v2 --kind clients client-checks-result.json
+python3 inventory/lib/inventory.py docs --protocol minswap-v2
 gh workflow run inventory-refresh.yml -R tx3-lang/e2e -f protocol=minswap-v2
 ```
 
-The refresh rechecks that the release README carries the docs, example, tools and Skill URLs the
-current records name and that they answer. Until it does, the row reports that the registry
-checked older links. A release README is a layer of the version's OCI manifest, fixed by the
-manifest digest, so a later docs or tools release can change what its URLs serve but not the URLs
-a published version's README carries. A new docs, example, tools or Skill URL therefore needs a new
-protocol release (a patch version) whose README carries it, published as above.
+Tools come from the protocol's row in the [tools-and-Skills inventory](tools-and-skills/README.md)
+(journey 14), joined at render time; nothing is copied. Client checks are recorded as emitted:
+
+```sh
+python3 inventory/lib/inventory.py record --protocol minswap-v2 --kind clients client-checks-result.json
+```
+
+The release README is a layer of the version's OCI manifest, fixed by the manifest digest, so a
+published version's README keeps the links it shipped with. Whether it carries the docs, example,
+tools and Skill links is shown as a note on the row, not an outstanding item; a later patch release
+can add them.
 
 The client checks' combined result is stored as it is emitted: its top-level identity, its overall
 `result`, and one row per language with that language's `reason`. A failed, skipped or unavailable

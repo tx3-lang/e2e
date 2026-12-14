@@ -7,7 +7,11 @@
     },
     "docs": {
       "date": "2026-11-20T14:00:00Z",
-      "file": "evidence/swap/20261120T140000Z-docs.json"
+      "file": "evidence/swap/20261120T140000Z-docs.json",
+      "links": {
+        "docs_url": "https://example.test/swap/docs",
+        "example_url": "https://example.test/swap/docs/example"
+      }
     },
     "registry": {
       "date": "2026-11-20T13:00:00Z",
@@ -19,7 +23,11 @@
     },
     "tools": {
       "date": "2026-11-20T15:00:00Z",
-      "file": "evidence/swap/20261120T150000Z-tools.json"
+      "file": "evidence/swap/20261120T150000Z-tools.json",
+      "links": {
+        "skill_url": "https://example.test/swap/skill",
+        "tools_url": "https://example.test/swap/tools"
+      }
     }
   },
   "history": [
@@ -93,6 +101,7 @@
   },
   "missing": [],
   "network": "preprod",
+  "notes": [],
   "operation": "place_order",
   "protocol": "example/swap",
   "release": {
