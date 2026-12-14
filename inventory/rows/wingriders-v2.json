@@ -6,8 +6,8 @@
       "file": "evidence/wingriders-v2/20261214T014452Z-clients.json"
     },
     "docs": {
-      "date": "2026-12-14T11:29:29Z",
-      "file": "evidence/wingriders-v2/20261214T112929Z-docs.json",
+      "date": "2026-12-14T12:14:54Z",
+      "file": "evidence/wingriders-v2/20261214T121454Z-docs.json",
       "links": {
         "docs_url": "https://docs.txpipe.io/tx3/consuming/agents/wingriders-v2",
         "example_url": "https://docs.txpipe.io/tx3/consuming/agents/wingriders-v2"
@@ -74,6 +74,14 @@
       "reason": "dead link https://docs.txpipe.io/tx3/consuming/agents/wingriders-v2 (404)",
       "result": "outstanding",
       "version": "0.1.1"
+    },
+    {
+      "date": "2026-12-14T12:14:54Z",
+      "file": "evidence/wingriders-v2/20261214T121454Z-docs.json",
+      "kind": "docs",
+      "reason": null,
+      "result": "pass",
+      "version": "0.1.1"
     }
   ],
   "id": "wingriders-v2",
@@ -87,9 +95,7 @@
     "tii_digest": "sha256:b69e249d79556ddd30feba75c5d0cf3cf8c034eb08ecd79fd6414266f85d3b1f",
     "version": "0.1.1"
   },
-  "missing": [
-    "docs: dead link https://docs.txpipe.io/tx3/consuming/agents/wingriders-v2 (404)"
-  ],
+  "missing": [],
   "network": "mainnet",
   "notes": [
     "registry: the release README does not yet carry the docs link, example link, tools link, skill link; the docs and tools evidence below gives them"
@@ -122,7 +128,7 @@
   },
   "sign_off": "not requested",
   "sign_off_date": "2026-12-10",
-  "status": "outstanding",
+  "status": "complete",
   "team": "WingRiders",
   "test_date": "2026-12-13T15:37:14Z",
   "within_period": false
