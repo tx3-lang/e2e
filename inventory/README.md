@@ -10,10 +10,10 @@ New protocols complete: 0 of 4. Each new identity counts once across networks an
 
 | Protocol | Team | Operation | Network | Release | Status | Test date |
 |---|---|---|---|---|---|---|
-| [Minswap V2](#minswap-v2) | Minswap | `place_exact_in_order` | preprod | `open-tx3/minswap-v2:0.1.1` | outstanding (5) | - |
+| [Minswap V2](#minswap-v2) | Minswap | `place_exact_in_order` | preprod | `open-tx3/minswap-v2:0.1.1` | outstanding (4) | - |
 | [Liqwid V2](#liqwid-v2) | Liqwid | `supply_ada` | preview | `open-tx3/liqwid-v2:0.1.1` | outstanding (5) | - |
-| [WingRiders V2](#wingriders-v2) | WingRiders | `place_swap_request` | mainnet | `open-tx3/wingriders-v2:0.1.1` | outstanding (5) | - |
-| [Dano Finance](#dano-clmm) | Dano Finance (Danogo) | `swap_single_pool` | preprod | `open-tx3/dano-clmm:0.1.1` | outstanding (5) | - |
+| [WingRiders V2](#wingriders-v2) | WingRiders | `place_swap_request` | mainnet | `open-tx3/wingriders-v2:0.1.1` | outstanding (4) | - |
+| [Dano Finance](#dano-clmm) | Dano Finance (Danogo) | `swap_single_pool` | preprod | `open-tx3/dano-clmm:0.1.1` | outstanding (4) | - |
 
 <a id="minswap-v2"></a>
 ## Minswap V2
@@ -23,7 +23,6 @@ Team: Minswap. Operation `place_exact_in_order` on preprod, coordinate `open-tx3
 Outstanding:
 
 - resolution: no evidence for 0.1.1 yet
-- clients: no evidence for 0.1.1 yet
 - docs: no evidence for 0.1.1 yet
 - tools: no evidence for 0.1.1 yet
 - registry: no evidence for 0.1.1 yet
@@ -45,6 +44,10 @@ Outstanding:
 | registry_url | https://tx3.land/protocol/open-tx3/minswap-v2 |
 | sign-off | drafted (2026-12-10; receipt kept internally) |
 
+Evidence:
+
+- clients: [evidence/minswap-v2/20261214T014456Z-clients.json](evidence/minswap-v2/20261214T014456Z-clients.json) (2026-12-14T01:44:56Z)
+
 Selection evidence:
 
 - activity: 162,169 transactions (whole dapp) in the 30 days to 2026-11-15 (2026-11-15; [source](https://cardano.org/apps/leaderboard/))
@@ -55,6 +58,7 @@ Selection evidence:
 |---|---|---|---|---|
 | 2026-12-10T14:29:00Z | [release](evidence/minswap-v2/20261210T142900Z-release.json) | 0.1.1 | - |  |
 | 2026-12-11T00:40:00Z | [reconciliation](evidence/minswap-v2/20261211T004000Z-reconciliation.json) | - | new |  |
+| 2026-12-14T01:44:56Z | [clients](evidence/minswap-v2/20261214T014456Z-clients.json) | 0.1.1 | pass |  |
 
 <a id="liqwid-v2"></a>
 ## Liqwid V2
@@ -105,7 +109,6 @@ Team: WingRiders. Operation `place_swap_request` on mainnet, coordinate `open-tx
 Outstanding:
 
 - resolution: no evidence for 0.1.1 yet
-- clients: no evidence for 0.1.1 yet
 - docs: no evidence for 0.1.1 yet
 - tools: no evidence for 0.1.1 yet
 - registry: no evidence for 0.1.1 yet
@@ -127,6 +130,10 @@ Outstanding:
 | registry_url | https://tx3.land/protocol/open-tx3/wingriders-v2 |
 | sign-off | not requested (2026-12-10; receipt kept internally) |
 
+Evidence:
+
+- clients: [evidence/wingriders-v2/20261214T014452Z-clients.json](evidence/wingriders-v2/20261214T014452Z-clients.json) (2026-12-14T01:44:52Z)
+
 Selection evidence:
 
 - activity: 22,179 transactions (whole dapp) in the 30 days to 2026-11-15 (2026-11-15; [source](https://cardano.org/apps/leaderboard/))
@@ -137,6 +144,7 @@ Selection evidence:
 |---|---|---|---|---|
 | 2026-12-10T14:31:00Z | [release](evidence/wingriders-v2/20261210T143100Z-release.json) | 0.1.1 | - |  |
 | 2026-12-11T00:40:00Z | [reconciliation](evidence/wingriders-v2/20261211T004000Z-reconciliation.json) | - | new |  |
+| 2026-12-14T01:44:52Z | [clients](evidence/wingriders-v2/20261214T014452Z-clients.json) | 0.1.1 | pass |  |
 
 <a id="dano-clmm"></a>
 ## Dano Finance
@@ -146,7 +154,6 @@ Team: Dano Finance (Danogo). Operation `swap_single_pool` on preprod, coordinate
 Outstanding:
 
 - resolution: no evidence for 0.1.1 yet
-- clients: no evidence for 0.1.1 yet
 - docs: no evidence for 0.1.1 yet
 - tools: no evidence for 0.1.1 yet
 - registry: no evidence for 0.1.1 yet
@@ -168,6 +175,10 @@ Outstanding:
 | registry_url | https://tx3.land/protocol/open-tx3/dano-clmm |
 | sign-off | drafted (2026-12-10; receipt kept internally) |
 
+Evidence:
+
+- clients: [evidence/dano-clmm/20261214T014505Z-clients.json](evidence/dano-clmm/20261214T014505Z-clients.json) (2026-12-14T01:45:05Z)
+
 Selection evidence:
 
 - activity: 28,350 transactions (whole dapp) in the 30 days to 2026-11-15 (2026-11-15; [source](https://cardano.org/apps/leaderboard/))
@@ -178,6 +189,7 @@ Selection evidence:
 |---|---|---|---|---|
 | 2026-12-10T14:32:00Z | [release](evidence/dano-clmm/20261210T143200Z-release.json) | 0.1.1 | - |  |
 | 2026-12-11T00:40:00Z | [reconciliation](evidence/dano-clmm/20261211T004000Z-reconciliation.json) | - | new |  |
+| 2026-12-14T01:45:05Z | [clients](evidence/dano-clmm/20261214T014505Z-clients.json) | 0.1.1 | pass |  |
 
 ## Baseline
 
