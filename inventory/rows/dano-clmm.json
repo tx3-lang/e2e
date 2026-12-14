@@ -6,8 +6,8 @@
       "file": "evidence/dano-clmm/20261214T014505Z-clients.json"
     },
     "docs": {
-      "date": "2026-12-14T11:29:30Z",
-      "file": "evidence/dano-clmm/20261214T112930Z-docs.json",
+      "date": "2026-12-14T12:14:55Z",
+      "file": "evidence/dano-clmm/20261214T121455Z-docs.json",
       "links": {
         "docs_url": "https://docs.txpipe.io/tx3/consuming/agents/dano-clmm",
         "example_url": "https://docs.txpipe.io/tx3/consuming/agents/dano-clmm"
@@ -74,6 +74,14 @@
       "reason": "dead link https://docs.txpipe.io/tx3/consuming/agents/dano-clmm (404)",
       "result": "outstanding",
       "version": "0.1.1"
+    },
+    {
+      "date": "2026-12-14T12:14:55Z",
+      "file": "evidence/dano-clmm/20261214T121455Z-docs.json",
+      "kind": "docs",
+      "reason": null,
+      "result": "pass",
+      "version": "0.1.1"
     }
   ],
   "id": "dano-clmm",
@@ -87,9 +95,7 @@
     "tii_digest": "sha256:d976d99a2cd1e5c4b9798ab576f82fb173d783e8374386274bc5902f2dd22c7d",
     "version": "0.1.1"
   },
-  "missing": [
-    "docs: dead link https://docs.txpipe.io/tx3/consuming/agents/dano-clmm (404)"
-  ],
+  "missing": [],
   "network": "preprod",
   "notes": [
     "registry: the release README does not yet carry the docs link, example link, tools link, skill link; the docs and tools evidence below gives them"
@@ -118,7 +124,7 @@
   },
   "sign_off": "drafted",
   "sign_off_date": "2026-12-10",
-  "status": "outstanding",
+  "status": "complete",
   "team": "Dano Finance (Danogo)",
   "test_date": "2026-12-13T15:37:12Z",
   "within_period": false

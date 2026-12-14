@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-14T12:14:54Z",
+  "docs_url": "https://docs.txpipe.io/tx3/consuming/agents/wingriders-v2",
+  "example_url": "https://docs.txpipe.io/tx3/consuming/agents/wingriders-v2",
+  "identity": {
+    "git_sha": "8df0a3a4ef29c36cb670a0c1bad158d0098fddfb",
+    "manifest_digest": "sha256:81e7cfbdad9e61df477b71d2825e27d9089c1bf11a78a3fa0551a87dbccfeb5e",
+    "name": "wingriders-v2",
+    "network": "mainnet",
+    "operation": "place_swap_request",
+    "scope": "open-tx3",
+    "tii_digest": "sha256:b69e249d79556ddd30feba75c5d0cf3cf8c034eb08ecd79fd6414266f85d3b1f",
+    "version": "0.1.1"
+  },
+  "kind": "docs",
+  "links": [
+    {
+      "ok": true,
+      "status": 200,
+      "url": "https://docs.txpipe.io/tx3/consuming/agents/wingriders-v2"
+    }
+  ],
+  "result": "pass"
+}
