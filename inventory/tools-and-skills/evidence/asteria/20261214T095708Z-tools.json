@@ -1,0 +1,313 @@
+{
+  "cbor": "cbor/67ba40d8dfcca152b2ee8af57c6a5ffe59b1ad6054f0bd102a89fd1feae12452.hex",
+  "checks": [
+    {
+      "actual": "tx3-fluent",
+      "effect": "server",
+      "expected": "tx3-fluent",
+      "passed": true
+    },
+    {
+      "actual": "asteria_mainnet_create_ship",
+      "effect": "tool listed",
+      "expected": "asteria_mainnet_create_ship",
+      "passed": true
+    },
+    {
+      "actual": "open-tx3/asteria:0.1.1",
+      "effect": "skill protocol",
+      "expected": "open-tx3/asteria:0.1.1",
+      "passed": true
+    },
+    {
+      "actual": "sha256:e0a1d4db82cd2a3123479f606253be8865c336a78a00bd074199b2b3f71a3bb4",
+      "effect": "skill is the artifact's skill layer",
+      "expected": "sha256:e0a1d4db82cd2a3123479f606253be8865c336a78a00bd074199b2b3f71a3bb4",
+      "passed": true
+    },
+    {
+      "actual": "mainnet",
+      "effect": "network Fluent resolved on",
+      "expected": "mainnet",
+      "passed": true
+    },
+    {
+      "actual": "67ba40d8dfcca152b2ee8af57c6a5ffe59b1ad6054f0bd102a89fd1feae12452",
+      "effect": "hash Fluent returned",
+      "expected": "67ba40d8dfcca152b2ee8af57c6a5ffe59b1ad6054f0bd102a89fd1feae12452",
+      "passed": true
+    },
+    {
+      "actual": "mainnet",
+      "effect": "network",
+      "expected": "mainnet",
+      "passed": true
+    },
+    {
+      "actual": 1,
+      "effect": "body network id",
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "actual": "7e60106705f41f0336f07ce331500bd5f703c7b4cf00ec819c07ea8b5ed4061f#1",
+      "effect": "asteria input",
+      "expected": "7e60106705f41f0336f07ce331500bd5f703c7b4cf00ec819c07ea8b5ed4061f#1",
+      "passed": true
+    },
+    {
+      "actual": "3d308c0f3deb1eff764cbb765452c53d30704748681d7acd61c7775aeb8a8e46#0",
+      "effect": "asteria script",
+      "expected": "3d308c0f3deb1eff764cbb765452c53d30704748681d7acd61c7775aeb8a8e46#0",
+      "passed": true
+    },
+    {
+      "actual": "3d308c0f3deb1eff764cbb765452c53d30704748681d7acd61c7775aeb8a8e46#1",
+      "effect": "spacetime script",
+      "expected": "3d308c0f3deb1eff764cbb765452c53d30704748681d7acd61c7775aeb8a8e46#1",
+      "passed": true
+    },
+    {
+      "actual": "3d308c0f3deb1eff764cbb765452c53d30704748681d7acd61c7775aeb8a8e46#2",
+      "effect": "pellet script",
+      "expected": "3d308c0f3deb1eff764cbb765452c53d30704748681d7acd61c7775aeb8a8e46#2",
+      "passed": true
+    },
+    {
+      "actual": 1,
+      "effect": "ship minted",
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "actual": 1,
+      "effect": "pilot minted",
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "actual": 5,
+      "effect": "fuel minted",
+      "expected": 5,
+      "passed": true
+    },
+    {
+      "actual": "addr1wypfrtn6awhsvjmc24pqj0ptzvtfalang33rq8ng6j6y7scnlkytx",
+      "effect": "new ship: address",
+      "expected": "addr1wypfrtn6awhsvjmc24pqj0ptzvtfalang33rq8ng6j6y7scnlkytx",
+      "passed": true
+    },
+    {
+      "actual": {
+        "0291ae7aebaf064b785542093c2b13169effb34462301e68d4b44f43.534849503636": 1,
+        "3babcffc6102ec25ced40e1a24fba20371925c46f0299b2b9456360e.4655454c": 5
+      },
+      "effect": "new ship: assets",
+      "expected": {
+        "0291ae7aebaf064b785542093c2b13169effb34462301e68d4b44f43.534849503636": 1,
+        "3babcffc6102ec25ced40e1a24fba20371925c46f0299b2b9456360e.4655454c": 5
+      },
+      "passed": true
+    },
+    {
+      "actual": 25,
+      "effect": "new ship: position x",
+      "expected": 25,
+      "passed": true
+    },
+    {
+      "actual": 25,
+      "effect": "new ship: position y",
+      "expected": 25,
+      "passed": true
+    },
+    {
+      "actual": "534849503636",
+      "effect": "new ship: ship name",
+      "expected": "534849503636",
+      "passed": true
+    },
+    {
+      "actual": "50494c4f543636",
+      "effect": "new ship: pilot name",
+      "expected": "50494c4f543636",
+      "passed": true
+    },
+    {
+      "actual": 1796315807000,
+      "effect": "new ship: last move time",
+      "expected": 1796315807000,
+      "passed": true
+    },
+    {
+      "actual": "addr1q8mpaycqdadu8rzsh5s79p0f0vpdep089cgej0dye3phyghlcs86luykvl7egvgw9hvmmr5kel7rznd0sj0da4t6efkqk62732",
+      "effect": "pilot token: address",
+      "expected": "addr1q8mpaycqdadu8rzsh5s79p0f0vpdep089cgej0dye3phyghlcs86luykvl7egvgw9hvmmr5kel7rznd0sj0da4t6efkqk62732",
+      "passed": true
+    },
+    {
+      "actual": {
+        "0291ae7aebaf064b785542093c2b13169effb34462301e68d4b44f43.50494c4f543636": 1
+      },
+      "effect": "pilot token: assets",
+      "expected": {
+        "0291ae7aebaf064b785542093c2b13169effb34462301e68d4b44f43.50494c4f543636": 1
+      },
+      "passed": true
+    },
+    {
+      "actual": "addr1w824uvev63kj40lzfhaq2kxzmmwsz9xsqsjr2t4cq74vzdcdw8c77",
+      "effect": "asteria updated: address",
+      "expected": "addr1w824uvev63kj40lzfhaq2kxzmmwsz9xsqsjr2t4cq74vzdcdw8c77",
+      "passed": true
+    },
+    {
+      "actual": 26966797,
+      "effect": "asteria updated: lovelace",
+      "expected": 26966797,
+      "passed": true
+    },
+    {
+      "actual": 1,
+      "effect": "asteria updated: holds db0d968cda2cc636b28c0f377e66691a065b8004e57be5129aeef822.61757468",
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "actual": 67,
+      "effect": "asteria updated: ship counter increased",
+      "expected": 67,
+      "passed": true
+    },
+    {
+      "actual": "0291ae7aebaf064b785542093c2b13169effb34462301e68d4b44f43",
+      "effect": "asteria updated: shipyard policy kept",
+      "expected": "0291ae7aebaf064b785542093c2b13169effb34462301e68d4b44f43",
+      "passed": true
+    }
+  ],
+  "date": "2026-12-14T09:57:08Z",
+  "fluent": {
+    "commit": "e43b7b1c98cc6b040ea2372c30f275bc23517ac5",
+    "image": "ghcr.io/tx3-lang/tx3-fluent:v0.2.2",
+    "image_digest": "ghcr.io/tx3-lang/tx3-fluent@sha256:02b625ecf84f64c64b69707dc2c5cd0f455e2d982d90d14ecf3e5750185552ee",
+    "ref": "v0.2.2",
+    "run_url": "https://github.com/tx3-lang/e2e/actions/runs/49259581555",
+    "server_version": "0.2.2"
+  },
+  "identity": {
+    "git_sha": null,
+    "manifest_digest": "sha256:3d2f723077ffdb64051971f98c97c5a58d09cc2351e3a248ea5a0e5aeec50cd7",
+    "name": "asteria",
+    "network": "mainnet",
+    "operation": "create_ship",
+    "scope": "open-tx3",
+    "tii_digest": "sha256:a06cf8f1615cf7f43fa335400bd3495494c31bc0198ec71fbe47d7a40515134d",
+    "version": "0.1.1"
+  },
+  "inputs": {
+    "last_move_timestamp": 1796315807000,
+    "p_pos_x": 25,
+    "p_pos_y": 25,
+    "pilot_name": "50494c4f543636",
+    "player": "addr1q8mpaycqdadu8rzsh5s79p0f0vpdep089cgej0dye3phyghlcs86luykvl7egvgw9hvmmr5kel7rznd0sj0da4t6efkqk62732",
+    "ship_name": "534849503636",
+    "tip_slot": 204749516
+  },
+  "kind": "tools",
+  "protocol": "asteria",
+  "registration": {
+    "path": "deploy/hosted/registrations/asteria",
+    "ref": "open-tx3/asteria:0.1.1",
+    "slug": "asteria",
+    "url": "https://oci.tx3.land",
+    "version": "0.1.1"
+  },
+  "result": "pass",
+  "skill_digest": "sha256:e0a1d4db82cd2a3123479f606253be8865c336a78a00bd074199b2b3f71a3bb4",
+  "summary": {
+    "fee": 1694145,
+    "inputs": [
+      "bdd0eea962fc3a322096d0c9ac351d6915347741f73b90ee9718b0cb3d482815#2",
+      "7e60106705f41f0336f07ce331500bd5f703c7b4cf00ec819c07ea8b5ed4061f#1"
+    ],
+    "mint": {
+      "0291ae7aebaf064b785542093c2b13169effb34462301e68d4b44f43.50494c4f543636": 1,
+      "0291ae7aebaf064b785542093c2b13169effb34462301e68d4b44f43.534849503636": 1,
+      "3babcffc6102ec25ced40e1a24fba20371925c46f0299b2b9456360e.4655454c": 5
+    },
+    "network_id": 1,
+    "outputs": [
+      {
+        "address": "addr1q8mpaycqdadu8rzsh5s79p0f0vpdep089cgej0dye3phyghlcs86luykvl7egvgw9hvmmr5kel7rznd0sj0da4t6efkqk62732",
+        "assets": {
+          "0291ae7aebaf064b785542093c2b13169effb34462301e68d4b44f43.50494c4f543636": 1
+        },
+        "lovelace": 1159390
+      },
+      {
+        "address": "addr1w824uvev63kj40lzfhaq2kxzmmwsz9xsqsjr2t4cq74vzdcdw8c77",
+        "assets": {
+          "db0d968cda2cc636b28c0f377e66691a065b8004e57be5129aeef822.61757468": 1
+        },
+        "datum": {
+          "constructor": 0,
+          "fields": [
+            {
+              "int": 67
+            },
+            {
+              "bytes": "0291ae7aebaf064b785542093c2b13169effb34462301e68d4b44f43"
+            }
+          ]
+        },
+        "lovelace": 26966797
+      },
+      {
+        "address": "addr1wypfrtn6awhsvjmc24pqj0ptzvtfalang33rq8ng6j6y7scnlkytx",
+        "assets": {
+          "0291ae7aebaf064b785542093c2b13169effb34462301e68d4b44f43.534849503636": 1,
+          "3babcffc6102ec25ced40e1a24fba20371925c46f0299b2b9456360e.4655454c": 5
+        },
+        "datum": {
+          "constructor": 0,
+          "fields": [
+            {
+              "int": 25
+            },
+            {
+              "int": 25
+            },
+            {
+              "bytes": "534849503636"
+            },
+            {
+              "bytes": "50494c4f543636"
+            },
+            {
+              "int": 1796315807000
+            }
+          ]
+        },
+        "lovelace": 1357650
+      },
+      {
+        "address": "addr1q8mpaycqdadu8rzsh5s79p0f0vpdep089cgej0dye3phyghlcs86luykvl7egvgw9hvmmr5kel7rznd0sj0da4t6efkqk62732",
+        "assets": {},
+        "lovelace": 48288815
+      }
+    ],
+    "reference_inputs": [
+      "3d308c0f3deb1eff764cbb765452c53d30704748681d7acd61c7775aeb8a8e46#1",
+      "3d308c0f3deb1eff764cbb765452c53d30704748681d7acd61c7775aeb8a8e46#0",
+      "3d308c0f3deb1eff764cbb765452c53d30704748681d7acd61c7775aeb8a8e46#2"
+    ],
+    "required_signers": [],
+    "ttl": 204749516,
+    "tx_hash": "67ba40d8dfcca152b2ee8af57c6a5ffe59b1ad6054f0bd102a89fd1feae12452",
+    "validity_start": null
+  },
+  "tool_name": "asteria_mainnet_create_ship",
+  "tx_hash": "67ba40d8dfcca152b2ee8af57c6a5ffe59b1ad6054f0bd102a89fd1feae12452",
+  "verification_url": "https://github.com/tx3-lang/e2e/actions/runs/49259581555"
+}

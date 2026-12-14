@@ -1,9 +1,9 @@
 {
   "coordinate": "open-tx3/asteria",
   "diagnostic": null,
-  "fluent_image": "ghcr.io/tx3-lang/tx3-fluent:v0.2.1",
-  "fluent_image_digest": "ghcr.io/tx3-lang/tx3-fluent@sha256:d453c788112cdfb3e0dcfbb091ce205d269c95be8dc2fa145d709bfb1219ab8d",
-  "fluent_ref": "v0.2.1",
+  "fluent_image": "ghcr.io/tx3-lang/tx3-fluent:v0.2.2",
+  "fluent_image_digest": "ghcr.io/tx3-lang/tx3-fluent@sha256:02b625ecf84f64c64b69707dc2c5cd0f455e2d982d90d14ecf3e5750185552ee",
+  "fluent_ref": "v0.2.2",
   "history": [
     {
       "date": "2026-12-12T19:39:19Z",
@@ -18,29 +18,34 @@
       "reason": "operation prepared (expected prepared_unsigned, got tool error invalid_arguments: invalid arguments: \"admin\" is a required property)",
       "result": "outstanding",
       "version": "0.1.1"
+    },
+    {
+      "date": "2026-12-14T09:57:08Z",
+      "file": "evidence/asteria/20261214T095708Z-tools.json",
+      "reason": null,
+      "result": "pass",
+      "version": "0.1.1"
     }
   ],
   "hosted_endpoint": "https://fluent.tx3.land/mcp",
   "id": "asteria",
   "journey": {
-    "date": "2026-12-13T18:58:10Z",
-    "file": "evidence/asteria/20261213T185810Z-tools.json",
-    "run_url": "https://github.com/tx3-lang/e2e/actions/runs/49150098122"
+    "date": "2026-12-14T09:57:08Z",
+    "file": "evidence/asteria/20261214T095708Z-tools.json",
+    "run_url": "https://github.com/tx3-lang/e2e/actions/runs/49259581555"
   },
   "manifest_digest": "sha256:3d2f723077ffdb64051971f98c97c5a58d09cc2351e3a248ea5a0e5aeec50cd7",
-  "missing": [
-    "operation prepared (expected prepared_unsigned, got tool error invalid_arguments: invalid arguments: \"admin\" is a required property)"
-  ],
+  "missing": [],
   "network": "mainnet",
   "operation": "create_ship",
   "protocol": "Asteria",
-  "registration_url": "https://github.com/tx3-lang/tx3-fluent/tree/0a3771382a3b4a51c85898ef286d454dd01c669d/deploy/hosted/registrations/asteria",
+  "registration_url": "https://github.com/tx3-lang/tx3-fluent/tree/e43b7b1c98cc6b040ea2372c30f275bc23517ac5/deploy/hosted/registrations/asteria",
   "registry_url": "https://tx3.land/protocol/open-tx3/asteria",
-  "self_hosting_url": "https://github.com/tx3-lang/tx3-fluent/blob/0a3771382a3b4a51c85898ef286d454dd01c669d/docs/self-hosting.md",
+  "self_hosting_url": "https://github.com/tx3-lang/tx3-fluent/blob/e43b7b1c98cc6b040ea2372c30f275bc23517ac5/docs/self-hosting.md",
   "skill_digest": "sha256:e0a1d4db82cd2a3123479f606253be8865c336a78a00bd074199b2b3f71a3bb4",
-  "status": "outstanding",
+  "status": "complete",
   "tii_digest": "sha256:a06cf8f1615cf7f43fa335400bd3495494c31bc0198ec71fbe47d7a40515134d",
   "tool": "asteria_mainnet_create_ship",
-  "tx_hash": null,
+  "tx_hash": "67ba40d8dfcca152b2ee8af57c6a5ffe59b1ad6054f0bd102a89fd1feae12452",
   "version": "0.1.1"
 }

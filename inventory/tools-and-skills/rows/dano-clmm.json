@@ -1,9 +1,9 @@
 {
   "coordinate": "open-tx3/dano-clmm",
   "diagnostic": null,
-  "fluent_image": "ghcr.io/tx3-lang/tx3-fluent:v0.2.1",
-  "fluent_image_digest": "ghcr.io/tx3-lang/tx3-fluent@sha256:d453c788112cdfb3e0dcfbb091ce205d269c95be8dc2fa145d709bfb1219ab8d",
-  "fluent_ref": "v0.2.1",
+  "fluent_image": "ghcr.io/tx3-lang/tx3-fluent:v0.2.2",
+  "fluent_image_digest": "ghcr.io/tx3-lang/tx3-fluent@sha256:02b625ecf84f64c64b69707dc2c5cd0f455e2d982d90d14ecf3e5750185552ee",
+  "fluent_ref": "v0.2.2",
   "history": [
     {
       "date": "2026-12-12T19:39:16Z",
@@ -18,27 +18,34 @@
       "reason": null,
       "result": "pass",
       "version": "0.1.1"
+    },
+    {
+      "date": "2026-12-14T09:57:12Z",
+      "file": "evidence/dano-clmm/20261214T095712Z-tools.json",
+      "reason": null,
+      "result": "pass",
+      "version": "0.1.1"
     }
   ],
   "hosted_endpoint": "https://fluent.tx3.land/mcp",
   "id": "dano-clmm",
   "journey": {
-    "date": "2026-12-13T18:58:05Z",
-    "file": "evidence/dano-clmm/20261213T185805Z-tools.json",
-    "run_url": "https://github.com/tx3-lang/e2e/actions/runs/49150098122"
+    "date": "2026-12-14T09:57:12Z",
+    "file": "evidence/dano-clmm/20261214T095712Z-tools.json",
+    "run_url": "https://github.com/tx3-lang/e2e/actions/runs/49259581555"
   },
   "manifest_digest": "sha256:b282fff3a30997ff89e9e50dc05d30408c06d66418d97e2857a64ff499fa3823",
   "missing": [],
   "network": "preprod",
   "operation": "swap_single_pool",
   "protocol": "Dano Finance CLMM",
-  "registration_url": "https://github.com/tx3-lang/tx3-fluent/tree/0a3771382a3b4a51c85898ef286d454dd01c669d/deploy/hosted/registrations/dano_clmm",
+  "registration_url": "https://github.com/tx3-lang/tx3-fluent/tree/e43b7b1c98cc6b040ea2372c30f275bc23517ac5/deploy/hosted/registrations/dano_clmm",
   "registry_url": "https://tx3.land/protocol/open-tx3/dano-clmm",
-  "self_hosting_url": "https://github.com/tx3-lang/tx3-fluent/blob/0a3771382a3b4a51c85898ef286d454dd01c669d/docs/self-hosting.md",
+  "self_hosting_url": "https://github.com/tx3-lang/tx3-fluent/blob/e43b7b1c98cc6b040ea2372c30f275bc23517ac5/docs/self-hosting.md",
   "skill_digest": "sha256:78b4c84e73795f32c50559cef7d01a437b6da4c1b1bac4166a069b3f15ce4b33",
   "status": "complete",
   "tii_digest": "sha256:d976d99a2cd1e5c4b9798ab576f82fb173d783e8374386274bc5902f2dd22c7d",
   "tool": "dano_clmm_preprod_swap_single_pool",
-  "tx_hash": "b5c27a010e4e79e11bce9ea56e014dce4d14daf78ce76343d1ee1998a8011b55",
+  "tx_hash": "622413304e7b7de8365d1df500eaff1f3c64892d625e34119210c64aad62b721",
   "version": "0.1.1"
 }

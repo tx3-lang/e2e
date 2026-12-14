@@ -1,0 +1,212 @@
+{
+  "cbor": "cbor/2da40ef31445769c9f00872eed910052034aec4b6e827f6ddf8cfade6cca3108.hex",
+  "checks": [
+    {
+      "actual": "tx3-fluent",
+      "effect": "server",
+      "expected": "tx3-fluent",
+      "passed": true
+    },
+    {
+      "actual": "strike_staking_mainnet_stake",
+      "effect": "tool listed",
+      "expected": "strike_staking_mainnet_stake",
+      "passed": true
+    },
+    {
+      "actual": "open-tx3/strike-staking:0.2.0",
+      "effect": "skill protocol",
+      "expected": "open-tx3/strike-staking:0.2.0",
+      "passed": true
+    },
+    {
+      "actual": "sha256:befe2e8899fc14d7920ecd22c12d1853d707c30cdf1a528e5223fe35dd7e1df8",
+      "effect": "skill is the artifact's skill layer",
+      "expected": "sha256:befe2e8899fc14d7920ecd22c12d1853d707c30cdf1a528e5223fe35dd7e1df8",
+      "passed": true
+    },
+    {
+      "actual": "mainnet",
+      "effect": "network Fluent resolved on",
+      "expected": "mainnet",
+      "passed": true
+    },
+    {
+      "actual": "2da40ef31445769c9f00872eed910052034aec4b6e827f6ddf8cfade6cca3108",
+      "effect": "hash Fluent returned",
+      "expected": "2da40ef31445769c9f00872eed910052034aec4b6e827f6ddf8cfade6cca3108",
+      "passed": true
+    },
+    {
+      "actual": "mainnet",
+      "effect": "network",
+      "expected": "mainnet",
+      "passed": true
+    },
+    {
+      "actual": 1,
+      "effect": "body network id",
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "actual": "486c6c010d1518b1e032d2a288483fba55cee4f054b6e97f4e7eadeccb173768#0",
+      "effect": "staking script reference",
+      "expected": "486c6c010d1518b1e032d2a288483fba55cee4f054b6e97f4e7eadeccb173768#0",
+      "passed": true
+    },
+    {
+      "actual": "e3e6e8fac01d1088528a5853dfad54d07b3ee288d386a79d83b4b28e",
+      "effect": "owner signs",
+      "expected": "e3e6e8fac01d1088528a5853dfad54d07b3ee288d386a79d83b4b28e",
+      "passed": true
+    },
+    {
+      "actual": 1,
+      "effect": "tracker token minted",
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "actual": 1,
+      "effect": "owner token minted",
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "actual": "addr1z9yh4zcqs4gh78ysvh8nqp40fsnxg49nn3h6x25az9k8tms6409492020k6xml8uvwn34wrexagjh5fsk5xk96jyxk2qf3a7kj",
+      "effect": "stake position: address",
+      "expected": "addr1z9yh4zcqs4gh78ysvh8nqp40fsnxg49nn3h6x25az9k8tms6409492020k6xml8uvwn34wrexagjh5fsk5xk96jyxk2qf3a7kj",
+      "passed": true
+    },
+    {
+      "actual": 2500000,
+      "effect": "stake position: lovelace",
+      "expected": 2500000,
+      "passed": true
+    },
+    {
+      "actual": {
+        "497a8b0085517f1c9065cf3006af4c266454b39c6fa32a9d116c75ee.535452494b45": 1,
+        "497a8b0085517f1c9065cf3006af4c266454b39c6fa32a9d116c75ee.e3e6e8fac01d1088528a5853dfad54d07b3ee288d386a79d83b4b28e": 1,
+        "f13ac4d66b3ee19a6aa0f2a22298737bd907cc95121662fc971b5275.535452494b45": 10000000
+      },
+      "effect": "stake position: assets",
+      "expected": {
+        "497a8b0085517f1c9065cf3006af4c266454b39c6fa32a9d116c75ee.535452494b45": 1,
+        "497a8b0085517f1c9065cf3006af4c266454b39c6fa32a9d116c75ee.e3e6e8fac01d1088528a5853dfad54d07b3ee288d386a79d83b4b28e": 1,
+        "f13ac4d66b3ee19a6aa0f2a22298737bd907cc95121662fc971b5275.535452494b45": 10000000
+      },
+      "passed": true
+    },
+    {
+      "actual": "e3e6e8fac01d1088528a5853dfad54d07b3ee288d386a79d83b4b28e",
+      "effect": "stake position: owner",
+      "expected": "e3e6e8fac01d1088528a5853dfad54d07b3ee288d386a79d83b4b28e",
+      "passed": true
+    },
+    {
+      "actual": "497a8b0085517f1c9065cf3006af4c266454b39c6fa32a9d116c75ee",
+      "effect": "stake position: mint policy",
+      "expected": "497a8b0085517f1c9065cf3006af4c266454b39c6fa32a9d116c75ee",
+      "passed": true
+    }
+  ],
+  "date": "2026-12-14T09:57:11Z",
+  "fluent": {
+    "commit": "e43b7b1c98cc6b040ea2372c30f275bc23517ac5",
+    "image": "ghcr.io/tx3-lang/tx3-fluent:v0.2.2",
+    "image_digest": "ghcr.io/tx3-lang/tx3-fluent@sha256:02b625ecf84f64c64b69707dc2c5cd0f455e2d982d90d14ecf3e5750185552ee",
+    "ref": "v0.2.2",
+    "run_url": "https://github.com/tx3-lang/e2e/actions/runs/49259581555",
+    "server_version": "0.2.2"
+  },
+  "identity": {
+    "git_sha": null,
+    "manifest_digest": "sha256:2e7f199fbe61a9112ebcbc5a2434ed3d50923dea19e7144eb4a3f0a0aff9d3d7",
+    "name": "strike-staking",
+    "network": "mainnet",
+    "operation": "stake",
+    "scope": "open-tx3",
+    "tii_digest": "sha256:7933dfc2b590de3a2d154f1dbfac93947e2c63e71f8f614b6b135bfaa4e98e30",
+    "version": "0.2.0"
+  },
+  "inputs": {
+    "amount": 10000000,
+    "owner_pkh": "e3e6e8fac01d1088528a5853dfad54d07b3ee288d386a79d83b4b28e",
+    "staker": "addr1q837d686cqw3pzzj3fv98had2ng8k0hz3rfcdfuasw6t9rjdsugmhaytxhnrsn9ajjh30jfwh8uc2s5l3d0yk3u9aydsgg30jx"
+  },
+  "kind": "tools",
+  "protocol": "strike-staking",
+  "registration": {
+    "path": "deploy/hosted/registrations/strike_staking",
+    "ref": "open-tx3/strike-staking:0.2.0",
+    "slug": "strike_staking",
+    "url": "https://oci.tx3.land",
+    "version": "0.2.0"
+  },
+  "result": "pass",
+  "skill_digest": "sha256:befe2e8899fc14d7920ecd22c12d1853d707c30cdf1a528e5223fe35dd7e1df8",
+  "summary": {
+    "fee": 1698589,
+    "inputs": [
+      "181159140b54bfae27eeacc019c8b60657e2e3f465e71a1ea141785340010f6c#3",
+      "de93444a02c3945198ce9f0d30c77b5ddf5d4e14065874e6d900df1bcae2d936#4"
+    ],
+    "mint": {
+      "497a8b0085517f1c9065cf3006af4c266454b39c6fa32a9d116c75ee.535452494b45": 1,
+      "497a8b0085517f1c9065cf3006af4c266454b39c6fa32a9d116c75ee.e3e6e8fac01d1088528a5853dfad54d07b3ee288d386a79d83b4b28e": 1
+    },
+    "network_id": 1,
+    "outputs": [
+      {
+        "address": "addr1z9yh4zcqs4gh78ysvh8nqp40fsnxg49nn3h6x25az9k8tms6409492020k6xml8uvwn34wrexagjh5fsk5xk96jyxk2qf3a7kj",
+        "assets": {
+          "497a8b0085517f1c9065cf3006af4c266454b39c6fa32a9d116c75ee.535452494b45": 1,
+          "497a8b0085517f1c9065cf3006af4c266454b39c6fa32a9d116c75ee.e3e6e8fac01d1088528a5853dfad54d07b3ee288d386a79d83b4b28e": 1,
+          "f13ac4d66b3ee19a6aa0f2a22298737bd907cc95121662fc971b5275.535452494b45": 10000000
+        },
+        "datum": {
+          "constructor": 0,
+          "fields": [
+            {
+              "bytes": "e3e6e8fac01d1088528a5853dfad54d07b3ee288d386a79d83b4b28e"
+            },
+            {
+              "int": 1797242244000
+            },
+            {
+              "bytes": "497a8b0085517f1c9065cf3006af4c266454b39c6fa32a9d116c75ee"
+            }
+          ]
+        },
+        "lovelace": 2500000
+      },
+      {
+        "address": "addr1q837d686cqw3pzzj3fv98had2ng8k0hz3rfcdfuasw6t9rjdsugmhaytxhnrsn9ajjh30jfwh8uc2s5l3d0yk3u9aydsgg30jx",
+        "assets": {
+          "153469807a3ec9ae86aaf2de185c530ecd09eaee64e7206036e43f5f.53505f4c307571736d": 2,
+          "1918ec482ce5800eb06d82aeeb2d9e377bb57e336ad8f76b0aeeb26e.716d6664767041": 2,
+          "5d16cc1a177b5d9ba9cfa9793b07e60f1fb70fea1f8aef064415d114.494147": 568481716716,
+          "6ba3fca30f8395d659d2cc106947d9cfa306b1180f20ff63a4c4eadf.53505f4d694c665733": 2,
+          "df5cd52b3aed6d68df753d7179403e079ea7923c900d1c466b1ca35b.4d4d3244734d41": 2,
+          "e5a42a1a1d3d1da71b0449663c32798725888d2eb0843c4dabeca05a.576f726c644d6f62696c65546f6b656e58": 1,
+          "f13ac4d66b3ee19a6aa0f2a22298737bd907cc95121662fc971b5275.535452494b45": 109990526147
+        },
+        "lovelace": 719175
+      }
+    ],
+    "reference_inputs": [
+      "486c6c010d1518b1e032d2a288483fba55cee4f054b6e97f4e7eadeccb173768#0"
+    ],
+    "required_signers": [
+      "e3e6e8fac01d1088528a5853dfad54d07b3ee288d386a79d83b4b28e"
+    ],
+    "ttl": 205676153,
+    "tx_hash": "2da40ef31445769c9f00872eed910052034aec4b6e827f6ddf8cfade6cca3108",
+    "validity_start": null
+  },
+  "tool_name": "strike_staking_mainnet_stake",
+  "tx_hash": "2da40ef31445769c9f00872eed910052034aec4b6e827f6ddf8cfade6cca3108",
+  "verification_url": "https://github.com/tx3-lang/e2e/actions/runs/49259581555"
+}

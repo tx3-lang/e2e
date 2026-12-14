@@ -1,9 +1,9 @@
 {
   "coordinate": "open-tx3/vyfi",
   "diagnostic": null,
-  "fluent_image": "ghcr.io/tx3-lang/tx3-fluent:v0.2.1",
-  "fluent_image_digest": "ghcr.io/tx3-lang/tx3-fluent@sha256:d453c788112cdfb3e0dcfbb091ce205d269c95be8dc2fa145d709bfb1219ab8d",
-  "fluent_ref": "v0.2.1",
+  "fluent_image": "ghcr.io/tx3-lang/tx3-fluent:v0.2.2",
+  "fluent_image_digest": "ghcr.io/tx3-lang/tx3-fluent@sha256:02b625ecf84f64c64b69707dc2c5cd0f455e2d982d90d14ecf3e5750185552ee",
+  "fluent_ref": "v0.2.2",
   "history": [
     {
       "date": "2026-12-12T19:39:13Z",
@@ -18,27 +18,34 @@
       "reason": null,
       "result": "pass",
       "version": "0.1.1"
+    },
+    {
+      "date": "2026-12-14T09:57:09Z",
+      "file": "evidence/vyfi/20261214T095709Z-tools.json",
+      "reason": null,
+      "result": "pass",
+      "version": "0.1.1"
     }
   ],
   "hosted_endpoint": "https://fluent.tx3.land/mcp",
   "id": "vyfi",
   "journey": {
-    "date": "2026-12-13T18:58:08Z",
-    "file": "evidence/vyfi/20261213T185808Z-tools.json",
-    "run_url": "https://github.com/tx3-lang/e2e/actions/runs/49150098122"
+    "date": "2026-12-14T09:57:09Z",
+    "file": "evidence/vyfi/20261214T095709Z-tools.json",
+    "run_url": "https://github.com/tx3-lang/e2e/actions/runs/49259581555"
   },
   "manifest_digest": "sha256:7e25e87d74de100d6f668c99c4a208548cb2dd6c1a35e092d0df0a7aa752c053",
   "missing": [],
   "network": "mainnet",
   "operation": "swap_a_to_b",
   "protocol": "VyFi",
-  "registration_url": "https://github.com/tx3-lang/tx3-fluent/tree/0a3771382a3b4a51c85898ef286d454dd01c669d/deploy/hosted/registrations/vyfi",
+  "registration_url": "https://github.com/tx3-lang/tx3-fluent/tree/e43b7b1c98cc6b040ea2372c30f275bc23517ac5/deploy/hosted/registrations/vyfi",
   "registry_url": "https://tx3.land/protocol/open-tx3/vyfi",
-  "self_hosting_url": "https://github.com/tx3-lang/tx3-fluent/blob/0a3771382a3b4a51c85898ef286d454dd01c669d/docs/self-hosting.md",
+  "self_hosting_url": "https://github.com/tx3-lang/tx3-fluent/blob/e43b7b1c98cc6b040ea2372c30f275bc23517ac5/docs/self-hosting.md",
   "skill_digest": "sha256:eed710ac761f6964f643383a1c4d6ce3fe521ccc596f37c0f7a48873da50da92",
   "status": "complete",
   "tii_digest": "sha256:e629dbfd5bd608672c09eaa490de424bf2345bc88c61e95123ceb8fb23a3d1b3",
   "tool": "vyfi_mainnet_swap_a_to_b",
-  "tx_hash": "00c4e51a648399d1736856edcc891b0c104a32654c7e365b75a7343f02595476",
+  "tx_hash": "87def2d0b9905e8ec24d7252f8c4887e810dd59f5a645ec54b546180498c4b4b",
   "version": "0.1.1"
 }

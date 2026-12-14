@@ -1,0 +1,296 @@
+{
+  "cbor": "cbor/b70cf8a88b9fd0bd6cd40faf34ab576ebcccf01c84a95dfd19a40ef158c5fdd9.hex",
+  "checks": [
+    {
+      "actual": "tx3-fluent",
+      "effect": "server",
+      "expected": "tx3-fluent",
+      "passed": true
+    },
+    {
+      "actual": "githoney_bounties_preprod_assign_bounty",
+      "effect": "tool listed",
+      "expected": "githoney_bounties_preprod_assign_bounty",
+      "passed": true
+    },
+    {
+      "actual": "open-tx3/githoney-bounties:0.1.1",
+      "effect": "skill protocol",
+      "expected": "open-tx3/githoney-bounties:0.1.1",
+      "passed": true
+    },
+    {
+      "actual": "sha256:7736ebb90f36686ff16ccd63a1a7a45da79354f0e077c90029fd1e32922434f1",
+      "effect": "skill is the artifact's skill layer",
+      "expected": "sha256:7736ebb90f36686ff16ccd63a1a7a45da79354f0e077c90029fd1e32922434f1",
+      "passed": true
+    },
+    {
+      "actual": "preprod",
+      "effect": "network Fluent resolved on",
+      "expected": "preprod",
+      "passed": true
+    },
+    {
+      "actual": "b70cf8a88b9fd0bd6cd40faf34ab576ebcccf01c84a95dfd19a40ef158c5fdd9",
+      "effect": "hash Fluent returned",
+      "expected": "b70cf8a88b9fd0bd6cd40faf34ab576ebcccf01c84a95dfd19a40ef158c5fdd9",
+      "passed": true
+    },
+    {
+      "actual": "preprod",
+      "effect": "network",
+      "expected": "preprod",
+      "passed": true
+    },
+    {
+      "actual": 0,
+      "effect": "body network id",
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "actual": "d35706591f2dcdeb0b87cce2fd076ebab05894f2db218b47886a6c9f5ffd54ea#0",
+      "effect": "bounty input",
+      "expected": "d35706591f2dcdeb0b87cce2fd076ebab05894f2db218b47886a6c9f5ffd54ea#0",
+      "passed": true
+    },
+    {
+      "actual": "9edc3087527514724b297475f84a8ab316faab1950ce1882715cf4bf88b20b64#0",
+      "effect": "settings reference",
+      "expected": "9edc3087527514724b297475f84a8ab316faab1950ce1882715cf4bf88b20b64#0",
+      "passed": true
+    },
+    {
+      "actual": "addr_test1wr5nj776ygd7d7vwcw3f9fknj4axx0wzy67y3qu8dqtscys7w9q65",
+      "effect": "assigned bounty: address",
+      "expected": "addr_test1wr5nj776ygd7d7vwcw3f9fknj4axx0wzy67y3qu8dqtscys7w9q65",
+      "passed": true
+    },
+    {
+      "actual": 16000000,
+      "effect": "assigned bounty: lovelace",
+      "expected": 16000000,
+      "passed": true
+    },
+    {
+      "actual": {
+        "e9397bda221be6f98ec3a292a6d3957a633dc226bc48838768170c12.426f756e74795f3535": 1
+      },
+      "effect": "assigned bounty: assets",
+      "expected": {
+        "e9397bda221be6f98ec3a292a6d3957a633dc226bc48838768170c12.426f756e74795f3535": 1
+      },
+      "passed": true
+    },
+    {
+      "actual": 0,
+      "effect": "assigned bounty: contributor set",
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "actual": "74f6904084f31884e5ac2d9f98f280bb891627aaac4081b39e64b48d",
+      "effect": "assigned bounty: contributor payment key",
+      "expected": "74f6904084f31884e5ac2d9f98f280bb891627aaac4081b39e64b48d",
+      "passed": true
+    },
+    {
+      "actual": "d69ed750bf4c131908d2577c112ed3990a7ca5b8da5846475606343b",
+      "effect": "assigned bounty: contributor stake key",
+      "expected": "d69ed750bf4c131908d2577c112ed3990a7ca5b8da5846475606343b",
+      "passed": true
+    },
+    {
+      "actual": 13000000,
+      "effect": "assigned bounty: initial ada",
+      "expected": 13000000,
+      "passed": true
+    }
+  ],
+  "date": "2026-12-14T09:57:09Z",
+  "fluent": {
+    "commit": "e43b7b1c98cc6b040ea2372c30f275bc23517ac5",
+    "image": "ghcr.io/tx3-lang/tx3-fluent:v0.2.2",
+    "image_digest": "ghcr.io/tx3-lang/tx3-fluent@sha256:02b625ecf84f64c64b69707dc2c5cd0f455e2d982d90d14ecf3e5750185552ee",
+    "ref": "v0.2.2",
+    "run_url": "https://github.com/tx3-lang/e2e/actions/runs/49259581555",
+    "server_version": "0.2.2"
+  },
+  "identity": {
+    "git_sha": null,
+    "manifest_digest": "sha256:7961c0f6da2cbd119d8a9b80c2e44d710ffaa1cdc39efcf8c0b267f9ff3362a9",
+    "name": "githoney-bounties",
+    "network": "preprod",
+    "operation": "assign_bounty",
+    "scope": "open-tx3",
+    "tii_digest": "sha256:0b450fee94be903ad4c864fb32a9846d50a8906a32828fe41bea38e71c8b203a",
+    "version": "0.1.1"
+  },
+  "inputs": {
+    "bounty_ref": "d35706591f2dcdeb0b87cce2fd076ebab05894f2db218b47886a6c9f5ffd54ea#0",
+    "contributor": "addr_test1qp60dyzqsne33p894skelx8jszacj93842kypqdnnejtfrwknmt4p06vzvvs35jh0sgja5uepf72twx6tpryw4sxxsasuv0s62",
+    "contributor_payment_credential": "74f6904084f31884e5ac2d9f98f280bb891627aaac4081b39e64b48d",
+    "contributor_stake_credential": "d69ed750bf4c131908d2577c112ed3990a7ca5b8da5846475606343b",
+    "initial_funds": 13000000,
+    "min_ada": 3000000,
+    "since": 140633293,
+    "until": 140633953,
+    "vault": "addr_test1wr5nj776ygd7d7vwcw3f9fknj4axx0wzy67y3qu8dqtscys7w9q65"
+  },
+  "kind": "tools",
+  "protocol": "githoney-bounties",
+  "registration": {
+    "path": "deploy/hosted/registrations/githoney_bounties",
+    "ref": "open-tx3/githoney-bounties:0.1.1",
+    "slug": "githoney_bounties",
+    "url": "https://oci.tx3.land",
+    "version": "0.1.1"
+  },
+  "result": "pass",
+  "skill_digest": "sha256:7736ebb90f36686ff16ccd63a1a7a45da79354f0e077c90029fd1e32922434f1",
+  "summary": {
+    "fee": 1685477,
+    "inputs": [
+      "0a1ff4aa396c8c0656c01181037f8cdb162e8f69b551365da16756cc6016e570#2",
+      "d35706591f2dcdeb0b87cce2fd076ebab05894f2db218b47886a6c9f5ffd54ea#0"
+    ],
+    "mint": {},
+    "network_id": 0,
+    "outputs": [
+      {
+        "address": "addr_test1wr5nj776ygd7d7vwcw3f9fknj4axx0wzy67y3qu8dqtscys7w9q65",
+        "assets": {
+          "e9397bda221be6f98ec3a292a6d3957a633dc226bc48838768170c12.426f756e74795f3535": 1
+        },
+        "datum": {
+          "constructor": 0,
+          "fields": [
+            {
+              "constructor": 0,
+              "fields": [
+                {
+                  "bytes": "42704da3a869894da8e24185fc36fdbd82f6092c85a17b5fc6e52213"
+                }
+              ]
+            },
+            {
+              "constructor": 0,
+              "fields": [
+                {
+                  "constructor": 0,
+                  "fields": [
+                    {
+                      "bytes": "42704da3a869894da8e24185fc36fdbd82f6092c85a17b5fc6e52213"
+                    }
+                  ]
+                },
+                {
+                  "constructor": 0,
+                  "fields": [
+                    {
+                      "constructor": 0,
+                      "fields": [
+                        {
+                          "constructor": 0,
+                          "fields": [
+                            {
+                              "bytes": "ace7774c65be6438b99f4d45dddae8823e39ba5db8aa9acf272de8b5"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "constructor": 0,
+              "fields": [
+                {
+                  "constructor": 0,
+                  "fields": [
+                    {
+                      "constructor": 0,
+                      "fields": [
+                        {
+                          "bytes": "74f6904084f31884e5ac2d9f98f280bb891627aaac4081b39e64b48d"
+                        }
+                      ]
+                    },
+                    {
+                      "constructor": 0,
+                      "fields": [
+                        {
+                          "constructor": 0,
+                          "fields": [
+                            {
+                              "constructor": 0,
+                              "fields": [
+                                {
+                                  "bytes": "d69ed750bf4c131908d2577c112ed3990a7ca5b8da5846475606343b"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "int": 500
+            },
+            {
+              "int": 1775496036956
+            },
+            {
+              "constructor": 0,
+              "fields": []
+            },
+            {
+              "map": [
+                {
+                  "k": {
+                    "bytes": ""
+                  },
+                  "v": {
+                    "map": [
+                      {
+                        "k": {
+                          "bytes": ""
+                        },
+                        "v": {
+                          "int": 13000000
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "lovelace": 16000000
+      },
+      {
+        "address": "addr_test1qp60dyzqsne33p894skelx8jszacj93842kypqdnnejtfrwknmt4p06vzvvs35jh0sgja5uepf72twx6tpryw4sxxsasuv0s62",
+        "assets": {},
+        "lovelace": 6292893
+      }
+    ],
+    "reference_inputs": [
+      "9edc3087527514724b297475f84a8ab316faab1950ce1882715cf4bf88b20b64#0"
+    ],
+    "required_signers": [],
+    "ttl": 140633953,
+    "tx_hash": "b70cf8a88b9fd0bd6cd40faf34ab576ebcccf01c84a95dfd19a40ef158c5fdd9",
+    "validity_start": 140633293
+  },
+  "tool_name": "githoney_bounties_preprod_assign_bounty",
+  "tx_hash": "b70cf8a88b9fd0bd6cd40faf34ab576ebcccf01c84a95dfd19a40ef158c5fdd9",
+  "verification_url": "https://github.com/tx3-lang/e2e/actions/runs/49259581555"
+}

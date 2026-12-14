@@ -1,0 +1,267 @@
+{
+  "cbor": "cbor/5fc46f9a58825b878fcac9f68576a5469f5a06fe060e1690829b049d2e6e253e.hex",
+  "checks": [
+    {
+      "actual": "tx3-fluent",
+      "effect": "server",
+      "expected": "tx3-fluent",
+      "passed": true
+    },
+    {
+      "actual": "githoney_badges_preprod_mint_badge",
+      "effect": "tool listed",
+      "expected": "githoney_badges_preprod_mint_badge",
+      "passed": true
+    },
+    {
+      "actual": "open-tx3/githoney-badges:0.1.1",
+      "effect": "skill protocol",
+      "expected": "open-tx3/githoney-badges:0.1.1",
+      "passed": true
+    },
+    {
+      "actual": "sha256:2c68fbb740a1921a669e3c2504c12b4bd430953636fa7fd5dbf2e1becced4807",
+      "effect": "skill is the artifact's skill layer",
+      "expected": "sha256:2c68fbb740a1921a669e3c2504c12b4bd430953636fa7fd5dbf2e1becced4807",
+      "passed": true
+    },
+    {
+      "actual": "preprod",
+      "effect": "network Fluent resolved on",
+      "expected": "preprod",
+      "passed": true
+    },
+    {
+      "actual": "5fc46f9a58825b878fcac9f68576a5469f5a06fe060e1690829b049d2e6e253e",
+      "effect": "hash Fluent returned",
+      "expected": "5fc46f9a58825b878fcac9f68576a5469f5a06fe060e1690829b049d2e6e253e",
+      "passed": true
+    },
+    {
+      "actual": "preprod",
+      "effect": "network",
+      "expected": "preprod",
+      "passed": true
+    },
+    {
+      "actual": 0,
+      "effect": "body network id",
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "actual": "993cb82c59196ee31be2c84128bb810c88659e37caacb99b39ce57ee618ba3b8#0",
+      "effect": "funding utxo",
+      "expected": "993cb82c59196ee31be2c84128bb810c88659e37caacb99b39ce57ee618ba3b8#0",
+      "passed": true
+    },
+    {
+      "actual": 1,
+      "effect": "reference nft minted",
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "actual": 5,
+      "effect": "badge tokens minted",
+      "expected": 5,
+      "passed": true
+    },
+    {
+      "actual": "addr_test1wrepgtjmw5wdhq6w6ad9y905wavaphwr0ymmqxjvh9ch3sgh9pnm3",
+      "effect": "badge reference nft: address",
+      "expected": "addr_test1wrepgtjmw5wdhq6w6ad9y905wavaphwr0ymmqxjvh9ch3sgh9pnm3",
+      "passed": true
+    },
+    {
+      "actual": {
+        "f2142e5b751cdb834ed75a5215f47759d0ddc37937b01a4cb97178c1.000643b04578707265737320506f6c6c696e61746f72": 1
+      },
+      "effect": "badge reference nft: assets",
+      "expected": {
+        "f2142e5b751cdb834ed75a5215f47759d0ddc37937b01a4cb97178c1.000643b04578707265737320506f6c6c696e61746f72": 1
+      },
+      "passed": true
+    },
+    {
+      "actual": "6e616d65",
+      "effect": "badge reference nft: name key",
+      "expected": "6e616d65",
+      "passed": true
+    },
+    {
+      "actual": "4578707265737320506f6c6c696e61746f72",
+      "effect": "badge reference nft: name",
+      "expected": "4578707265737320506f6c6c696e61746f72",
+      "passed": true
+    },
+    {
+      "actual": "6c6f676f",
+      "effect": "badge reference nft: logo key",
+      "expected": "6c6f676f",
+      "passed": true
+    },
+    {
+      "actual": "68747470733a2f2f676974686f6e65792e696f2f6173736574732f6261646765732f736d616c6c2f657870726573732d706f6c6c696e61746f725f3430302e77656270",
+      "effect": "badge reference nft: logo",
+      "expected": "68747470733a2f2f676974686f6e65792e696f2f6173736574732f6261646765732f736d616c6c2f657870726573732d706f6c6c696e61746f725f3430302e77656270",
+      "passed": true
+    },
+    {
+      "actual": "6465736372697074696f6e",
+      "effect": "badge reference nft: description key",
+      "expected": "6465736372697074696f6e",
+      "passed": true
+    },
+    {
+      "actual": "4561726e656420666f7220636f6d706c6574696e67206120626f756e74792077697468696e20323420686f757273206f6620636c61696d696e672069742e",
+      "effect": "badge reference nft: description",
+      "expected": "4561726e656420666f7220636f6d706c6574696e67206120626f756e74792077697468696e20323420686f757273206f6620636c61696d696e672069742e",
+      "passed": true
+    },
+    {
+      "actual": 1,
+      "effect": "badge reference nft: version",
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "actual": "addr_test1qp60dyzqsne33p894skelx8jszacj93842kypqdnnejtfrwknmt4p06vzvvs35jh0sgja5uepf72twx6tpryw4sxxsasuv0s62",
+      "effect": "badge tokens: address",
+      "expected": "addr_test1qp60dyzqsne33p894skelx8jszacj93842kypqdnnejtfrwknmt4p06vzvvs35jh0sgja5uepf72twx6tpryw4sxxsasuv0s62",
+      "passed": true
+    },
+    {
+      "actual": {
+        "f2142e5b751cdb834ed75a5215f47759d0ddc37937b01a4cb97178c1.0014df104578707265737320506f6c6c696e61746f72": 5
+      },
+      "effect": "badge tokens: assets",
+      "expected": {
+        "f2142e5b751cdb834ed75a5215f47759d0ddc37937b01a4cb97178c1.0014df104578707265737320506f6c6c696e61746f72": 5
+      },
+      "passed": true
+    }
+  ],
+  "date": "2026-12-14T09:57:07Z",
+  "fluent": {
+    "commit": "e43b7b1c98cc6b040ea2372c30f275bc23517ac5",
+    "image": "ghcr.io/tx3-lang/tx3-fluent:v0.2.2",
+    "image_digest": "ghcr.io/tx3-lang/tx3-fluent@sha256:02b625ecf84f64c64b69707dc2c5cd0f455e2d982d90d14ecf3e5750185552ee",
+    "ref": "v0.2.2",
+    "run_url": "https://github.com/tx3-lang/e2e/actions/runs/49259581555",
+    "server_version": "0.2.2"
+  },
+  "identity": {
+    "git_sha": null,
+    "manifest_digest": "sha256:ba0513cb529bd5c34d50287f0cef85f233ba3073f7e834705e2252c455027fdd",
+    "name": "githoney-badges",
+    "network": "preprod",
+    "operation": "mint_badge",
+    "scope": "open-tx3",
+    "tii_digest": "sha256:a0e34bd1a4652a75544e31a88403ed49afc2e832a409391705327cecb1fab631",
+    "version": "0.1.1"
+  },
+  "inputs": {
+    "description": "6465736372697074696f6e",
+    "description_value": "4561726e656420666f7220636f6d706c6574696e67206120626f756e74792077697468696e20323420686f757273206f6620636c61696d696e672069742e",
+    "distributor": "addr_test1qp60dyzqsne33p894skelx8jszacj93842kypqdnnejtfrwknmt4p06vzvvs35jh0sgja5uepf72twx6tpryw4sxxsasuv0s62",
+    "ft_badge_amount": 5,
+    "ft_badge_name": "0014df104578707265737320506f6c6c696e61746f72",
+    "githoney": "addr_test1qqzq2j55hh2ml3h08skfgg04lhh7n7epv2ycn90ntr6ys7zrxalmeg3lyamyahkfwdv6fylkyxj0stj8xpplusva7w7s40czuq",
+    "logo": "6c6f676f",
+    "logo_value": "68747470733a2f2f676974686f6e65792e696f2f6173736574732f6261646765732f736d616c6c2f657870726573732d706f6c6c696e61746f725f3430302e77656270",
+    "m_version": 1,
+    "name": "6e616d65",
+    "name_value": "4578707265737320506f6c6c696e61746f72",
+    "ref_nft_asset_name": "000643b04578707265737320506f6c6c696e61746f72",
+    "registry": "addr_test1wrepgtjmw5wdhq6w6ad9y905wavaphwr0ymmqxjvh9ch3sgh9pnm3",
+    "utxo_ref": "993cb82c59196ee31be2c84128bb810c88659e37caacb99b39ce57ee618ba3b8#0"
+  },
+  "kind": "tools",
+  "protocol": "githoney-badges",
+  "registration": {
+    "path": "deploy/hosted/registrations/githoney_badges",
+    "ref": "open-tx3/githoney-badges:0.1.1",
+    "slug": "githoney_badges",
+    "url": "https://oci.tx3.land",
+    "version": "0.1.1"
+  },
+  "result": "pass",
+  "skill_digest": "sha256:2c68fbb740a1921a669e3c2504c12b4bd430953636fa7fd5dbf2e1becced4807",
+  "summary": {
+    "fee": 1759617,
+    "inputs": [
+      "993cb82c59196ee31be2c84128bb810c88659e37caacb99b39ce57ee618ba3b8#0"
+    ],
+    "mint": {
+      "f2142e5b751cdb834ed75a5215f47759d0ddc37937b01a4cb97178c1.000643b04578707265737320506f6c6c696e61746f72": 1,
+      "f2142e5b751cdb834ed75a5215f47759d0ddc37937b01a4cb97178c1.0014df104578707265737320506f6c6c696e61746f72": 5
+    },
+    "network_id": 0,
+    "outputs": [
+      {
+        "address": "addr_test1wrepgtjmw5wdhq6w6ad9y905wavaphwr0ymmqxjvh9ch3sgh9pnm3",
+        "assets": {
+          "f2142e5b751cdb834ed75a5215f47759d0ddc37937b01a4cb97178c1.000643b04578707265737320506f6c6c696e61746f72": 1
+        },
+        "datum": {
+          "constructor": 0,
+          "fields": [
+            {
+              "map": [
+                {
+                  "k": {
+                    "bytes": "6e616d65"
+                  },
+                  "v": {
+                    "bytes": "4578707265737320506f6c6c696e61746f72"
+                  }
+                },
+                {
+                  "k": {
+                    "bytes": "6c6f676f"
+                  },
+                  "v": {
+                    "bytes": "68747470733a2f2f676974686f6e65792e696f2f6173736574732f6261646765732f736d616c6c2f657870726573732d706f6c6c696e61746f725f3430302e77656270"
+                  }
+                },
+                {
+                  "k": {
+                    "bytes": "6465736372697074696f6e"
+                  },
+                  "v": {
+                    "bytes": "4561726e656420666f7220636f6d706c6574696e67206120626f756e74792077697468696e20323420686f757273206f6620636c61696d696e672069742e"
+                  }
+                }
+              ]
+            },
+            {
+              "int": 1
+            }
+          ]
+        },
+        "lovelace": 1917950
+      },
+      {
+        "address": "addr_test1qp60dyzqsne33p894skelx8jszacj93842kypqdnnejtfrwknmt4p06vzvvs35jh0sgja5uepf72twx6tpryw4sxxsasuv0s62",
+        "assets": {
+          "f2142e5b751cdb834ed75a5215f47759d0ddc37937b01a4cb97178c1.0014df104578707265737320506f6c6c696e61746f72": 5
+        },
+        "lovelace": 1224040
+      },
+      {
+        "address": "addr_test1qqzq2j55hh2ml3h08skfgg04lhh7n7epv2ycn90ntr6ys7zrxalmeg3lyamyahkfwdv6fylkyxj0stj8xpplusva7w7s40czuq",
+        "assets": {},
+        "lovelace": 55098393
+      }
+    ],
+    "reference_inputs": [],
+    "required_signers": [],
+    "ttl": null,
+    "tx_hash": "5fc46f9a58825b878fcac9f68576a5469f5a06fe060e1690829b049d2e6e253e",
+    "validity_start": null
+  },
+  "tool_name": "githoney_badges_preprod_mint_badge",
+  "tx_hash": "5fc46f9a58825b878fcac9f68576a5469f5a06fe060e1690829b049d2e6e253e",
+  "verification_url": "https://github.com/tx3-lang/e2e/actions/runs/49259581555"
+}

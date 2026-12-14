@@ -1,0 +1,303 @@
+{
+  "cbor": "cbor/498657207c7355b69b0dd6911e0d30237eab29e0897efc60382094121c6a7e9a.hex",
+  "checks": [
+    {
+      "actual": "tx3-fluent",
+      "effect": "server",
+      "expected": "tx3-fluent",
+      "passed": true
+    },
+    {
+      "actual": "fluid_aquarium_mainnet_create_babel_tank",
+      "effect": "tool listed",
+      "expected": "fluid_aquarium_mainnet_create_babel_tank",
+      "passed": true
+    },
+    {
+      "actual": "open-tx3/fluid-aquarium:0.1.1",
+      "effect": "skill protocol",
+      "expected": "open-tx3/fluid-aquarium:0.1.1",
+      "passed": true
+    },
+    {
+      "actual": "sha256:828c8108625fbf3865ee41af6c72269f8f04a7e50d794aa92e5bfbd7ab146270",
+      "effect": "skill is the artifact's skill layer",
+      "expected": "sha256:828c8108625fbf3865ee41af6c72269f8f04a7e50d794aa92e5bfbd7ab146270",
+      "passed": true
+    },
+    {
+      "actual": "mainnet",
+      "effect": "network Fluent resolved on",
+      "expected": "mainnet",
+      "passed": true
+    },
+    {
+      "actual": "498657207c7355b69b0dd6911e0d30237eab29e0897efc60382094121c6a7e9a",
+      "effect": "hash Fluent returned",
+      "expected": "498657207c7355b69b0dd6911e0d30237eab29e0897efc60382094121c6a7e9a",
+      "passed": true
+    },
+    {
+      "actual": "mainnet",
+      "effect": "network",
+      "expected": "mainnet",
+      "passed": true
+    },
+    {
+      "actual": 1,
+      "effect": "body network id",
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "actual": "addr1z8uhynz89x08gh95758e6dkthtwdlplqzk5an8vj0hzwsesyydsh4rjtkg43kx6pggueuqtwxgjxfhcdqwv56q606meqr5j5ys",
+      "effect": "babel tank: address",
+      "expected": "addr1z8uhynz89x08gh95758e6dkthtwdlplqzk5an8vj0hzwsesyydsh4rjtkg43kx6pggueuqtwxgjxfhcdqwv56q606meqr5j5ys",
+      "passed": true
+    },
+    {
+      "actual": 6000000,
+      "effect": "babel tank: lovelace",
+      "expected": 6000000,
+      "passed": true
+    },
+    {
+      "actual": {},
+      "effect": "babel tank: assets",
+      "expected": {},
+      "passed": true
+    },
+    {
+      "actual": [],
+      "effect": "babel tank: allowed tokens",
+      "expected": [],
+      "passed": true
+    },
+    {
+      "actual": "f07250ea11613cf51ecfa8682f637ff3b78b59575645be004eba613e",
+      "effect": "babel tank: owner payment key",
+      "expected": "f07250ea11613cf51ecfa8682f637ff3b78b59575645be004eba613e",
+      "passed": true
+    },
+    {
+      "actual": "0423617a8e4bb22b1b1b4142399e016e322464df0d03994d034fd6f2",
+      "effect": "babel tank: owner stake key",
+      "expected": "0423617a8e4bb22b1b1b4142399e016e322464df0d03994d034fd6f2",
+      "passed": true
+    },
+    {
+      "actual": [],
+      "effect": "babel tank: whitelist",
+      "expected": [],
+      "passed": true
+    },
+    {
+      "actual": 0,
+      "effect": "babel tank: execution time",
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "actual": "f07250ea11613cf51ecfa8682f637ff3b78b59575645be004eba613e",
+      "effect": "babel tank: destination payment key",
+      "expected": "f07250ea11613cf51ecfa8682f637ff3b78b59575645be004eba613e",
+      "passed": true
+    },
+    {
+      "actual": 1,
+      "effect": "babel tank: no scheduled oracle",
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "actual": 1,
+      "effect": "babel tank: no reward oracle",
+      "expected": 1,
+      "passed": true
+    }
+  ],
+  "date": "2026-12-14T09:57:06Z",
+  "fluent": {
+    "commit": "e43b7b1c98cc6b040ea2372c30f275bc23517ac5",
+    "image": "ghcr.io/tx3-lang/tx3-fluent:v0.2.2",
+    "image_digest": "ghcr.io/tx3-lang/tx3-fluent@sha256:02b625ecf84f64c64b69707dc2c5cd0f455e2d982d90d14ecf3e5750185552ee",
+    "ref": "v0.2.2",
+    "run_url": "https://github.com/tx3-lang/e2e/actions/runs/49259581555",
+    "server_version": "0.2.2"
+  },
+  "identity": {
+    "git_sha": null,
+    "manifest_digest": "sha256:3c10010f7c8ef76367ed0691f01c413272bdc163a1f92bc24800aeb9677bc8ad",
+    "name": "fluid-aquarium",
+    "network": "mainnet",
+    "operation": "create_babel_tank",
+    "scope": "open-tx3",
+    "tii_digest": "sha256:8802fcf6bb68338d21af1802543b42e43e873f8a349739d30134f888afc7083a",
+    "version": "0.1.1"
+  },
+  "inputs": {
+    "empty_bytes": "",
+    "owner_payment_hash": "f07250ea11613cf51ecfa8682f637ff3b78b59575645be004eba613e",
+    "owner_stake_hash": "0423617a8e4bb22b1b1b4142399e016e322464df0d03994d034fd6f2",
+    "tank_ada": 6000000,
+    "tankuseraddr": "addr1z8uhynz89x08gh95758e6dkthtwdlplqzk5an8vj0hzwsesyydsh4rjtkg43kx6pggueuqtwxgjxfhcdqwv56q606meqr5j5ys",
+    "user": "addr1q8c8y582z9sneag7e75xstmr0lem0z6e2atyt0sqf6axz0syydsh4rjtkg43kx6pggueuqtwxgjxfhcdqwv56q606meqeu2axn"
+  },
+  "kind": "tools",
+  "protocol": "fluid-aquarium",
+  "registration": {
+    "path": "deploy/hosted/registrations/fluid_aquarium",
+    "ref": "open-tx3/fluid-aquarium:0.1.1",
+    "slug": "fluid_aquarium",
+    "url": "https://oci.tx3.land",
+    "version": "0.1.1"
+  },
+  "result": "pass",
+  "skill_digest": "sha256:828c8108625fbf3865ee41af6c72269f8f04a7e50d794aa92e5bfbd7ab146270",
+  "summary": {
+    "fee": 1672145,
+    "inputs": [
+      "17dd214a223f207578eb1b4019326c71b9aa7bcee16ba82213ef037d9cfdaf05#0"
+    ],
+    "mint": {},
+    "network_id": 1,
+    "outputs": [
+      {
+        "address": "addr1z8uhynz89x08gh95758e6dkthtwdlplqzk5an8vj0hzwsesyydsh4rjtkg43kx6pggueuqtwxgjxfhcdqwv56q606meqr5j5ys",
+        "assets": {},
+        "datum": {
+          "constructor": 0,
+          "fields": [
+            {
+              "list": []
+            },
+            {
+              "constructor": 0,
+              "fields": [
+                {
+                  "constructor": 0,
+                  "fields": [
+                    {
+                      "bytes": "f07250ea11613cf51ecfa8682f637ff3b78b59575645be004eba613e"
+                    }
+                  ]
+                },
+                {
+                  "constructor": 0,
+                  "fields": [
+                    {
+                      "constructor": 0,
+                      "fields": [
+                        {
+                          "constructor": 0,
+                          "fields": [
+                            {
+                              "bytes": "0423617a8e4bb22b1b1b4142399e016e322464df0d03994d034fd6f2"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "list": []
+            },
+            {
+              "int": 0
+            },
+            {
+              "constructor": 0,
+              "fields": [
+                {
+                  "constructor": 0,
+                  "fields": [
+                    {
+                      "bytes": "f07250ea11613cf51ecfa8682f637ff3b78b59575645be004eba613e"
+                    }
+                  ]
+                },
+                {
+                  "constructor": 0,
+                  "fields": [
+                    {
+                      "constructor": 0,
+                      "fields": [
+                        {
+                          "constructor": 0,
+                          "fields": [
+                            {
+                              "bytes": "0423617a8e4bb22b1b1b4142399e016e322464df0d03994d034fd6f2"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "constructor": 0,
+              "fields": [
+                {
+                  "bytes": ""
+                },
+                {
+                  "bytes": ""
+                },
+                {
+                  "int": 0
+                },
+                {
+                  "int": 1000000
+                },
+                {
+                  "constructor": 1,
+                  "fields": []
+                }
+              ]
+            },
+            {
+              "constructor": 0,
+              "fields": [
+                {
+                  "bytes": ""
+                },
+                {
+                  "bytes": ""
+                },
+                {
+                  "int": 0
+                },
+                {
+                  "int": 1000000
+                },
+                {
+                  "constructor": 1,
+                  "fields": []
+                }
+              ]
+            }
+          ]
+        },
+        "lovelace": 6000000
+      },
+      {
+        "address": "addr1q8c8y582z9sneag7e75xstmr0lem0z6e2atyt0sqf6axz0syydsh4rjtkg43kx6pggueuqtwxgjxfhcdqwv56q606meqeu2axn",
+        "assets": {},
+        "lovelace": 7027855
+      }
+    ],
+    "reference_inputs": [],
+    "required_signers": [],
+    "ttl": null,
+    "tx_hash": "498657207c7355b69b0dd6911e0d30237eab29e0897efc60382094121c6a7e9a",
+    "validity_start": null
+  },
+  "tool_name": "fluid_aquarium_mainnet_create_babel_tank",
+  "tx_hash": "498657207c7355b69b0dd6911e0d30237eab29e0897efc60382094121c6a7e9a",
+  "verification_url": "https://github.com/tx3-lang/e2e/actions/runs/49259581555"
+}

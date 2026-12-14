@@ -1,9 +1,9 @@
 {
   "coordinate": "open-tx3/bodega-market",
   "diagnostic": null,
-  "fluent_image": "ghcr.io/tx3-lang/tx3-fluent:v0.2.1",
-  "fluent_image_digest": "ghcr.io/tx3-lang/tx3-fluent@sha256:d453c788112cdfb3e0dcfbb091ce205d269c95be8dc2fa145d709bfb1219ab8d",
-  "fluent_ref": "v0.2.1",
+  "fluent_image": "ghcr.io/tx3-lang/tx3-fluent:v0.2.2",
+  "fluent_image_digest": "ghcr.io/tx3-lang/tx3-fluent@sha256:02b625ecf84f64c64b69707dc2c5cd0f455e2d982d90d14ecf3e5750185552ee",
+  "fluent_ref": "v0.2.2",
   "history": [
     {
       "date": "2026-12-12T19:39:24Z",
@@ -18,14 +18,21 @@
       "reason": "operation prepared (expected prepared_unsigned, got tool error input_not_resolved: the resolver found no UTxOs for a transaction input)",
       "result": "outstanding",
       "version": "0.1.1"
+    },
+    {
+      "date": "2026-12-14T09:57:08Z",
+      "file": "evidence/bodega-market/20261214T095708Z-tools.json",
+      "reason": "operation prepared (expected prepared_unsigned, got tool error input_not_resolved: the resolver found no UTxOs for a transaction input)",
+      "result": "outstanding",
+      "version": "0.1.1"
     }
   ],
   "hosted_endpoint": "https://fluent.tx3.land/mcp",
   "id": "bodega-market",
   "journey": {
-    "date": "2026-12-13T18:58:19Z",
-    "file": "evidence/bodega-market/20261213T185819Z-tools.json",
-    "run_url": "https://github.com/tx3-lang/e2e/actions/runs/49150098122"
+    "date": "2026-12-14T09:57:08Z",
+    "file": "evidence/bodega-market/20261214T095708Z-tools.json",
+    "run_url": "https://github.com/tx3-lang/e2e/actions/runs/49259581555"
   },
   "manifest_digest": "sha256:8d31580ea0891c771cea898a21ee759a1eb9b407f6e9b5d88ef5d7e02dfe82ef",
   "missing": [
@@ -34,9 +41,9 @@
   "network": "mainnet",
   "operation": "buy_position_yes",
   "protocol": "Bodega Market",
-  "registration_url": "https://github.com/tx3-lang/tx3-fluent/tree/0a3771382a3b4a51c85898ef286d454dd01c669d/deploy/hosted/registrations/bodega_market",
+  "registration_url": "https://github.com/tx3-lang/tx3-fluent/tree/e43b7b1c98cc6b040ea2372c30f275bc23517ac5/deploy/hosted/registrations/bodega_market",
   "registry_url": "https://tx3.land/protocol/open-tx3/bodega-market",
-  "self_hosting_url": "https://github.com/tx3-lang/tx3-fluent/blob/0a3771382a3b4a51c85898ef286d454dd01c669d/docs/self-hosting.md",
+  "self_hosting_url": "https://github.com/tx3-lang/tx3-fluent/blob/e43b7b1c98cc6b040ea2372c30f275bc23517ac5/docs/self-hosting.md",
   "skill_digest": "sha256:a8c563af1a1c97de886bc6d122f680d4b327444b763a1c21205137030bbcd0a8",
   "status": "outstanding",
   "tii_digest": "sha256:db73d2d9dee891136d65f986120ea78287a9742451a6bb8a3696b7d38925d2e7",
