@@ -54,6 +54,13 @@ jobs:
           mkdir -p "$RUNNER_TEMP/inventory/evidence"
           python3 inventory/lib/inventory.py spec --protocol "$PROTOCOL" --resolve "$RESOLVE" > "$RUNNER_TEMP/inventory/spec.json"
 
+      # The docs page and worked example named in protocols.json, read back
+      # over HTTP. A page not live yet is recorded as outstanding with its
+      # status; a later refresh records the pass once it answers.
+      - name: Docs readback
+        continue-on-error: true
+        run: python3 inventory/lib/inventory.py docs --protocol "$PROTOCOL" --out "$RUNNER_TEMP/inventory/evidence"
+
       # An outstanding result still produces records, so the PR carries the
       # diagnosis; the journey's own outcome is reported by the publish job.
       - name: Public resolution journey

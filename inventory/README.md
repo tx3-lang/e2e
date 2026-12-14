@@ -10,10 +10,10 @@ New protocols complete: 0 of 4. Each new identity counts once across networks an
 
 | Protocol | Team | Operation | Network | Release | Status | Test date |
 |---|---|---|---|---|---|---|
-| [Minswap V2](#minswap-v2) | Minswap | `place_exact_in_order` | preprod | `open-tx3/minswap-v2:0.1.1` | outstanding (6) | 2026-12-13T15:37:03Z (outside the period) |
+| [Minswap V2](#minswap-v2) | Minswap | `place_exact_in_order` | preprod | `open-tx3/minswap-v2:0.1.1` | outstanding (1) | 2026-12-13T15:37:03Z (outside the period) |
 | [Liqwid V2](#liqwid-v2) | Liqwid | `supply_ada` | preview | `open-tx3/liqwid-v2:0.1.1` | outstanding (5) | - |
-| [WingRiders V2](#wingriders-v2) | WingRiders | `place_swap_request` | mainnet | `open-tx3/wingriders-v2:0.1.1` | outstanding (6) | 2026-12-13T15:37:14Z (outside the period) |
-| [Dano Finance](#dano-clmm) | Dano Finance (Danogo) | `swap_single_pool` | preprod | `open-tx3/dano-clmm:0.1.1` | outstanding (6) | 2026-12-13T15:37:12Z (outside the period) |
+| [WingRiders V2](#wingriders-v2) | WingRiders | `place_swap_request` | mainnet | `open-tx3/wingriders-v2:0.1.1` | outstanding (1) | 2026-12-13T15:37:14Z (outside the period) |
+| [Dano Finance](#dano-clmm) | Dano Finance (Danogo) | `swap_single_pool` | preprod | `open-tx3/dano-clmm:0.1.1` | outstanding (1) | 2026-12-13T15:37:12Z (outside the period) |
 
 <a id="minswap-v2"></a>
 ## Minswap V2
@@ -22,12 +22,11 @@ Team: Minswap. Operation `place_exact_in_order` on preprod, coordinate `open-tx3
 
 Outstanding:
 
-- docs: no evidence for 0.1.1 yet
-- tools: no evidence for 0.1.1 yet
-- registry: README lacks docs link
-- registry: README lacks example link
-- registry: README lacks tools link
-- registry: README lacks skill link
+- docs: dead link https://docs.txpipe.io/tx3/consuming/agents/minswap-v2 (404)
+
+Notes (not outstanding):
+
+- registry: the release README does not yet carry the docs link, example link, tools link, skill link; the docs and tools evidence below gives them
 
 | Field | Value |
 |---|---|
@@ -50,6 +49,8 @@ Evidence:
 
 - resolution: [evidence/minswap-v2/20261213T153703Z-resolution.json](evidence/minswap-v2/20261213T153703Z-resolution.json) (2026-12-13T15:37:03Z)
 - clients: [evidence/minswap-v2/20261214T014456Z-clients.json](evidence/minswap-v2/20261214T014456Z-clients.json) (2026-12-14T01:44:56Z)
+- docs: [evidence/minswap-v2/20261214T112928Z-docs.json](evidence/minswap-v2/20261214T112928Z-docs.json) (2026-12-14T11:29:28Z); docs: https://docs.txpipe.io/tx3/consuming/agents/minswap-v2; example: https://docs.txpipe.io/tx3/consuming/agents/minswap-v2
+- tools: [tools-and-skills/README.md#minswap-v2](tools-and-skills/README.md#minswap-v2) (2026-12-14T09:57:19Z)
 - registry: [evidence/minswap-v2/20261213T153703Z-registry.json](evidence/minswap-v2/20261213T153703Z-registry.json) (2026-12-13T15:37:03Z)
 
 Selection evidence:
@@ -65,6 +66,7 @@ Selection evidence:
 | 2026-12-13T15:37:03Z | [registry](evidence/minswap-v2/20261213T153703Z-registry.json) | 0.1.1 | outstanding | README lacks docs link; README lacks example link; README lacks tools link; README lacks skill link |
 | 2026-12-13T15:37:03Z | [resolution](evidence/minswap-v2/20261213T153703Z-resolution.json) | 0.1.1 | pass |  |
 | 2026-12-14T01:44:56Z | [clients](evidence/minswap-v2/20261214T014456Z-clients.json) | 0.1.1 | pass |  |
+| 2026-12-14T11:29:28Z | [docs](evidence/minswap-v2/20261214T112928Z-docs.json) | 0.1.1 | outstanding | dead link https://docs.txpipe.io/tx3/consuming/agents/minswap-v2 (404) |
 
 <a id="liqwid-v2"></a>
 ## Liqwid V2
@@ -76,7 +78,7 @@ Outstanding:
 - resolution: no evidence for 0.1.1 yet
 - clients: no evidence for 0.1.1 yet
 - docs: no evidence for 0.1.1 yet
-- tools: no evidence for 0.1.1 yet
+- tools: tools-and-Skills row outstanding: operation prepared (expected prepared_unsigned, got tool error invalid_arguments: invalid arguments: deployment-bound value cannot be overridden)
 - registry: no evidence for 0.1.1 yet
 
 | Field | Value |
@@ -96,6 +98,10 @@ Outstanding:
 | registry_url | https://tx3.land/protocol/open-tx3/liqwid-v2 |
 | sign-off | not requested (2026-12-10; receipt kept internally) |
 
+Evidence:
+
+- tools: [tools-and-skills/README.md#liqwid-v2](tools-and-skills/README.md#liqwid-v2) (2026-12-14T09:57:10Z)
+
 Selection evidence:
 
 - activity: 3,188 transactions (whole dapp) in the 30 days to 2026-11-15 (2026-11-15; [source](https://cardano.org/apps/leaderboard/))
@@ -114,12 +120,11 @@ Team: WingRiders. Operation `place_swap_request` on mainnet, coordinate `open-tx
 
 Outstanding:
 
-- docs: no evidence for 0.1.1 yet
-- tools: no evidence for 0.1.1 yet
-- registry: README lacks docs link
-- registry: README lacks example link
-- registry: README lacks tools link
-- registry: README lacks skill link
+- docs: dead link https://docs.txpipe.io/tx3/consuming/agents/wingriders-v2 (404)
+
+Notes (not outstanding):
+
+- registry: the release README does not yet carry the docs link, example link, tools link, skill link; the docs and tools evidence below gives them
 
 | Field | Value |
 |---|---|
@@ -142,6 +147,8 @@ Evidence:
 
 - resolution: [evidence/wingriders-v2/20261213T153714Z-resolution.json](evidence/wingriders-v2/20261213T153714Z-resolution.json) (2026-12-13T15:37:14Z)
 - clients: [evidence/wingriders-v2/20261214T014452Z-clients.json](evidence/wingriders-v2/20261214T014452Z-clients.json) (2026-12-14T01:44:52Z)
+- docs: [evidence/wingriders-v2/20261214T112929Z-docs.json](evidence/wingriders-v2/20261214T112929Z-docs.json) (2026-12-14T11:29:29Z); docs: https://docs.txpipe.io/tx3/consuming/agents/wingriders-v2; example: https://docs.txpipe.io/tx3/consuming/agents/wingriders-v2
+- tools: [tools-and-skills/README.md#wingriders-v2](tools-and-skills/README.md#wingriders-v2) (2026-12-14T09:57:09Z)
 - registry: [evidence/wingriders-v2/20261213T153714Z-registry.json](evidence/wingriders-v2/20261213T153714Z-registry.json) (2026-12-13T15:37:14Z)
 
 Selection evidence:
@@ -157,6 +164,7 @@ Selection evidence:
 | 2026-12-13T15:37:14Z | [registry](evidence/wingriders-v2/20261213T153714Z-registry.json) | 0.1.1 | outstanding | README lacks docs link; README lacks example link; README lacks tools link; README lacks skill link |
 | 2026-12-13T15:37:14Z | [resolution](evidence/wingriders-v2/20261213T153714Z-resolution.json) | 0.1.1 | pass |  |
 | 2026-12-14T01:44:52Z | [clients](evidence/wingriders-v2/20261214T014452Z-clients.json) | 0.1.1 | pass |  |
+| 2026-12-14T11:29:29Z | [docs](evidence/wingriders-v2/20261214T112929Z-docs.json) | 0.1.1 | outstanding | dead link https://docs.txpipe.io/tx3/consuming/agents/wingriders-v2 (404) |
 
 <a id="dano-clmm"></a>
 ## Dano Finance
@@ -165,12 +173,11 @@ Team: Dano Finance (Danogo). Operation `swap_single_pool` on preprod, coordinate
 
 Outstanding:
 
-- docs: no evidence for 0.1.1 yet
-- tools: no evidence for 0.1.1 yet
-- registry: README lacks docs link
-- registry: README lacks example link
-- registry: README lacks tools link
-- registry: README lacks skill link
+- docs: dead link https://docs.txpipe.io/tx3/consuming/agents/dano-clmm (404)
+
+Notes (not outstanding):
+
+- registry: the release README does not yet carry the docs link, example link, tools link, skill link; the docs and tools evidence below gives them
 
 | Field | Value |
 |---|---|
@@ -193,6 +200,8 @@ Evidence:
 
 - resolution: [evidence/dano-clmm/20261213T153712Z-resolution.json](evidence/dano-clmm/20261213T153712Z-resolution.json) (2026-12-13T15:37:12Z)
 - clients: [evidence/dano-clmm/20261214T014505Z-clients.json](evidence/dano-clmm/20261214T014505Z-clients.json) (2026-12-14T01:45:05Z)
+- docs: [evidence/dano-clmm/20261214T112930Z-docs.json](evidence/dano-clmm/20261214T112930Z-docs.json) (2026-12-14T11:29:30Z); docs: https://docs.txpipe.io/tx3/consuming/agents/dano-clmm; example: https://docs.txpipe.io/tx3/consuming/agents/dano-clmm
+- tools: [tools-and-skills/README.md#dano-clmm](tools-and-skills/README.md#dano-clmm) (2026-12-14T09:57:12Z)
 - registry: [evidence/dano-clmm/20261213T153713Z-registry.json](evidence/dano-clmm/20261213T153713Z-registry.json) (2026-12-13T15:37:13Z)
 
 Selection evidence:
@@ -208,6 +217,7 @@ Selection evidence:
 | 2026-12-13T15:37:12Z | [resolution](evidence/dano-clmm/20261213T153712Z-resolution.json) | 0.1.1 | pass |  |
 | 2026-12-13T15:37:13Z | [registry](evidence/dano-clmm/20261213T153713Z-registry.json) | 0.1.1 | outstanding | README lacks docs link; README lacks example link; README lacks tools link; README lacks skill link |
 | 2026-12-14T01:45:05Z | [clients](evidence/dano-clmm/20261214T014505Z-clients.json) | 0.1.1 | pass |  |
+| 2026-12-14T11:29:30Z | [docs](evidence/dano-clmm/20261214T112930Z-docs.json) | 0.1.1 | outstanding | dead link https://docs.txpipe.io/tx3/consuming/agents/dano-clmm (404) |
 
 ## Baseline
 

@@ -21,6 +21,7 @@
       "operation": "place_exact_in_order",
       "network": "preprod",
       "coordinate": "open-tx3/minswap-v2",
+      "docs": {"docs_url": "https://docs.txpipe.io/tx3/consuming/agents/minswap-v2", "example_url": "https://docs.txpipe.io/tx3/consuming/agents/minswap-v2"},
       "selection": {
         "activity": {"value": "162,169 transactions (whole dapp) in the 30 days to 2026-11-15", "as_of": "2026-11-15", "source": "https://cardano.org/apps/leaderboard/"},
         "tvl": {"value": "about $11.7M", "as_of": "DefiLlama snapshots of 2026-11-23 to 2026-11-24", "source": "https://defillama.com/chain/cardano"},
@@ -47,6 +48,7 @@
       "operation": "place_swap_request",
       "network": "mainnet",
       "coordinate": "open-tx3/wingriders-v2",
+      "docs": {"docs_url": "https://docs.txpipe.io/tx3/consuming/agents/wingriders-v2", "example_url": "https://docs.txpipe.io/tx3/consuming/agents/wingriders-v2"},
       "selection": {
         "activity": {"value": "22,179 transactions (whole dapp) in the 30 days to 2026-11-15", "as_of": "2026-11-15", "source": "https://cardano.org/apps/leaderboard/"},
         "tvl": {"value": "about $0.71M", "as_of": "DefiLlama snapshots of 2026-11-23 to 2026-11-24", "source": "https://defillama.com/chain/cardano"},
@@ -60,6 +62,7 @@
       "operation": "swap_single_pool",
       "network": "preprod",
       "coordinate": "open-tx3/dano-clmm",
+      "docs": {"docs_url": "https://docs.txpipe.io/tx3/consuming/agents/dano-clmm", "example_url": "https://docs.txpipe.io/tx3/consuming/agents/dano-clmm"},
       "selection": {
         "activity": {"value": "28,350 transactions (whole dapp) in the 30 days to 2026-11-15", "as_of": "2026-11-15", "source": "https://cardano.org/apps/leaderboard/"},
         "tvl": {"gap": "no DefiLlama figure recorded in the 2026-11-23 to 2026-11-24 snapshots"},

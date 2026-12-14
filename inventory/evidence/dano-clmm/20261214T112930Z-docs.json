@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-14T11:29:30Z",
+  "docs_url": "https://docs.txpipe.io/tx3/consuming/agents/dano-clmm",
+  "example_url": "https://docs.txpipe.io/tx3/consuming/agents/dano-clmm",
+  "identity": {
+    "git_sha": "fac5120a02ba15c7394860cf8c8034326627d9ca",
+    "manifest_digest": "sha256:b282fff3a30997ff89e9e50dc05d30408c06d66418d97e2857a64ff499fa3823",
+    "name": "dano-clmm",
+    "network": "preprod",
+    "operation": "swap_single_pool",
+    "scope": "open-tx3",
+    "tii_digest": "sha256:d976d99a2cd1e5c4b9798ab576f82fb173d783e8374386274bc5902f2dd22c7d",
+    "version": "0.1.1"
+  },
+  "kind": "docs",
+  "links": [
+    {
+      "ok": false,
+      "status": 404,
+      "url": "https://docs.txpipe.io/tx3/consuming/agents/dano-clmm"
+    }
+  ],
+  "reason": "dead link https://docs.txpipe.io/tx3/consuming/agents/dano-clmm (404)",
+  "result": "outstanding"
+}

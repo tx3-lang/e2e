@@ -39,8 +39,8 @@ Evidence:
 
 - resolution: [evidence/swap/20261120T120000Z-resolution.json](evidence/swap/20261120T120000Z-resolution.json) (2026-11-20T12:00:00Z)
 - clients: [evidence/swap/20261120T110000Z-clients.json](evidence/swap/20261120T110000Z-clients.json) (2026-11-20T11:00:00Z)
-- docs: [evidence/swap/20261120T140000Z-docs.json](evidence/swap/20261120T140000Z-docs.json) (2026-11-20T14:00:00Z)
-- tools: [evidence/swap/20261120T150000Z-tools.json](evidence/swap/20261120T150000Z-tools.json) (2026-11-20T15:00:00Z)
+- docs: [evidence/swap/20261120T140000Z-docs.json](evidence/swap/20261120T140000Z-docs.json) (2026-11-20T14:00:00Z); docs: https://example.test/swap/docs; example: https://example.test/swap/docs/example
+- tools: [evidence/swap/20261120T150000Z-tools.json](evidence/swap/20261120T150000Z-tools.json) (2026-11-20T15:00:00Z); tools: https://example.test/swap/tools; skill: https://example.test/swap/skill
 - registry: [evidence/swap/20261120T130000Z-registry.json](evidence/swap/20261120T130000Z-registry.json) (2026-11-20T13:00:00Z)
 
 | Date | Kind | Version | Result | Diagnosis |
@@ -83,8 +83,8 @@ Evidence:
 
 - resolution: [evidence/lending/20261120T120000Z-resolution.json](evidence/lending/20261120T120000Z-resolution.json) (2026-11-20T12:00:00Z)
 - clients: [evidence/lending/20261120T110000Z-clients.json](evidence/lending/20261120T110000Z-clients.json) (2026-11-20T11:00:00Z)
-- docs: [evidence/lending/20261120T140000Z-docs.json](evidence/lending/20261120T140000Z-docs.json) (2026-11-20T14:00:00Z)
-- tools: [evidence/lending/20261120T150000Z-tools.json](evidence/lending/20261120T150000Z-tools.json) (2026-11-20T15:00:00Z)
+- docs: [evidence/lending/20261120T140000Z-docs.json](evidence/lending/20261120T140000Z-docs.json) (2026-11-20T14:00:00Z); docs: https://example.test/lending/docs; example: https://example.test/lending/docs/example
+- tools: [evidence/lending/20261120T150000Z-tools.json](evidence/lending/20261120T150000Z-tools.json) (2026-11-20T15:00:00Z); tools: https://example.test/lending/tools; skill: https://example.test/lending/skill
 - registry: [evidence/lending/20261120T130000Z-registry.json](evidence/lending/20261120T130000Z-registry.json) (2026-11-20T13:00:00Z)
 
 | Date | Kind | Version | Result | Diagnosis |

@@ -34,7 +34,11 @@ RELEASE_FIELDS = ("date", "source_tag", "source_url", "ci_run", "registry_url")
 LANGUAGE_FIELDS = ("runtime_package", "runtime_version", "tx3c_version", "trix_version", "run_url", "date")
 # The bundle links a release README carries, and the record kind that names each.
 LINKS = {"docs_url": "docs", "example_url": "docs", "tools_url": "tools", "skill_url": "tools"}
-LISTS = {"clients": ("languages",), "registry": ("checks", "links"), "resolution": ("checks",)}
+# The README checks of those links. A README that lacks them is noted, not outstanding: the row
+# itself links the docs and tools evidence, each verified on its own.
+README_LINKS = tuple(key.replace("_url", " link") for key in LINKS)
+DOCS_LINKS = ("docs_url", "example_url")
+LISTS = {"clients": ("languages",), "registry": ("checks", "links"), "resolution": ("checks",), "docs": ("links",)}
 FORBIDDEN_KEYS = {"headers", "api_key", "dmtr-api-key", "token", "secret", "password", "mnemonic", "env"}
 # Each network's public TRP and the public key trix ships for it.
 PUBLIC_TRP = {
@@ -170,26 +174,61 @@ def _client_gaps(rec, ident, cfg, current) -> list:
 
 
 def _docs_gaps(rec, ident, cfg, current) -> list:
-    return _result(rec) + [f"{k} missing" for k in ("docs_url", "example_url") if not rec.get(k)]
+    """The docs page and its example are recorded and each answered an HTTP readback."""
+    gaps = _result(rec) + [f"{k} missing" for k in DOCS_LINKS if not rec.get(k)]
+    answered = {link.get("url") for link in rec.get("links", []) if link.get("ok")}
+    if rec.get("result") == "pass":
+        gaps += [f"{k} not read back" for k in DOCS_LINKS if rec.get(k) and rec[k] not in answered]
+    return gaps
 
 
 def _tools_gaps(rec, ident, cfg, current) -> list:
+    if "fluent_row" in rec:
+        return _fluent_tools_gaps(rec["fluent_row"], ident)
     gaps = _result(rec) + [f"{k} missing" for k in ("tools_url", "skill_url", "verification_url") if not rec.get(k)]
     if rec.get("tool_operation") != ident["operation"]:
         gaps.append(f"tool operation {rec.get('tool_operation')} differs from {ident['operation']}")
     return gaps
 
 
+def _fluent_tools_gaps(fluent, ident) -> list:
+    """The tools item read from the tools-and-Skills inventory's row for the same release."""
+    ran = {"coordinate": fluent.get("coordinate"), "version": fluent.get("version"),
+           "manifest_digest": fluent.get("manifest_digest"), "tii_digest": fluent.get("tii_digest"),
+           "network": fluent.get("network"), "operation": fluent.get("operation")}
+    want = dict({k: ident[k] for k in ran if k in ident}, coordinate=f"{ident['scope']}/{ident['name']}")
+    other = [f"{k} {ran[k] or 'unstated'}" for k in ran if ran[k] != want[k]]
+    if fluent.get("status") != "complete":
+        return [f"tools-and-Skills row outstanding: {m}" for m in fluent.get("missing") or ["no reason recorded"]]
+    if other:
+        return [f"the tools-and-Skills row is for another release ({', '.join(other)})"]
+    return []
+
+
 def _registry_gaps(rec, ident, cfg, current) -> list:
     if rec.get("result") != "pass" and not rec.get("links_checked"):
         return _result(rec)  # the pull or a digest failed before any link was checked
-    gaps = [f"README lacks {c.get('effect')}" for c in rec.get("checks", []) if not c.get("passed")]
-    gaps += [f"dead link {link.get('url')} ({link.get('status')})" for link in rec.get("links", []) if not link.get("ok")]
-    checked = rec.get("links_checked") or {}
-    moved = [k for k, kind in LINKS.items() if current.get(kind, {}).get(k) and checked.get(k) != current[kind][k]]
-    if moved:
-        gaps.append(f"checked older links ({', '.join(moved)}); rerun the registry check for the current ones")
-    return gaps or _result(rec)
+    gaps = [f"README lacks {c.get('effect')}" for c in rec.get("checks", [])
+            if not c.get("passed") and c.get("effect") not in README_LINKS]
+    # The docs and tools links are verified by their own items; here only the release's own links count.
+    bundle = {url for url in (rec.get("links_checked") or {}).values() if url}
+    gaps += [f"dead link {link.get('url')} ({link.get('status')})" for link in rec.get("links", [])
+             if not link.get("ok") and link.get("url") not in bundle]
+    if gaps or rec.get("result") == "pass":
+        return gaps
+    # An outstanding result whose every reason is a bundle link is only a note.
+    noted = {f"README lacks {effect}" for effect in README_LINKS}
+    rest = [part for part in (rec.get("reason") or "").split("; ")
+            if part not in noted and not any(part.startswith(f"dead link {url} (") for url in bundle)]
+    return _result(rec) if rest else []
+
+
+def _registry_notes(rec) -> list:
+    """What the registry check found that does not hold the row back: the release README does not
+    carry the bundle links. The row gives them, each verified by its own evidence."""
+    lacking = [c.get("effect") for c in rec.get("checks", []) if not c.get("passed") and c.get("effect") in README_LINKS]
+    return [f"registry: the release README does not yet carry the {', '.join(lacking)}; "
+            "the docs and tools evidence below gives them"] if lacking else []
 
 
 GAPS = {
@@ -238,7 +277,21 @@ def _release_gaps(proto, recs, release) -> list:
     return gaps
 
 
-def build_row(cfg, baseline, proto, stored) -> dict:
+def fluent_tools_record(fluent, release) -> dict:
+    """The tools item from the tools-and-Skills inventory's row (`fluent_tools.py`), shaped as a
+    bundle record. Its evidence is the row, linked by anchor; nothing new is stored."""
+    if not fluent or not fluent.get("version") or release is None:
+        return {}
+    journey = fluent.get("journey") or {}
+    return {"kind": "tools", "date": journey.get("date"), "identity": identity_of(release),
+            "_file": f"tools-and-skills/README.md#{fluent['id']}", "fluent_row": fluent,
+            "tool": fluent.get("tool"), "skill_digest": fluent.get("skill_digest"),
+            "verification_url": journey.get("run_url")}
+
+
+def build_row(cfg, baseline, proto, stored, fluent=None) -> dict:
+    """`fluent` is the tools-and-Skills row for this protocol; it supplies the tools item when
+    no tools record of the inventory's own is stored for the release."""
     recs = joinable(stored)
     release = current_release(recs)
     ident = identity_of(release) if release else None
@@ -256,8 +309,10 @@ def build_row(cfg, baseline, proto, stored) -> dict:
         if any(e["coordinate"] == proto["coordinate"] for e in group["entries"]):
             missing.append(f"reconciliation: {proto['coordinate']} is already counted in {group['title']}")
 
-    evidence = {}
+    evidence, notes = {}, []
     current = {kind: latest(recs, kind, ident) for kind in BUNDLE} if ident else {}
+    if ident and not current["tools"]:
+        current["tools"] = fluent_tools_record(fluent, release)
     for kind in BUNDLE:
         if ident is None:
             missing.append(f"{kind}: waits on the release")
@@ -275,7 +330,12 @@ def build_row(cfg, baseline, proto, stored) -> dict:
                 missing.append(f"{kind}: no evidence for {ident['version']} yet")
             continue
         evidence[kind] = {"file": rec["_file"], "date": rec.get("date")}
+        links = {k: rec.get(k) for k in LINKS if LINKS[k] == kind and rec.get(k)}
+        if links:
+            evidence[kind]["links"] = links
         missing += [f"{kind}: {gap}" for gap in GAPS[kind](rec, ident, cfg, current)]
+        if kind == "registry":
+            notes += _registry_notes(rec)
 
     test_date = evidence.get("resolution", {}).get("date")
     period = cfg["milestone"]["period"]
@@ -294,6 +354,7 @@ def build_row(cfg, baseline, proto, stored) -> dict:
         "coordinate": proto["coordinate"],
         "status": "outstanding" if missing else "complete",
         "missing": missing,
+        "notes": notes,
         "identity": ident,
         "release": shown,
         "sign_off": (release.get("sign_off") or {}).get("status") if release else None,
@@ -367,6 +428,8 @@ def render_markdown(cfg, baseline, rows) -> str:
         out.append(f"Team: {r['team']}. Operation `{r['operation']}` on {r['network']}, coordinate `{r['coordinate']}`.")
         if r["missing"]:
             out += ["", "Outstanding:", ""] + [f"- {_cell(m)}" for m in r["missing"]]
+        if r.get("notes"):
+            out += ["", "Notes (not outstanding):", ""] + [f"- {_cell(n)}" for n in r["notes"]]
         if r["identity"]:
             out += ["", "| Field | Value |", "|---|---|"]
             out += [f"| {k} | `{_cell(v)}` |" for k, v in r["identity"].items() if v]
@@ -375,7 +438,9 @@ def render_markdown(cfg, baseline, rows) -> str:
             out.append(f"| sign-off | {r['sign_off'] or 'absent'} ({dated}receipt kept internally) |")
         if r["evidence"]:
             out += ["", "Evidence:", ""]
-            out += [f"- {kind}: [{e['file']}]({e['file']}) ({e['date']})" for kind, e in r["evidence"].items()]
+            out += [f"- {kind}: [{e['file']}]({e['file']}) ({e['date']})"
+                    + "".join(f"; {k.replace('_url', '')}: {u}" for k, u in (e.get("links") or {}).items())
+                    for kind, e in r["evidence"].items()]
         if r["selection"]:
             out += ["", "Selection evidence:", ""] + _selection_lines(r["selection"])
         if r["history"]:
@@ -401,10 +466,21 @@ def render(root: Path, check: bool = False) -> int:
     coordinates = [p["coordinate"] for p in cfg["protocols"]]
     if len(set(ids)) != len(ids) or len(set(coordinates)) != len(coordinates):
         raise SystemExit("protocols.json lists a protocol id or coordinate twice; each identity counts once")
-    rows = [build_row(cfg, baseline, p, records(root, p["id"])) for p in cfg["protocols"]]
+    fluent = fluent_rows(root)
+    rows = [build_row(cfg, baseline, p, records(root, p["id"]), fluent.get(p["id"])) for p in cfg["protocols"]]
     files = {root / "rows" / f"{r['id']}.json": dump(r) for r in rows}
     files[root / "README.md"] = render_markdown(cfg, baseline, rows)
     return sync(root, files, check)
+
+
+def fluent_rows(root: Path) -> dict:
+    """The tools-and-Skills inventory's rows, joined from its evidence as its own render does."""
+    tools_root = root / "tools-and-skills"
+    if not (tools_root / "protocols.json").exists():
+        return {}
+    import fluent_tools  # noqa: PLC0415 - fluent_tools imports this module
+    cfg = load(tools_root / "protocols.json")
+    return {p["id"]: fluent_tools.build_row(cfg, p, records(tools_root, p["id"])) for p in cfg["protocols"]}
 
 
 def sync(root: Path, files: dict, check: bool = False) -> int:
@@ -845,6 +921,21 @@ def registry_record(spec, readme: str, date: str, get=fetch, error=None) -> dict
     return rec
 
 
+def docs_record(proto: dict, date: str, get=fetch) -> dict:
+    """Read back the protocol's docs page and worked example (`docs` in protocols.json).
+    Both must answer for a pass; a page not live yet is recorded as outstanding with its status."""
+    links = {k: (proto.get("docs") or {}).get(k) for k in DOCS_LINKS}
+    if not all(links.values()):
+        raise SystemExit(f"{proto['id']}: protocols.json names no docs_url and example_url")
+    results = [dict(url=url, **get(url)) for url in sorted(set(links.values()))]
+    rec = {"kind": "docs", "date": date, **links, "links": results}
+    dead = [f"dead link {r['url']} ({r['status']})" for r in results if not r["ok"]]
+    rec["result"] = "outstanding" if dead else "pass"
+    if dead:
+        rec["reason"] = "; ".join(dead)
+    return rec
+
+
 # --- command line -----------------------------------------------------------
 
 
@@ -905,6 +996,11 @@ def main(argv=None) -> int:
     sub.choices["resolution"].add_argument("--response", action="append", default=[])
     sub.choices["resolution"].add_argument("--attempts", type=int, help="times the request pair was sent")
     sub.choices["registry"].add_argument("--readme")
+    cmd = sub.add_parser("docs", help="read back the docs page and example; store the record and render, "
+                                      "or with --out write docs.json there")
+    cmd.add_argument("--protocol", required=True)
+    cmd.add_argument("--out", type=Path)
+    cmd.add_argument("--date", default=None)
     args = parser.parse_args(argv)
 
     if getattr(args, "protocol", None) is not None:
@@ -942,6 +1038,20 @@ def main(argv=None) -> int:
             raise SystemExit(f"{args.protocol}: no example inputs for version {spec['identity']['version']}")
         print(dump(spec["inputs"]), end="")
         return 0
+    if args.command == "docs":
+        proto = next(p for p in load(args.root / "protocols.json")["protocols"] if p["id"] == args.protocol)
+        if not proto.get("docs"):
+            print(f"{args.protocol}: no docs page named in protocols.json; nothing to read back")
+            return 0
+        rec = docs_record(proto, args.date or now())
+        if args.out:
+            args.out.mkdir(parents=True, exist_ok=True)
+            (args.out / "docs.json").write_text(dump(rec))
+        else:
+            print(add_record(args.root, args.protocol, rec).relative_to(args.root))
+            render(args.root)
+        print(f"docs: {rec['result']}" + (f" ({rec['reason']})" if rec.get("reason") else ""))
+        return 0 if rec["result"] == "pass" else 1
     if args.command == "request":
         print(dump(build_request(load(args.tii), load(args.spec))), end="")
         return 0

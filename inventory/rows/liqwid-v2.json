@@ -1,6 +1,11 @@
 {
   "coordinate": "open-tx3/liqwid-v2",
-  "evidence": {},
+  "evidence": {
+    "tools": {
+      "date": "2026-12-14T09:57:10Z",
+      "file": "tools-and-skills/README.md#liqwid-v2"
+    }
+  },
   "history": [
     {
       "date": "2026-12-10T14:30:00Z",
@@ -34,10 +39,11 @@
     "resolution: no evidence for 0.1.1 yet",
     "clients: no evidence for 0.1.1 yet",
     "docs: no evidence for 0.1.1 yet",
-    "tools: no evidence for 0.1.1 yet",
+    "tools: tools-and-Skills row outstanding: operation prepared (expected prepared_unsigned, got tool error invalid_arguments: invalid arguments: deployment-bound value cannot be overridden)",
     "registry: no evidence for 0.1.1 yet"
   ],
   "network": "preview",
+  "notes": [],
   "operation": "supply_ada",
   "protocol": "Liqwid V2",
   "release": {
