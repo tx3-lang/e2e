@@ -4,6 +4,14 @@
     "clients": {
       "date": "2026-12-14T01:44:52Z",
       "file": "evidence/wingriders-v2/20261214T014452Z-clients.json"
+    },
+    "registry": {
+      "date": "2026-12-13T15:37:14Z",
+      "file": "evidence/wingriders-v2/20261213T153714Z-registry.json"
+    },
+    "resolution": {
+      "date": "2026-12-13T15:37:14Z",
+      "file": "evidence/wingriders-v2/20261213T153714Z-resolution.json"
     }
   },
   "history": [
@@ -22,6 +30,22 @@
       "reason": null,
       "result": "new",
       "version": null
+    },
+    {
+      "date": "2026-12-13T15:37:14Z",
+      "file": "evidence/wingriders-v2/20261213T153714Z-registry.json",
+      "kind": "registry",
+      "reason": "README lacks docs link; README lacks example link; README lacks tools link; README lacks skill link",
+      "result": "outstanding",
+      "version": "0.1.1"
+    },
+    {
+      "date": "2026-12-13T15:37:14Z",
+      "file": "evidence/wingriders-v2/20261213T153714Z-resolution.json",
+      "kind": "resolution",
+      "reason": null,
+      "result": "pass",
+      "version": "0.1.1"
     },
     {
       "date": "2026-12-14T01:44:52Z",
@@ -44,10 +68,12 @@
     "version": "0.1.1"
   },
   "missing": [
-    "resolution: no evidence for 0.1.1 yet",
     "docs: no evidence for 0.1.1 yet",
     "tools: no evidence for 0.1.1 yet",
-    "registry: no evidence for 0.1.1 yet"
+    "registry: README lacks docs link",
+    "registry: README lacks example link",
+    "registry: README lacks tools link",
+    "registry: README lacks skill link"
   ],
   "network": "mainnet",
   "operation": "place_swap_request",
@@ -80,6 +106,6 @@
   "sign_off_date": "2026-12-10",
   "status": "outstanding",
   "team": "WingRiders",
-  "test_date": null,
-  "within_period": null
+  "test_date": "2026-12-13T15:37:14Z",
+  "within_period": false
 }
