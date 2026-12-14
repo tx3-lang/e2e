@@ -399,6 +399,106 @@ class Registry(http.server.BaseHTTPRequestHandler):
         pass
 
 
+class Pages(http.server.BaseHTTPRequestHandler):
+    def do_GET(self):
+        if self.path.startswith("/moved"):  # how tx3.land answers an unknown protocol page
+            self.send_response(302)
+            self.send_header("Location", "/ok")
+        elif self.path.startswith("/slash") and not self.path.endswith("/"):
+            self.send_response(301)
+            self.send_header("Location", self.path + "/")
+        else:
+            self.send_response(200 if self.path.startswith(("/ok", "/slash")) else 404)
+        self.end_headers()
+
+    def log_message(self, *args):
+        pass
+
+
+class Links(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.server = http.server.HTTPServer(("127.0.0.1", 0), Pages)
+        threading.Thread(target=cls.server.serve_forever, daemon=True).start()
+        cls.base = f"http://127.0.0.1:{cls.server.server_port}"
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.server.shutdown()
+        cls.server.server_close()
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self.tmp.name)
+        (self.root / "evidence" / "transfer").mkdir(parents=True)
+        (self.root / "evidence" / "transfer" / "kept-tools.json").write_text("{}")
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def readme(self, registry="/ok/registry", record="evidence/transfer/kept-tools.json"):
+        (self.root / "README.md").write_text("\n".join([
+            "| [Transfer](#transfer) | `open-tx3/transfer:0.1.1` | `transfer` | preprod | complete | - |",
+            "| Field | Value |", "|---|---|",
+            f"| registry | {self.base}{registry} |",
+            f"| registration | {self.base}/ok/registration |",
+            f"| self-hosting | {self.base}/ok/self-hosting |",
+            "| hosted endpoint | https://fluent.example.invalid/mcp |",
+            f"| journey record | {record} |",
+            f"| run | {self.base}/ok/run |",
+            f"| [2026-12-13T18:58:08Z]({record}) | 0.1.1 | pass |  |", ""]))
+
+    def check(self):
+        summary = self.root / "summary.md"
+        with contextlib.redirect_stdout(io.StringIO()):
+            code = fluent_tools.main(["--root", str(self.root), "links", "--summary", str(summary)])
+        return code, summary.read_text()
+
+    def test_it_checks_the_link_fields_and_records_not_anchors_or_the_mcp_endpoint(self):
+        self.readme()
+        links = fluent_tools.readme_links((self.root / "README.md").read_text())
+        self.assertEqual(links, ["evidence/transfer/kept-tools.json"] + sorted(
+            f"{self.base}/ok/{k}" for k in ("registry", "registration", "self-hosting", "run")))
+
+    def test_every_link_answers(self):
+        self.readme()
+        code, summary = self.check()
+        self.assertEqual(code, 0)
+        self.assertIn("5 of 5 links answer.", summary)
+
+    def test_a_dead_page_fails_the_check(self):
+        self.readme(registry="/gone/registry")
+        code, summary = self.check()
+        self.assertEqual(code, 1)
+        self.assertIn("4 of 5 links answer.", summary)
+        self.assertIn(f"| {self.base}/gone/registry | broken: 404 |", summary.splitlines()[6], "broken links come first")
+
+    def test_a_redirect_to_another_page_fails_the_check(self):
+        self.readme(registry="/moved/registry")
+        code, summary = self.check()
+        self.assertEqual(code, 1)
+        self.assertIn("4 of 5 links answer.", summary)
+        self.assertIn(f"| {self.base}/moved/registry | broken: 302 redirect to {self.base}/ok |", summary)
+
+    def test_a_redirect_to_the_same_page_answers(self):
+        self.readme(registry="/slash/registry")
+        code, summary = self.check()
+        self.assertEqual(code, 0)
+        self.assertIn(f"| {self.base}/slash/registry | 200 |", summary)
+
+    def test_a_missing_record_fails_the_check(self):
+        self.readme(record="evidence/transfer/lost-tools.json")
+        code, summary = self.check()
+        self.assertEqual(code, 1)
+        self.assertIn("| evidence/transfer/lost-tools.json | broken: missing file |", summary)
+
+    def test_a_readme_without_links_fails_the_check(self):
+        (self.root / "README.md").write_text("# Empty\n")
+        code, summary = self.check()
+        self.assertEqual(code, 1)
+        self.assertIn("No links found.", summary)
+
+
 FAKE_SERVER = """import json, shutil, sys
 # Replays a recorded MCP conversation: each request gets the next recorded answer, under its own id.
 replies = [e["response"] for e in json.load(open(sys.argv[1]))]

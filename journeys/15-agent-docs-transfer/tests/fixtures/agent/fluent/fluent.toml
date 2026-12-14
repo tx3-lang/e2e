@@ -1,0 +1,9 @@
+[registrations]
+dir = "/data/registrations"
+
+[networks.preprod]
+trp_url = "https://cardano-preprod.trp-m1.demeter.run"
+trp_api_key_env = "TRP_PREPROD_API_KEY"
+
+[auth]
+mode = "none"

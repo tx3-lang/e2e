@@ -1,0 +1,50 @@
+name: Agent docs journey
+
+# Offline checks of journey 15: its verifier against fixture transcripts, and
+# that the journey skips green unless a developer opts in. The journey itself
+# runs only on a developer machine (journeys/15-agent-docs-transfer/README.md).
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'journeys/15-agent-docs-transfer/**'
+      - 'inventory/lib/**'
+      - 'lib/**'
+      - '.github/workflows/agent-docs-journey.yml'
+  pull_request:
+    paths:
+      - 'journeys/15-agent-docs-transfer/**'
+      - 'inventory/lib/**'
+      - 'lib/**'
+      - '.github/workflows/agent-docs-journey.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verifier:
+    name: verifier (offline)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verifier tests
+        run: python3 -m unittest discover -s journeys/15-agent-docs-transfer/tests -v
+      - name: The journey parses and skips green without AGENT_DOCS_JOURNEY
+        run: |
+          bash -n journeys/15-agent-docs-transfer/journey.sh
+          out="$(E2E_LIB="${PWD}/lib/common.sh" bash journeys/15-agent-docs-transfer/journey.sh)"
+          echo "${out}"
+          grep -q 'AGENT_DOCS_JOURNEY is not 1' <<< "${out}"
+      - name: The journey refuses a relative AGENT_DOCS_OUT before it creates anything
+        run: |
+          repo="${PWD}"; stub="$(mktemp -d)"; run="$(mktemp -d)"
+          printf '#!/bin/sh\nexit 0\n' > "${stub}/claude"; chmod +x "${stub}/claude"
+          if out="$(cd "${run}" && PATH="${stub}:${PATH}" AGENT_DOCS_JOURNEY=1 AGENT_DOCS_OUT=out/run1 \
+              E2E_LIB="${repo}/lib/common.sh" bash "${repo}/journeys/15-agent-docs-transfer/journey.sh" 2>&1)"; then
+            echo "${out}"; echo "the journey ran with a relative AGENT_DOCS_OUT"; exit 1
+          fi
+          echo "${out}"
+          grep -q 'AGENT_DOCS_OUT must be an absolute path' <<< "${out}"
+          if [[ -n "$(ls -A "${run}")" ]]; then ls -A "${run}"; echo "the journey created files"; exit 1; fi

@@ -1,0 +1,302 @@
+{
+  "attempts": 1,
+  "cbor": "cbor/3cd7d23a0c85406b1f72198fe10f01747e1ffb886765e85031f2431e46f6087b.hex",
+  "cbor_bytes": 425,
+  "checks": [
+    {
+      "actual": "3cd7d23a0c85406b1f72198fe10f01747e1ffb886765e85031f2431e46f6087b",
+      "effect": "hash the endpoint returned",
+      "expected": "3cd7d23a0c85406b1f72198fe10f01747e1ffb886765e85031f2431e46f6087b",
+      "passed": true
+    },
+    {
+      "actual": "mainnet",
+      "effect": "network",
+      "expected": "mainnet",
+      "passed": true
+    },
+    {
+      "actual": 1,
+      "effect": "body network id",
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "actual": "71692fcab70aa1574a340333b401fe2452222fd4a11a6227f1e61dba",
+      "effect": "owner signs",
+      "expected": "71692fcab70aa1574a340333b401fe2452222fd4a11a6227f1e61dba",
+      "passed": true
+    },
+    {
+      "actual": "addr1w8qnfkpe5e99m7umz4vxnmelxs5qw5dxytmfjk964rla98q605wte",
+      "effect": "swap request: address",
+      "expected": "addr1w8qnfkpe5e99m7umz4vxnmelxs5qw5dxytmfjk964rla98q605wte",
+      "passed": true
+    },
+    {
+      "actual": 256000000,
+      "effect": "swap request: lovelace = agent fee + offered + oil",
+      "expected": 256000000,
+      "passed": true
+    },
+    {
+      "actual": {},
+      "effect": "swap request: assets",
+      "expected": {},
+      "passed": true
+    },
+    {
+      "actual": 2000000,
+      "effect": "swap request: oil",
+      "expected": 2000000,
+      "passed": true
+    },
+    {
+      "actual": "71692fcab70aa1574a340333b401fe2452222fd4a11a6227f1e61dba",
+      "effect": "swap request: beneficiary payment key",
+      "expected": "71692fcab70aa1574a340333b401fe2452222fd4a11a6227f1e61dba",
+      "passed": true
+    },
+    {
+      "actual": "513afdfa631a0e6c5709380006fde366f8b5b24e49866f615971d9df",
+      "effect": "swap request: beneficiary stake key",
+      "expected": "513afdfa631a0e6c5709380006fde366f8b5b24e49866f615971d9df",
+      "passed": true
+    },
+    {
+      "actual": "71692fcab70aa1574a340333b401fe2452222fd4a11a6227f1e61dba",
+      "effect": "swap request: owner payment key",
+      "expected": "71692fcab70aa1574a340333b401fe2452222fd4a11a6227f1e61dba",
+      "passed": true
+    },
+    {
+      "actual": "513afdfa631a0e6c5709380006fde366f8b5b24e49866f615971d9df",
+      "effect": "swap request: owner stake key",
+      "expected": "513afdfa631a0e6c5709380006fde366f8b5b24e49866f615971d9df",
+      "passed": true
+    },
+    {
+      "actual": 0,
+      "effect": "swap request: compensation datum type: none",
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "actual": 1801353600000,
+      "effect": "swap request: deadline (POSIX ms)",
+      "expected": 1801353600000,
+      "passed": true
+    },
+    {
+      "actual": "",
+      "effect": "swap request: asset A: ADA policy",
+      "expected": "",
+      "passed": true
+    },
+    {
+      "actual": "",
+      "effect": "swap request: asset A: ADA name",
+      "expected": "",
+      "passed": true
+    },
+    {
+      "actual": "279c909f348e533da5808898f87f9a14bb2c3dfbbacccd631d927a3f",
+      "effect": "swap request: asset B: SNEK policy",
+      "expected": "279c909f348e533da5808898f87f9a14bb2c3dfbbacccd631d927a3f",
+      "passed": true
+    },
+    {
+      "actual": "534e454b",
+      "effect": "swap request: asset B: SNEK name",
+      "expected": "534e454b",
+      "passed": true
+    },
+    {
+      "actual": 0,
+      "effect": "swap request: action: swap A to B",
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "actual": 87974,
+      "effect": "swap request: minimum SNEK wanted",
+      "expected": 87974,
+      "passed": true
+    },
+    {
+      "actual": 1,
+      "effect": "swap request: A scale",
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "actual": 1,
+      "effect": "swap request: B scale",
+      "expected": 1,
+      "passed": true
+    }
+  ],
+  "date": "2026-12-13T15:37:14Z",
+  "endpoint": "https://cardano-mainnet.trp-m1.demeter.run",
+  "identity": {
+    "git_sha": "8df0a3a4ef29c36cb670a0c1bad158d0098fddfb",
+    "manifest_digest": "sha256:81e7cfbdad9e61df477b71d2825e27d9089c1bf11a78a3fa0551a87dbccfeb5e",
+    "name": "wingriders-v2",
+    "network": "mainnet",
+    "operation": "place_swap_request",
+    "scope": "open-tx3",
+    "tii_digest": "sha256:b69e249d79556ddd30feba75c5d0cf3cf8c034eb08ecd79fd6414266f85d3b1f",
+    "version": "0.1.1"
+  },
+  "inputs": {
+    "deadline_ms": 1801353600000,
+    "min_receive": 87974,
+    "offer_lovelace": 252000000,
+    "owner": "addr1q9ckjt72ku92z462xspn8dqplcj9yg306js35c3878npmwj38t7l5cc6pek9wzfcqqr0mcmxlz6mynjfsehkzkt3m80s7u8zm9",
+    "owner_pkh": "71692fcab70aa1574a340333b401fe2452222fd4a11a6227f1e61dba",
+    "owner_stake_key": "513afdfa631a0e6c5709380006fde366f8b5b24e49866f615971d9df"
+  },
+  "kind": "resolution",
+  "profile": "mainnet",
+  "reproducible": true,
+  "result": "pass",
+  "summary": {
+    "fee": 1674081,
+    "inputs": [
+      "cfee29292a13e828cecc86091eea02f22de9d280124f911fdb7571b308a6743f#1"
+    ],
+    "mint": {},
+    "network_id": 1,
+    "outputs": [
+      {
+        "address": "addr1w8qnfkpe5e99m7umz4vxnmelxs5qw5dxytmfjk964rla98q605wte",
+        "assets": {},
+        "datum": {
+          "constructor": 0,
+          "fields": [
+            {
+              "int": 2000000
+            },
+            {
+              "constructor": 0,
+              "fields": [
+                {
+                  "constructor": 0,
+                  "fields": [
+                    {
+                      "bytes": "71692fcab70aa1574a340333b401fe2452222fd4a11a6227f1e61dba"
+                    }
+                  ]
+                },
+                {
+                  "constructor": 0,
+                  "fields": [
+                    {
+                      "constructor": 0,
+                      "fields": [
+                        {
+                          "constructor": 0,
+                          "fields": [
+                            {
+                              "bytes": "513afdfa631a0e6c5709380006fde366f8b5b24e49866f615971d9df"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "constructor": 0,
+              "fields": [
+                {
+                  "constructor": 0,
+                  "fields": [
+                    {
+                      "bytes": "71692fcab70aa1574a340333b401fe2452222fd4a11a6227f1e61dba"
+                    }
+                  ]
+                },
+                {
+                  "constructor": 0,
+                  "fields": [
+                    {
+                      "constructor": 0,
+                      "fields": [
+                        {
+                          "constructor": 0,
+                          "fields": [
+                            {
+                              "bytes": "513afdfa631a0e6c5709380006fde366f8b5b24e49866f615971d9df"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "list": []
+            },
+            {
+              "constructor": 0,
+              "fields": []
+            },
+            {
+              "int": 1801353600000
+            },
+            {
+              "bytes": ""
+            },
+            {
+              "bytes": ""
+            },
+            {
+              "bytes": "279c909f348e533da5808898f87f9a14bb2c3dfbbacccd631d927a3f"
+            },
+            {
+              "bytes": "534e454b"
+            },
+            {
+              "constructor": 0,
+              "fields": [
+                {
+                  "constructor": 0,
+                  "fields": []
+                },
+                {
+                  "int": 87974
+                }
+              ]
+            },
+            {
+              "int": 1
+            },
+            {
+              "int": 1
+            }
+          ]
+        },
+        "lovelace": 256000000
+      },
+      {
+        "address": "addr1q9ckjt72ku92z462xspn8dqplcj9yg306js35c3878npmwj38t7l5cc6pek9wzfcqqr0mcmxlz6mynjfsehkzkt3m80s7u8zm9",
+        "assets": {},
+        "lovelace": 13684610
+      }
+    ],
+    "reference_inputs": [],
+    "required_signers": [
+      "71692fcab70aa1574a340333b401fe2452222fd4a11a6227f1e61dba"
+    ],
+    "ttl": null,
+    "tx_hash": "3cd7d23a0c85406b1f72198fe10f01747e1ffb886765e85031f2431e46f6087b",
+    "validity_start": null
+  },
+  "tx_hash": "3cd7d23a0c85406b1f72198fe10f01747e1ffb886765e85031f2431e46f6087b",
+  "verdict": "match"
+}

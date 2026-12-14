@@ -1,0 +1,96 @@
+{
+  "checks": [
+    {
+      "effect": "version",
+      "expected": "0.1.1",
+      "passed": true
+    },
+    {
+      "effect": "go package reference",
+      "expected": "github.com/tx3-lang/go-sdk",
+      "passed": true
+    },
+    {
+      "effect": "java package reference",
+      "expected": "land.tx3:tx3-sdk",
+      "passed": true
+    },
+    {
+      "effect": "python package reference",
+      "expected": "pypi.org/project/tx3-sdk",
+      "passed": true
+    },
+    {
+      "effect": "rust package reference",
+      "expected": "crates.io/crates/tx3-sdk",
+      "passed": true
+    },
+    {
+      "effect": "swift package reference",
+      "expected": "github.com/tx3-lang/swift-sdk",
+      "passed": true
+    },
+    {
+      "effect": "typescript package reference",
+      "expected": "npmjs.com/package/tx3-sdk",
+      "passed": true
+    },
+    {
+      "effect": "docs link",
+      "expected": null,
+      "passed": false
+    },
+    {
+      "effect": "example link",
+      "expected": null,
+      "passed": false
+    },
+    {
+      "effect": "tools link",
+      "expected": null,
+      "passed": false
+    },
+    {
+      "effect": "skill link",
+      "expected": null,
+      "passed": false
+    }
+  ],
+  "date": "2026-12-13T15:37:14Z",
+  "identity": {
+    "git_sha": "8df0a3a4ef29c36cb670a0c1bad158d0098fddfb",
+    "manifest_digest": "sha256:81e7cfbdad9e61df477b71d2825e27d9089c1bf11a78a3fa0551a87dbccfeb5e",
+    "name": "wingriders-v2",
+    "network": "mainnet",
+    "operation": "place_swap_request",
+    "scope": "open-tx3",
+    "tii_digest": "sha256:b69e249d79556ddd30feba75c5d0cf3cf8c034eb08ecd79fd6414266f85d3b1f",
+    "version": "0.1.1"
+  },
+  "kind": "registry",
+  "links": [
+    {
+      "ok": true,
+      "status": 200,
+      "url": "https://github.com/open-tx3/wingriders-protocols/actions/runs/48568664826"
+    },
+    {
+      "ok": true,
+      "status": 200,
+      "url": "https://github.com/open-tx3/wingriders-protocols/tree/v0.1.1/wingriders-v2"
+    },
+    {
+      "ok": true,
+      "status": 200,
+      "url": "https://tx3.land/protocol/open-tx3/wingriders-v2"
+    }
+  ],
+  "links_checked": {
+    "docs_url": null,
+    "example_url": null,
+    "skill_url": null,
+    "tools_url": null
+  },
+  "reason": "README lacks docs link; README lacks example link; README lacks tools link; README lacks skill link",
+  "result": "outstanding"
+}

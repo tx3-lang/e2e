@@ -6,8 +6,8 @@ name: Fluent tools
 # of one tx3-fluent ref with that protocol's deployment selected, and the
 # journey lists the tools, reads the skill and prepares the documented
 # operation. Only the publish job can write: it stores the records under
-# inventory/tools-and-skills/evidence/, re-renders the inventory and opens the
-# PR. See journeys/14-fluent-tools/README.md.
+# inventory/tools-and-skills/evidence/, re-renders the inventory, checks its
+# links and opens the PR. See journeys/14-fluent-tools/README.md.
 
 on:
   workflow_dispatch:
@@ -126,6 +126,14 @@ jobs:
       - name: Store the records and render
         run: python3 inventory/lib/fluent_tools.py ingest "$RUNNER_TEMP"/records/*/
 
+      # The re-rendered README's registry, registration, self-hosting, run and
+      # record links must answer. The result goes in the run summary; a broken
+      # link fails the run after the evidence PR is open.
+      - name: Check the inventory's links
+        id: links
+        continue-on-error: true
+        run: python3 inventory/lib/fluent_tools.py links --summary "$GITHUB_STEP_SUMMARY"
+
       - name: Open the evidence PR
         env:
           GH_TOKEN: ${{ github.token }}
@@ -155,3 +163,9 @@ jobs:
               print(f"::error::{pid} stays outstanding: {reason}")
           sys.exit(1 if bad else 0)
           EOF
+
+      - name: Fail the run when an inventory link is broken
+        if: ${{ !cancelled() && steps.links.outcome == 'failure' }}
+        run: |
+          echo "::error::the tools-and-Skills inventory has broken links; the run summary lists them"
+          exit 1

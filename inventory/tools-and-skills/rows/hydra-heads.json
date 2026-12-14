@@ -1,13 +1,20 @@
 {
   "coordinate": "open-tx3/hydra-heads",
   "diagnostic": null,
-  "fluent_image": "ghcr.io/tx3-lang/tx3-fluent:v0.2.0",
-  "fluent_image_digest": "ghcr.io/tx3-lang/tx3-fluent@sha256:49fad0ce59c42b0ade1cbc6e413a95f2079820f3718f0b9c5f5b1eb381193dfa",
-  "fluent_ref": "v0.2.0",
+  "fluent_image": "ghcr.io/tx3-lang/tx3-fluent:v0.2.1",
+  "fluent_image_digest": "ghcr.io/tx3-lang/tx3-fluent@sha256:d453c788112cdfb3e0dcfbb091ce205d269c95be8dc2fa145d709bfb1219ab8d",
+  "fluent_ref": "v0.2.1",
   "history": [
     {
       "date": "2026-12-12T19:39:19Z",
       "file": "evidence/hydra-heads/20261212T193919Z-tools.json",
+      "reason": "operation prepared (expected prepared_unsigned, got tool error invalid_arguments: invalid arguments: \"commitscript\" is a required property (2 more))",
+      "result": "outstanding",
+      "version": "0.0.1"
+    },
+    {
+      "date": "2026-12-13T18:58:08Z",
+      "file": "evidence/hydra-heads/20261213T185808Z-tools.json",
       "reason": "operation prepared (expected prepared_unsigned, got tool error invalid_arguments: invalid arguments: \"commitscript\" is a required property (2 more))",
       "result": "outstanding",
       "version": "0.0.1"
@@ -16,9 +23,9 @@
   "hosted_endpoint": "https://fluent.tx3.land/mcp",
   "id": "hydra-heads",
   "journey": {
-    "date": "2026-12-12T19:39:19Z",
-    "file": "evidence/hydra-heads/20261212T193919Z-tools.json",
-    "run_url": "https://github.com/tx3-lang/e2e/actions/runs/49017376764"
+    "date": "2026-12-13T18:58:08Z",
+    "file": "evidence/hydra-heads/20261213T185808Z-tools.json",
+    "run_url": "https://github.com/tx3-lang/e2e/actions/runs/49150098122"
   },
   "manifest_digest": "sha256:87f07720dec491bf08dc1a6838f699f98e04f0c6e31ec18299f056c64cdb230b",
   "missing": [
@@ -27,9 +34,9 @@
   "network": "preprod",
   "operation": "deposit",
   "protocol": "Hydra Heads",
-  "registration_url": "https://github.com/tx3-lang/tx3-fluent/tree/8b9c91eba3fc9f4498837a86e6671d0a49f77388/deploy/hosted/registrations/hydra_heads",
+  "registration_url": "https://github.com/tx3-lang/tx3-fluent/tree/0a3771382a3b4a51c85898ef286d454dd01c669d/deploy/hosted/registrations/hydra_heads",
   "registry_url": "https://tx3.land/protocol/open-tx3/hydra-heads",
-  "self_hosting_url": "https://github.com/tx3-lang/tx3-fluent/blob/8b9c91eba3fc9f4498837a86e6671d0a49f77388/docs/self-hosting.md",
+  "self_hosting_url": "https://github.com/tx3-lang/tx3-fluent/blob/0a3771382a3b4a51c85898ef286d454dd01c669d/docs/self-hosting.md",
   "skill_digest": "sha256:9b45bf56df36463d209c9b3ade8bac60048d1bc4d050631cffb88e9932daf0e7",
   "status": "outstanding",
   "tii_digest": "sha256:5e353f69e5c77d835a1b695935cc7751186d5951bd9ff3e2f5947b54ff7731f8",

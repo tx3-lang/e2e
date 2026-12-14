@@ -1,21 +1,28 @@
 {
   "coordinate": "open-tx3/transfer",
   "diagnostic": {
-    "actionable": false,
-    "code": "resolver_unavailable",
+    "actionable": true,
+    "code": "insufficient_funds",
     "details": {
-      "network": "preprod"
+      "input": "source",
+      "query": {
+        "has_address": true,
+        "refs": 0
+      },
+      "search_space": {
+        "matched": 0
+      }
     },
     "inputs": {
       "quantity": 2000000,
       "receiver": "addr_test1qpwms9gqr76nar77cja9yq6dl44zdn3wflmd96h4wp3ae9yzg29hdhjxjuf3jpgqq2df60v0aq63dn96ey9mh6njcatsdynmak",
       "sender": "addr_test1vqhhz5yu4gwls7fn7hgqw7704evrd7ch86nuh06f7r0xe7sck59qg"
     },
-    "message": "the resolver for network preprod is unavailable"
+    "message": "insufficient funds: input `source` needs at least 2000000 lovelace (2 ADA) plus fees; fund the address or lower the amount"
   },
-  "fluent_image": "ghcr.io/tx3-lang/tx3-fluent:v0.2.0",
-  "fluent_image_digest": "ghcr.io/tx3-lang/tx3-fluent@sha256:49fad0ce59c42b0ade1cbc6e413a95f2079820f3718f0b9c5f5b1eb381193dfa",
-  "fluent_ref": "v0.2.0",
+  "fluent_image": "ghcr.io/tx3-lang/tx3-fluent:v0.2.1",
+  "fluent_image_digest": "ghcr.io/tx3-lang/tx3-fluent@sha256:d453c788112cdfb3e0dcfbb091ce205d269c95be8dc2fa145d709bfb1219ab8d",
+  "fluent_ref": "v0.2.1",
   "history": [
     {
       "date": "2026-12-12T19:39:19Z",
@@ -23,27 +30,32 @@
       "reason": "insufficient funds named with the shortfall and what to do (expected actionable, got opaque: tool error resolver_unavailable: the resolver for network preprod is unavailable)",
       "result": "outstanding",
       "version": "0.1.1"
+    },
+    {
+      "date": "2026-12-13T18:58:08Z",
+      "file": "evidence/transfer/20261213T185808Z-tools.json",
+      "reason": null,
+      "result": "pass",
+      "version": "0.1.1"
     }
   ],
   "hosted_endpoint": "https://fluent.tx3.land/mcp",
   "id": "transfer",
   "journey": {
-    "date": "2026-12-12T19:39:19Z",
-    "file": "evidence/transfer/20261212T193919Z-tools.json",
-    "run_url": "https://github.com/tx3-lang/e2e/actions/runs/49017376764"
+    "date": "2026-12-13T18:58:08Z",
+    "file": "evidence/transfer/20261213T185808Z-tools.json",
+    "run_url": "https://github.com/tx3-lang/e2e/actions/runs/49150098122"
   },
   "manifest_digest": "sha256:8d0f5230c24c8d2c88b7dc7d37ccd643dc60e6c589d7a2d495ed84b3b04cf46a",
-  "missing": [
-    "insufficient funds named with the shortfall and what to do (expected actionable, got opaque: tool error resolver_unavailable: the resolver for network preprod is unavailable)"
-  ],
+  "missing": [],
   "network": "preprod",
   "operation": "transfer",
   "protocol": "Transfer",
-  "registration_url": "https://github.com/tx3-lang/tx3-fluent/tree/8b9c91eba3fc9f4498837a86e6671d0a49f77388/deploy/hosted/registrations/transfer",
+  "registration_url": "https://github.com/tx3-lang/tx3-fluent/tree/0a3771382a3b4a51c85898ef286d454dd01c669d/deploy/hosted/registrations/transfer",
   "registry_url": "https://tx3.land/protocol/open-tx3/transfer",
-  "self_hosting_url": "https://github.com/tx3-lang/tx3-fluent/blob/8b9c91eba3fc9f4498837a86e6671d0a49f77388/docs/self-hosting.md",
+  "self_hosting_url": "https://github.com/tx3-lang/tx3-fluent/blob/0a3771382a3b4a51c85898ef286d454dd01c669d/docs/self-hosting.md",
   "skill_digest": "sha256:e78bc29f21a67dac8bdcc251213b8f6972a358cc7b5389ae9e7b760817963a46",
-  "status": "outstanding",
+  "status": "complete",
   "tii_digest": "sha256:fc399e6e1f42a0f742c690be9adeaf942f5ad954636775f131ee3ff6bdeef793",
   "tool": "transfer_preprod_transfer",
   "tx_hash": "1cd1d3c3ac14deec43bf67b582929fd249d2130a2d95647bb7e175a8b575a6c5",
